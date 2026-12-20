@@ -1,0 +1,26 @@
+{
+  "environments": {
+    "base_root": "~/.agents/skills/mineru-latex-ocr/tools",
+    "mineru_root": "~/.agents/skills/mineru-latex-ocr/tools/MinerU",
+    "venv_python": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/venv/Scripts/python.exe",
+    "models_dir": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/models",
+    "output_dir": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/output",
+    "mineru_config": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/mineru.json",
+    "model_source": "modelscope",
+    "cache_dir": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/cache"
+  },
+  "models": {
+    "mineru": {
+      "dir": "mineru",
+      "runtime": "venv",
+      "source": "modelscope: OpenDataLab/PDF-Extract-Kit-1.0",
+      "notes": "MinerU pipeline 模型权重"
+    },
+    "latex_ocr": {
+      "dir": "latex_ocr",
+      "runtime": "venv",
+      "source": "huggingface: resnet50.pth (pix2tex 自动下载)",
+      "notes": "pix2tex 公式识别权重"
+    }
+  }
+}
