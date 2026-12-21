@@ -22,10 +22,11 @@ The old `paper2forest` started an 8787-port website with `start.bat`. That had t
 
 ## Validation
 
-Two bundled scripts (both accept `--root`):
+Three bundled scripts (all accept `--root`):
 
 - `skill/scripts/validate.mjs`: checks `.forest.json` and `.pmeta` trees/nodes, addresses and concept files.
 - `skill/scripts/mdcheck.mjs`: checks YAML fences, CRLF, status, summary length and quote style.
+- `skill/scripts/terminology.mjs`: checks and fixes machine-translation jargon and concept/node names; `--lookup` queries terminology sources (concept library → Wikipedia with cross-language verification → web_search majority vote), recording per-source hit flags in the paper's `.forest.json` (`terminology.sources`); `--review` re-reviews the concept library from trusted sources first, prioritizing concepts without Wikipedia provenance.
 
 The in-app 「校验」 button runs the plugin's own copy, so the library does not need to contain the scripts.
 

@@ -18,7 +18,7 @@ import {
 } from "./data.js";
 import { LIMITS, PLUGIN_NAME, resolveInside, shortError, truncate } from "./shared.js";
 import { runAudit } from "./audit.js";
-import { runValidation } from "./validate.js";
+import { runTerminology, runValidation } from "./validate.js";
 
 export class PaperForestStore {
   constructor(options = {}) {
@@ -290,6 +290,13 @@ export class PaperForestStore {
     const payload = await this.runWorker({ action: "validate", root, options });
     if (payload?.ok && payload.result) return payload.result;
     return runValidation(root, options);
+  }
+
+  async terminology(options = {}) {
+    const root = this.root();
+    const shape = libraryShape(root);
+    if (!shape.ok) return { ok: false, reason: shape.reason, root };
+    return runTerminology(root, options);
   }
 
   async audit(options = {}) {

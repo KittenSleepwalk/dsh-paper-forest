@@ -25,10 +25,11 @@ DSH 原生页面：宿主插件只注册 `/paper-forest/api/*` 路由，客户�
 
 ## 校验
 
-插件自带两份脚本（已改为支持 `--root`）：
+插件自带三份脚本（均已改为支持 `--root`）：
 
 - `skill/scripts/validate.mjs`：检查 `.forest.json`、`.pmeta` 的树与节点、地址、概念文件。
 - `skill/scripts/mdcheck.mjs`：检查 YAML 围栏、CRLF、状态、摘要长度、引号等 Markdown 规范。
+- `skill/scripts/terminology.mjs`：翻译黑话与概念/节点名称体检净化；`--lookup` 按「概念库 → Wiki百科 → web_search 多数表决」查询术语并把每条途径命中情况写入论文 `.forest.json` 的 `terminology.sources`；`--review` 关键词触发审阅概念库（可信源优先，重点复审无 wikipedia 来源的概念）。
 
 界面里的「校验」调用的是插件内副本，因此不依赖论文库里是否放了脚本。
 

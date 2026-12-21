@@ -378,6 +378,9 @@ links:
 ### 语言问题
 - [ ] **语言统一**：正文用 `lang` 指定语言，术语首次出现附英文原名；
 - [ ] **术语翻译一致**：同一英文术语全文同一译法；
+- [ ] **术语用词规范**：使用标准学术译名，避免机翻黑话（如「多Agent」→「多智能体」「赌博机」→「多臂老虎机」「顺序偏置」→「位置偏置」「令牌」→「词元」「分类学」→「分类体系」「物理知情」→「物理信息」「在策略」→「同策略」）；落盘前运行 `terminology.mjs --fix` 或 `paper_forest validate fix:true` 净化并复查；
+- [ ] **术语来源可追溯**：新术语按 概念库 → Wiki百科（跨语言链接核验）→ web_search（海量结果、少数服从多数）查询；用 `paper_forest terminology mode:"lookup" forestId:"<id>"` 把每条途径是否命中写入论文 `.forest.json` 的 `terminology.sources`（未命中/无法连接保持 false 并跳下一途径）；Wiki 等联网失败改用 web_search 时，结果里的 `disclaimer` 说明必须写进交付汇报；
+- [ ] **关键词审阅**：用户提到「审阅概念库 / 术语审阅 / 概念来源审查」时运行 `paper_forest terminology mode:"review"`，可信源优先、重点复审无 wikipedia 来源或 draft/low 的概念，再按 `llmReview.instruction` 给出保留/改译结论；
 - [ ] 无错别字、无乱码、无 LLM 常见赘语。
 
 ## 自查清单（落盘前核对）
@@ -390,6 +393,7 @@ links:
 - [ ] `.forest.json` 的 trees 完整
 - [ ] `agents.json` 按增量规划登记
 - [ ] 节点元数据无乱码（如Î¸ć§ĺśĺąé¨čŽĄçŽč˝Žć°K_lä¸ĺ¨ĺąéäżĄč˝Žć°K_gçćčĄ）
+- [ ] 术语体检通过：概念 title/H1 与 pmeta 概念节点名称一致，无翻译黑话残留（`terminology.mjs` 无 FAIL）
 - [ ] **内容质量审查已通过**
 
 ## 参考

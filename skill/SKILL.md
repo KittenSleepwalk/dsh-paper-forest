@@ -116,9 +116,9 @@ node "<skillDir>/scripts/audit.mjs" --en "<id>/source/<stem>.md" --zh "<id>/sour
 
 ### 5.2 目标森林结构校验（validate）
 
-1. `paper_forest` `action:"validate"`（等价于 `validate.mjs` + `mdcheck.mjs`，已带 `--root`）。
-2. 若失败且属于 Markdown 机械问题：`paper_forest` `action:"validate", fix:true`。
-3. 再跑一次 `action:"validate"`，确认目标森林通过校验（`validate.mjs`/`mdcheck.mjs` 对目标森林无 FAIL；若全局 `ok:false` 仅来自**其它**森林的既有问题，须在汇报中注明，并单独校验目标森林通过）。
+1. `paper_forest` `action:"validate"`（等价于 `validate.mjs` + `mdcheck.mjs` + `terminology.mjs`，已带 `--root`）。
+2. 若失败且属于 Markdown 机械问题或术语问题：`paper_forest` `action:"validate", fix:true`。`fix` 会先净化概念名称（概念 title/H1 规范为「中文在前、英文括注、全角括号、中英文间空格」；pmeta 概念节点若沿用旧标题则改为中文短名，自定义短名保持不变），再把原文中的翻译黑话按映射表替换（覆盖 `concepts/`、树骨架、`pmeta`、`forest.json` 与 `source/*_zh.md`，不改英文原文）。
+3. 再跑一次 `action:"validate"`，确认目标森林通过校验（`validate.mjs`/`mdcheck.mjs`/`terminology.mjs` 对目标森林无 FAIL；若全局 `ok:false` 仅来自**其它**森林的既有问题，须在汇报中注明，并单独校验目标森林通过）。
 4. 仍有结构/内容错误时，回到对应解析器修文件，不要改脚本绕过校验。
 
 需要单独跑脚本时（调试用）：
@@ -126,7 +126,11 @@ node "<skillDir>/scripts/audit.mjs" --en "<id>/source/<stem>.md" --zh "<id>/sour
 ```bash
 node "<skillDir>/scripts/validate.mjs" --root "<libraryRoot>"
 node "<skillDir>/scripts/mdcheck.mjs" --root "<libraryRoot>"
+node "<skillDir>/scripts/terminology.mjs" --root "<libraryRoot>"          # 只检查术语；加 --fix 净化
 ```
+
+术语规则可在论文库根目录放 `terminology.json` 覆盖（可选，无需覆盖内置规则）：
+`{ "concepts": { "concept-xxx": { "title": "规范中文名（English）", "short": "节点短名" } }, "replacements": [ { "from": "黑话", "to": "标准译名" } ] }`。
 
 ## 6. 翻译
 
@@ -137,14 +141,38 @@ node "<skillDir>/scripts/mdcheck.mjs" --root "<libraryRoot>"
 - **逐段对齐**：英文主文档的每个标题、每个段落、每个列表项、每条图题/表题、每个表格单元格都要有对应中文译文；章节顺序、编号、层级与原文一致。禁止摘要式翻译、合并段落、删减小节或"略"。
 - **图表公式一样不能少**：中文版必须保留与英文版相同的图片引用（`![](images/<hash>.png)`）、表格（完整 Markdown 表格，数值与英文版一致）、公式（LaTeX，编号一致），图题/表题要翻译并保留在相同位置。
 - **参考文献保留原文**（英文条目），正文引用标记 `(Author et al., 2025a)` 保留原样不翻译。
-- **术语**：首次出现写「中文（English）」，之后可用中文；专有名词（MemEvolve、EvolveLab、MinerU 等）保留原文。
+- **术语**：首次出现写「中文（English）」，之后可用中文；专有名词（MemEvolve、EvolveLab、MinerU 等）保留原文。使用标准学术译名并保持全文一致，禁止机翻黑话（如「多Agent」→「多智能体」，「赌博机」→「多臂老虎机」，「顺序偏置」→「位置偏置」，「令牌」→「词元」（访问令牌/认证令牌/会话令牌等安全语义保留），「名片」→「卡片」，「分类学」→「分类体系」，「物理知情」→「物理信息」，「在策略…」→「同策略…」，「离策略」→「异策略」，「奖励黑客」→「奖励作弊」，「条件化」→「设定条件」，「代理可靠性/网络协议」→「智能体…」，「整体论」→「层级整体结构」，「无gold」→「无金标准」等）；`terminology.mjs` 会检查并可 `--fix` 修复。
 - **页数/篇幅核对**：中文字符数与英文原文字符数应大致相当（不小于英文版字符数的 0.6 倍）；明显偏短即视为摘要式翻译，必须补全。
 
 ### 6.2 译文交付前审查（必做，写进汇报）
 
 1. 机器审查（硬门禁）：`paper_forest` `action:"audit", forestId:"<id>", pagesRead:<N>` 必须通过——其中中文版检查项覆盖：图片/表格/公式/标题层级/编号/参考文献的中英一一对应、乱码与占位符、中文非空白字符数 ≥ 英文的 60%、汉字密度 ≥ 5%、正文中文占比；失败即修，不通过不得交付；
 2. 人工抽检：抽 5 个原文段落核对译文覆盖与准确性，确认无漏译；发现漏译立即回补并重跑审查；
-3. 结构：目标森林通过校验（`validate.mjs`/`mdcheck.mjs` 对目标森林无 FAIL；若 `paper_forest validate` 因**其它**森林既有问题返回全局 `ok:false`，须在汇报中注明，并单独校验目标森林通过）。
+3. 结构：目标森林通过校验（`validate.mjs`/`mdcheck.mjs`/`terminology.mjs` 对目标森林无 FAIL；若 `paper_forest validate` 因**其它**森林既有问题返回全局 `ok:false`，须在汇报中注明，并单独校验目标森林通过）。
+
+### 6.3 术语来源链查询与概念库审阅（关键词触发）
+
+遇到术语译名不确定、或用户要求核对译名来源时，按固定顺序查询并记录来源（可用 `sourceOrder` 调整，但默认必须遵守）：
+
+1. **概念库（concept_library）**：先查论文库本地概念（`concepts/*.md`）与 `terminology.json` 词汇表。命中即采用（本地可信缓存）；复合术语（如 `LLM token`）会按中心词聚合多个概念的中文公共子串（如「词元成本 / 词元采样」→「词元」）。
+2. **Wiki百科（wikipedia）**：概念库未命中时查中/英文 Wikipedia。候选中文名必须通过跨语言链接核验（英文页 langlink → 中文标题，或中文页英文 langlink 反查）；仅中文搜索命中同名页面不算数，避免把无关词条当依据。核验命中即可信译名。
+3. **web_search**：以上均未命中或无法连接时，用 `web_search` 工具做**海量罗列**（多条中文查询，如 `"<term>" 中文 翻译`、`token 词元 令牌 翻译`、候选译名对照），把结果（`title/snippet/url`）作为 `webResults` 传给 `terminology`，候选译名放入 `candidates`，由插件做词频统计（标题权重 2、摘要权重 1，少数服从多数；最长候选优先，避免「空真」把「真空真」重复计票）。得票最高者为准可信译名。工具自行抓取的网页可能偏英文，优先由大模型 `web_search` 提供 `webResults`。
+
+```bash
+node "<skillDir>/scripts/terminology.mjs" --root "<libraryRoot>" --lookup "LLM token" --forest "<forestId>"
+node "<skillDir>/scripts/terminology.mjs" --root "<libraryRoot>" --review --limit 5
+```
+
+- **每查询一个途径就写论文配置**：`paper_forest` `action:"terminology", mode:"lookup", term:"<术语>", forestId:"<forestId>"`（可带 `english`、`zh`、`context`、`sourceOrder`、`candidates`、`webResults`、`conceptId`）。每查询完一个途径，插件把该途径是否**真正命中**写入对应 `.forest.json` 的 `terminology.sources.<途径>`：命中写 `true`；未命中或无法连接（如 Wiki 连不上）保持 `false` 并跳到下一途径。`terminology.queries[]` 同时留存候选、得票与尝试记录。
+- **联网失败说明**：Wiki百科等联网可信源全部跳过/无法连接、只能改用 `web_search` 多数表决得到结果时，结果中的 `disclaimer` 字段已给出说明文本，**必须在最终回复中原样说明**，例如：「Wiki百科等途径联网失败，采用 web_search 方式检索大数据比对、筛选和统计，选取了「词元」作为「LLM token」的准可信翻译。」
+- **安全语义保留**：`token` 在 LLM/大模型语境译「词元」；「访问令牌 / 认证令牌 / 会话令牌 / 签发的令牌 / 授权 / 身份 / 凭证 / Bearer / OAuth」等安全语境保留「令牌」。
+
+**关键词触发概念库审阅（review）**：当用户消息或任务出现「审阅概念库 / 概念库审阅 / 概念库审查 / 术语审查 / 术语审阅 / 术语核验 / 概念来源审查 / terminology review」等关键词时（或显式 `mode:"review"`），第一步**不是**查概念库旧名，而是从 Wiki百科等可信源查起：
+
+1. 插件先统计概念库可信度（`hasWikipedia`、`sources`、`status: draft`、`confidence: low`），优先列出**无 wikipedia 来源 / draft / low / 无 sources** 的概念（`untrusted`）；
+2. 对每个概念按 `wikipedia → web_search`（不含 `concept_library`）重新查询，给出 `chosen` 与 `verdictHint`（consistent / mismatch / needs_llm_review）；
+3. 返回 `llmReview.instruction`，由大模型据此逐条给出「保留 / 改译」结论、理由与证据链接；确需改译时更新概念 title/H1/pmeta，再跑 `terminology --fix` 净化；
+4. `mode:"review"` 支持 `ids` 指定概念、`reviewLimit` 控制数量（默认 5，上限 40）、`sourceOrder`、`webResults`、`noNetwork`。
 
 ## 7. 后续引用扩展
 
@@ -180,6 +208,8 @@ node "<skillDir>/scripts/mdcheck.mjs" --root "<libraryRoot>"
 1. **有引用文献**：建概念节点，`node-links.ref` 指向文献树节点，从引用文献提取定义补全。
 2. **有权威词条**：建概念节点，写 `wikipedia` 字段，填真实中英文词条 URL。
 3. **无可引无可查**：仍建 stub 节点，一句话 + 正文注明「文中仅提及未展开，待查」，`meta.status:"draft"`、`confidence:"low"`，禁止编造定义。
+
+**概念/节点命名规范（防翻译黑话）**：概念 `title`、H1 与树节点名称用「中文在前 + 英文括注」的中文名（如 `激活率（Activation Rate）`、`工具集成推理（TIR, Tool-Integrated Reasoning）`），禁止英文在前括注中文（`Activation Rate（激活率）`）；中文标题用全角括号 `（）`；中文与英文/数字之间留空格；纯专名（AgentBench、BFCL v3、FlashAttention）保留原文。节点短名可用作者定义的中文简称（如 `循环神经网络`、`CNOP-I`）。`terminology.mjs --fix` 会先净化 title/H1 与 pmeta 概念节点 name，再按映射表替换原文用词。
 
 ## ★ 数据格式（统一契约）
 
@@ -302,4 +332,5 @@ links:
 - [ ] `node-links` 双向引用正确，无悬空 id。
 - [ ] 节点 Markdown 无 CRLF 混用、无乱码、无多余空行。
 - [ ] 源 Markdown 审查通过：`paper_forest` `action:"audit"` 返回 `通过`（0 失败；`pagesRead` 如实填写）；未通过不得交付。
-- [ ] 目标森林通过校验（`validate.mjs`/`mdcheck.mjs` 无 FAIL；全局 `ok:false` 若仅来自其它森林须注明）。
+- [ ] 目标森林通过校验（`validate.mjs`/`mdcheck.mjs`/`terminology.mjs` 无 FAIL；全局 `ok:false` 若仅来自其它森林须注明）。
+- [ ] 概念 title/H1 与 pmeta 概念节点名称一致（中文在前、英文括注），未残留机翻黑话（`terminology.mjs --fix` 或 `validate fix:true` 可净化）。

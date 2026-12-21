@@ -13,7 +13,7 @@
 - **概念网络**：论文、结构节点、概念节点组成可交互图谱；概念复用会连回所有出现它的论文。
 - **原文 / 中文**：直接阅读 `source/*.md` 与 `*_zh.md`，图片从论文库按安全路径读取。
 - **搜索**：跨论文、树、概念与节点搜索。
-- **校验与审查**：内置修正后的 `validate.mjs` / `mdcheck.mjs`（结构校验）与 `audit.mjs`（源 Markdown 交付审查：中英一一对应/乱码/PDF 对账/基线回归），可以在界面或 `paper_forest` 工具里运行；审查未通过不得交付。
+- **校验与审查**：内置修正后的 `validate.mjs` / `mdcheck.mjs`（结构校验）、`terminology.mjs`（翻译黑话与概念/节点名称体检净化）、术语来源链查询与概念库审阅（概念库 → Wiki百科跨语言核验 → web_search 海量结果少数服从多数，逐途径写入论文 `.forest.json` 的 `terminology.sources`）与 `audit.mjs`（源 Markdown 交付审查：中英一一对应/乱码/PDF 对账/基线回归），可以在界面或 `paper_forest` 工具里运行；审查未通过不得交付。
 
 ## 使用
 
@@ -39,7 +39,8 @@
 | `outline` | 输出某篇论文的结构树大纲 |
 | `read` | 读取节点、骨架或概念正文 |
 | `search` | 跨论文、树、概念、节点搜索 |
-| `validate` | 运行格式校验（可 `fix`） |
+| `validate` | 运行格式校验与术语体检（可 `fix`：修复 Markdown 机械问题、规范化概念/节点名称并替换翻译黑话） |
+| `terminology` | 术语体检 `check`/`fix`；来源链查询 `lookup`（概念库 → Wiki百科 → web_search，逐途径写论文配置、联网失败说明）；关键词触发 `review`（可信源优先审阅概念库，重点看无 wikipedia 来源的概念） |
 | `audit` | 审查源 Markdown 交付质量（中英一一对应、乱码、PDF 对账、基线与回归保护）；`forestId` + `pagesRead` |
 | `where` | 返回技能、脚本、论文库的绝对路径 |
 | `open` | 返回在界面打开的面板与路由 |
