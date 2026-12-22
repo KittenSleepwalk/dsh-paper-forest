@@ -9,9 +9,15 @@ import os
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True  # 不在插件技能目录写 __pycache__
+
 # 必须先 import（在 import 任何模型库前把缓存重定向到 D 盘）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import env_config  # noqa: F401
+
+if not env_config.mineru_root():
+    print(env_config.config_problem() or "未配置本地模型位置", file=sys.stderr)
+    sys.exit(1)
 
 
 def detect_device():

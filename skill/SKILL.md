@@ -36,9 +36,9 @@ metadata:
 
 任何 PDF 输入都必须先过这道闸门，再开始生成最终 Markdown：
 
-1. **先检查本地模型环境**：按 `<skillDir>/skills/mineru-latex-ocr/config.json` 里的路径检查 venv、MinerU 权重、LaTeX_OCR 权重是否已安装（可调用该技能自带脚本探测/安装）。需要定位已有安装时可以扫描常见目录，但**"全盘没扫到"不是跳过解析的理由**，也不得据此静默降级。
+1. **先检查本地模型环境**：运行 `python <skillDir>/skills/mineru-latex-ocr/scripts/env_config.py --show --json`（或直接运行 `pdf_pipeline.py`，由它调用同一检查）：脚本从用户级运行时配置 `<DSH_HOME>/paper-forest/mineru-env.json`（可用 `MINERU_CONFIG` 指定）读取路径——该配置由首次安装/登记时运行 `setup.py` 写入，插件内 `config.json` 只是模型清单模板、不含机器路径——并报告 `configured` 与 `problems`（venv、`mineru.json`、MinerU 权重、LaTeX_OCR 权重）。**"全盘没扫到"不是跳过解析的理由**，也不得据此静默降级。
 2. **本地模型不可用时，必须暂停并让用户决定**，用 `ask_user_question` 或明确列出选项，至少给出两条路：
-   - **路线 A：安装本地模型并调用模型**（按 mineru-latex-ocr 的「首次运行」询问安装路径，运行 `setup.py` 下载权重，再走 `pdf_pipeline.py` 流水线）；
+   - **路线 A：安装本地模型并调用模型**（按 mineru-latex-ocr 的「首次运行」询问安装路径，首次安装运行 `setup.py --root <MinerU 安装目录>` 下载权重，已有安装运行 `setup.py --register-only --root <已有安装目录>` 登记，再走 `pdf_pipeline.py` 流水线）；
    - **路线 B：直接用大模型**（用 DSH 的多模态/视觉能力逐页读取 PDF 渲染图，重建 Markdown）。
 3. **禁止**：未询问用户就跳过本技能；直接拿纯文本层/粗糙 OCR/大纲摘要糊弄；把"模型未安装"当成任务中止的理由。用户选定路线前不得落盘最终 Markdown。
 4. 用户选路线 A：按 mineru-latex-ocr 文档安装并调用模型。用户选路线 B：必须继续满足下方 1.2 的全部约束与审查，**不能因为"走了大模型"就省步骤**。

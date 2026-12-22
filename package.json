@@ -1,6 +1,6 @@
 {
   "name": "@kittensleepwalk/dsh-paper-forest",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "把论文长成一片可漫游的森林：四层结构树、概念网络、原文/中文对照、论文库索引与校验，作为 DeepSeek Harness 插件提供侧栏入口。",
   "icon": "icon.svg",
   "type": "module",

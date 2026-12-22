@@ -1,6 +1,6 @@
 ---
 name: mineru-latex-ocr
-description: "Local MinerU + LaTeX_OCR combination: Convert PDF files to high-precision Markdown + LaTeX. Layout analysis → Formula screenshot → Secondary refinement by LaTeX_OCR, with formula accuracy rate of 95%+. Pure Python single entry, environment self-initiation, no need for Docker. Model code and weights are stored in the config.json file, and the calling code is in this skill. It is used for extracting mathematical content from academic papers, textbooks, and technical reports, including multi-columns, nested tables, and complex formula scenarios. Trigger words: PDF to Markdown conversion, formula recognition, MinerU, LaTeX OCR, paper parsing, literature digitization."
+description: "Local MinerU + LaTeX_OCR combination: Convert PDF files to high-precision Markdown + LaTeX. Layout analysis → Formula screenshot → Secondary refinement by LaTeX_OCR, with formula accuracy rate of 95%+. Pure Python single entry, environment self-initiation, no need for Docker. Model install paths are read from the runtime config (mineru-env.json, written by setup.py on first install/registration), and the calling code is in this skill. It is used for extracting mathematical content from academic papers, textbooks, and technical reports, including multi-columns, nested tables, and complex formula scenarios. Trigger words: PDF to Markdown conversion, formula recognition, MinerU, LaTeX OCR, paper parsing, literature digitization."
 license: MIT
 compatibility: deepseek harness
 metadata:
@@ -14,10 +14,10 @@ metadata:
 
 ## 目录架构
 
-**下载的代码 + 模型数据**：
+**本地模型安装目录**（用户首次安装/登记时指定，目录本身即安装根目录，含 `venv/`、`models/`、`cache/`、`mineru.json`、`output/`）：
 
 ```
-<用户指定路径>/MinerU/
+<用户指定安装目录>/MinerU/     # 例：D:/Evironment/MinerU
 ├── venv/            # 独立 Python 环境（mineru/pix2tex 代码装在这里）
 ├── cache/
 │   ├── modelscope/  # MinerU 模型权重（modelscope 源下载）
@@ -27,10 +27,10 @@ metadata:
 └── output/          # 解析结果
 ```
 
-**本 skill**（只放配置 + 调用代码）：
+**本 skill**（随插件发布，插件技能目录只读，不放运行时配置）：
 ```
-~/.agents/skills/mineru-latex-ocr/
-├── config.json            # 所有路径集中管理
+<skillDir>/skills/mineru-latex-ocr/
+├── config.json            # 模型清单模板（不含机器路径）
 └── scripts/
     ├── setup.py           # 一次性自举：建venv/装依赖/下模型/写配置/清洗
     ├── pdf_pipeline.py    # ★ 模型调用入口，除非用户要求且已有代码功能不全，否则禁止额外写代码
@@ -39,16 +39,22 @@ metadata:
     └── env_config.py      # 路径解析
 ```
 
+**运行时路径配置**（所有脚本只认它，首次安装/登记时由 `setup.py` 写入）：
+
+- `<DSH_HOME>/paper-forest/mineru-env.json`（`DSH_HOME` 未设置时为 `~/.dsh`）；环境变量 `MINERU_CONFIG` 可指定别的配置文件。
+- 插件同步/升级不会覆盖它；插件内的 `config.json` 只是模型清单模板，**不要**把安装路径写进插件目录。
+- 旧版配置（技能根 `config.json`、旧版 `~/.agents` 技能目录下的 `mineru-latex-ocr/config.json`）仅作只读回退，命中后用 `setup.py --register-only --root <已有安装目录>` 迁入运行时配置。
+
 ## 用法
 
 ### 模型可用性闸门（强制，不得静默跳过）
 
 解析任何 PDF 之前，先检查本地模型环境：
 
-1. 读取 skill 根 `config.json` 的 `environments`（`mineru_root`、`venv_python`、`models_dir`、`mineru_config`），检查 venv 与 MinerU / LaTeX_OCR 权重是否已安装、可用；必要时可调用本 skill 的 `scripts/env_config.py` 探测。
+1. 检查本地模型环境：首选运行 `python <skillDir>/skills/mineru-latex-ocr/scripts/env_config.py --show --json`（它从运行时配置 `<DSH_HOME>/paper-forest/mineru-env.json` 或 `MINERU_CONFIG` 读取 `environments`，检查 venv 与 MinerU / LaTeX_OCR 权重并返回 `configured` / `problems`）；也可以直接读取该配置的 `environments`（`mineru_root`、`venv_python`、`models_dir`、`mineru_config`）。配置缺失或未就绪时不得凭猜测的 `.agents` 等固定路径下结论。
 2. 允许扫描已知常见目录去**定位已有安装**，但**扫描全盘没找到不等于可以跳过**：不得未询问用户就改用纯文本抽取、粗糙 OCR、大纲摘要或直接放弃。
 3. 本地模型缺失、不完整或不可用时，**必须停下来让用户决定**（用 `ask_user_question` 或明确列出选项），至少给出：
-   - **安装本地模型并调用模型**：按下方「首次运行」询问安装地址并运行 `setup.py`，完成后走 `pdf_pipeline.py`；
+   - **安装本地模型并调用模型**：按下方「首次运行」询问安装地址，运行 `setup.py --root <安装目录>`（已有安装用 `setup.py --register-only --root <已有安装目录>` 登记），完成后走 `pdf_pipeline.py`；
    - **直接走大模型**：不装本地模型，由主模型的多模态/视觉能力逐页读取 PDF 渲染图重建 Markdown（产出标准仍必须满足下方「大模型路线等效约束与审查」）。
 4. **严禁**：未询问用户就跳过本技能；把"没扫到模型"当作跳过/中止的理由；在用户选定路线前就开始产出最终 Markdown。
 
@@ -63,18 +69,18 @@ metadata:
 
 如果用户电脑已经安装python环境且没有本地模型参数，则询问用户：
 
-- 是否运行以下指令进行本地模型安装（无需软件，有python即可直接调用模型）：`python ~/.agents/skills/mineru-latex-ocr/scripts/setup.py`
-- 指定已安装的本地模型参数地址
+- 是否运行以下指令进行本地模型安装（无需软件，有python即可直接调用模型）：`python <skillDir>/skills/mineru-latex-ocr/scripts/setup.py --root <安装目录>`
+- 指定已安装的本地模型参数地址（运行 `python <skillDir>/skills/mineru-latex-ocr/scripts/setup.py --register-only --root <已有安装目录>` 登记）
 - 其他答案
 
-setup.py自动完成以下操作：目录下建 venv → 装 torch(cu128)+mineru+pix2tex+opencv → 写 mineru.json（modelscope 国内源）→ 下载模型到 D 盘 → 清洗 __pycache__。幂等可重跑。
+setup.py 自动完成以下操作：把 `<安装目录>` 写入运行时配置 `<DSH_HOME>/paper-forest/mineru-env.json`（首次写入/换目录更新）→ 该目录下建 venv → 装 torch(cu128)+mineru+pix2tex+opencv → 写 `<安装目录>/mineru.json`（modelscope 国内源）→ 下载模型 `<安装目录>/cache` → 清洗 __pycache__。幂等可重跑；`--register-only` 只校验并登记已有安装，不装依赖、不下模型。
 
-如果用户选择运行setup.py，则询问用户安装地址，推荐选项一是"~/.agents/skills/mineru-latex-ocr/tools"，推荐选项二是自定义目录（如"D:/tools"）。确认地址后将地址保存进config.json。
+如果用户选择运行 setup.py，先询问用户 MinerU 安装目录（即含 `venv/`、`models/`、`cache/`、`mineru.json` 的那一层，例如 `D:/tools/MinerU`、`D:/Evironment/MinerU`），由用户选择可写目录，**不推荐 `.agents` 等固定路径**。确认后把它作为 `--root` 传给 setup.py，由 setup.py 写入运行时配置；之后换目录只需用新的 `--root` 重跑 setup.py，无需改插件内任何文件。配置就绪后，用 `python <skillDir>/skills/mineru-latex-ocr/scripts/env_config.py --show --json` 复核 `ok:true` 再开始解析。
 
 ### 解析 PDF
 
 ```bash
-python ~/.agents/skills/mineru-latex-ocr/scripts/pdf_pipeline.py --pdf paper.pdf
+python <skillDir>/skills/mineru-latex-ocr/scripts/pdf_pipeline.py --pdf paper.pdf
 python ... --pdf paper.pdf --device cpu      # 强制 CPU
 python ... --input ./papers --workers 4      # 批量
 python ... --pdf paper.pdf --skip-mineru     # 只精修已有结果
@@ -85,7 +91,7 @@ python ... --pdf paper.pdf --skip-mineru     # 只精修已有结果
 ## 执行规则（约束）
 
 - **调用一律经 pdf_pipeline.py 入口**，主进程不直接 import 模型；worker 全部在 venv 内跑
-- **路径从 config.json 解析**，不向外部申请额外读写权限；模型权重征求用户意见，不随便找路径安装
+- **路径从运行时配置解析**（`<DSH_HOME>/paper-forest/mineru-env.json`，由首次安装/登记写入），不向外部申请额外读写权限；模型权重征求用户意见，不随便找路径安装
 - **设备**：`--device auto` 自动选（显存 ≥6GB 用 GPU，否则 CPU）；`--device cpu` 强制
 - **结果落地**：文本图片表格保存markdown，公式 LaTeX 可复制、可搜索、可渲染
 - **文件名规则**：保存 md 时优先用原 PDF 文件名——但若原文件名只是数字编号/ID（如 `2412.13437v1`、`12345`）等无实际含义，则改为：① 有标题用标题；② 无标题则用内容总结一句话作文件名（脚本自动从 md 首个标题或首行文本抽取；标题为英文/中文均可）

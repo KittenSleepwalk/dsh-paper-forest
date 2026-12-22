@@ -3,7 +3,7 @@
 """PDF -> Markdown + LaTeX（MinerU + LaTeX_OCR）—— skill 侧唯一入口。
 
 所有模型调用都经 venv python 执行（subprocess），主进程不直接 import 模型。
-路径全部从 skill 根 config.json 解析，不向外部申请额外读写权限。
+路径全部从运行时配置（<DSH_HOME>/paper-forest/mineru-env.json，由 setup.py 首次安装/登记时写入）解析。
 
 用法：
     python pdf_pipeline.py --pdf paper.pdf
@@ -18,8 +18,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from env_config import (venv_exists, output_dir, mineru_config,
-                        run_in_venv)
+sys.dont_write_bytecode = True  # 不在插件技能目录写 __pycache__
+
+from env_config import (output_dir, mineru_config, run_in_venv)
 import env_config
 
 
@@ -76,52 +77,39 @@ def resolve_md_filename(pdf, md_file, out_dir):
     return target
 
 
-def _nonempty_dir(path):
-    try:
-        return os.path.isdir(path) and any(os.scandir(path))
-    except OSError:
-        return False
-
-
 def model_problems():
-    """列出本地模型环境缺失项（venv / mineru.json / 模型权重）。"""
-    problems = []
-    if not venv_exists():
-        problems.append(f"未检测到 venv（{env_config.venv_python()}）")
-    if not os.path.isfile(mineru_config()):
-        problems.append(f"未检测到 mineru.json（{mineru_config()}）")
-    cdir = env_config.cache_dir()
-    has_models = (
-        _nonempty_dir(env_config.model_dir("mineru"))
-        or _nonempty_dir(os.path.join(cdir, "modelscope"))
-        or _nonempty_dir(os.path.join(cdir, "hf"))
-    )
-    if not has_models:
-        problems.append(f"未检测到已下载的模型权重（{env_config.models_dir()} / {cdir}）")
-    return problems
+    """列出本地模型环境缺失项（配置 / venv / mineru.json / 模型权重）。"""
+    return env_config.check()["problems"]
 
 
 def ensure_setup():
     """模型环境缺失时的闸门：不静默跳过，提示由用户决定安装或走大模型路线。"""
-    problems = model_problems()
-    if not problems:
+    result = env_config.check()
+    if result["ok"]:
         return True
     print("[pipeline] 本地模型环境不可用：")
-    for p in problems:
+    print(f"  - 配置来源: {result['config_path']} (source={result['config_source']})")
+    for p in result["problems"]:
         print(f"  - {p}")
     setup = os.path.join(env_config.SCRIPT_DIR, "setup.py")
     print("[pipeline] 禁止静默跳过或降级。请把以下两条路线呈现给用户并等待选择：")
-    print(f"  A) 安装本地模型并调用模型：python {setup}（装完后重跑本脚本）")
+    print(f"  A) 安装本地模型并调用模型：python {setup} --root <MinerU 安装目录>"
+          f"（首次安装请先询问用户目录；已有安装用 --register-only --root <目录> 登记；完成后重跑本脚本）")
     print("  B) 直接走大模型：由主模型的多模态/视觉能力逐页读取 PDF 渲染图重建 Markdown，且仍须完整执行 skill 的「大模型路线等效约束与审查」。")
     print("[pipeline] 用户选定路线前，不得产出最终 Markdown。")
     return False
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:  # noqa: BLE001 - 老式流可能没有 reconfigure
+            pass
     parser = argparse.ArgumentParser(description='PDF -> Markdown + LaTeX')
     parser.add_argument('--pdf', help='单个 PDF')
     parser.add_argument('--input', default='.', help='PDF 目录')
-    parser.add_argument('--output', default=None, help='输出根目录（默认取 config.json）')
+    parser.add_argument('--output', default=None, help='输出根目录（默认取运行时配置的 output_dir）')
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--device', choices=['auto', 'cuda', 'cpu'], default='auto')
     parser.add_argument('--skip-mineru', action='store_true')

@@ -1,13 +1,6 @@
 {
-  "environments": {
-    "base_root": "~/.agents/skills/mineru-latex-ocr/tools",
-    "mineru_root": "~/.agents/skills/mineru-latex-ocr/tools/MinerU",
-    "venv_python": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/venv/Scripts/python.exe",
-    "models_dir": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/models",
-    "output_dir": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/output",
-    "mineru_config": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/mineru.json",
-    "model_source": "modelscope",
-    "cache_dir": "~/.agents/skills/mineru-latex-ocr/tools/MinerU/cache"
+  "defaults": {
+    "model_source": "modelscope"
   },
   "models": {
     "mineru": {

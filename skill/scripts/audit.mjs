@@ -86,16 +86,32 @@ function listImages(dir) {
 }
 
 // ---------- PDF facts ----------
+/** 读取运行时配置（mineru-env.json）里的 venv python；配置不可读时返回空数组回退系统 python。 */
+function configuredVenvPythons() {
+  const out = [];
+  const home = process.env.USERPROFILE || process.env.HOME || "";
+  const expand = (value) => value.replace(/^~(?=$|[\\/])/, home || "~");
+  const dshHome = process.env.DSH_HOME || join(home || ".", ".dsh");
+  const file = process.env.MINERU_CONFIG
+    ? expand(process.env.MINERU_CONFIG)
+    : join(dshHome, "paper-forest", "mineru-env.json");
+  try {
+    if (!existsSync(file)) return out;
+    const cfg = JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+    const python = cfg?.environments?.venv_python;
+    if (typeof python === "string" && python.trim()) out.push(expand(python.trim()));
+  } catch {
+    // 配置不可读时静默回退到系统 python
+  }
+  return out;
+}
+
 function loadPdfFacts(pdfPath) {
   const script = join(HERE, "pdf_facts.py");
   if (!existsSync(script)) return { facts: null, error: `缺少 ${script}` };
   const pythons = [];
   if (process.env.PDF_PYTHON) pythons.push(process.env.PDF_PYTHON);
-  const home = process.env.USERPROFILE || process.env.HOME || "";
-  if (home) {
-    pythons.push(join(home, ".agents", "skills", "mineru-latex-ocr", "tools", "MinerU", "venv", "Scripts", "python.exe"));
-    pythons.push(join(home, ".agents", "skills", "mineru-latex-ocr", "tools", "MinerU", "venv", "bin", "python"));
-  }
+  pythons.push(...configuredVenvPythons());
   pythons.push("python", "python3", "py");
   let last = "";
   for (const py of pythons) {
@@ -162,12 +178,12 @@ function captionAfter(lines, idx) {
   return null;
 }
 
-const EN_CAPTION = /^[*_\s]*(?:Figure|Table)\s+\d+\./;
-const ZH_CAPTION = /^[*_\s]*(?:图|表)\s*\d+\./;
-const EN_FIG_CAPTION = /^[*_\s]*Figure\s+(\d+)\./;
-const EN_TAB_CAPTION = /^[*_\s]*Table\s+(\d+)\./;
-const ZH_FIG_CAPTION = /^[*_\s]*图\s*(\d+)\./;
-const ZH_TAB_CAPTION = /^[*_\s]*表\s*(\d+)\./;
+const EN_CAPTION = /^[*_\s]*(?:Figure|Table)\s+\d+[.:：．]/;
+const ZH_CAPTION = /^[*_\s]*(?:图|表)\s*\d+[.:：．]/;
+const EN_FIG_CAPTION = /^[*_\s]*Figure\s+(\d+)[.:：．]/;
+const EN_TAB_CAPTION = /^[*_\s]*Table\s+(\d+)[.:：．]/;
+const ZH_FIG_CAPTION = /^[*_\s]*图\s*(\d+)[.:：．]/;
+const ZH_TAB_CAPTION = /^[*_\s]*表\s*(\d+)[.:：．]/;
 
 function captionNumbers(lines, kind, lang) {
   const re = lang === "zh" ? (kind === "figure" ? ZH_FIG_CAPTION : ZH_TAB_CAPTION) : kind === "figure" ? EN_FIG_CAPTION : EN_TAB_CAPTION;
@@ -435,7 +451,7 @@ function main() {
     const cap = captionAfter(enLines, ref.line - 1);
     if (!cap || !EN_CAPTION.test(cap.text)) noCaption.push(`第 ${ref.line} 行 ${ref.path}（后续行：${cap ? cap.text.slice(0, 40) : "EOF"}）`);
   }
-  add("images_have_captions", noCaption.length === 0, noCaption.length ? `有 ${noCaption.length} 张图片缺少紧邻题注（Figure/Table N.）：${noCaption.slice(0, 5).join("；")}` : "每张图片后紧跟 Figure/Table 题注");
+  add("images_have_captions", noCaption.length === 0, noCaption.length ? `有 ${noCaption.length} 张图片缺少紧邻题注（Figure/Table N. 或 Figure/Table N:）：${noCaption.slice(0, 5).join("；")}` : "每张图片后紧跟 Figure/Table 题注");
 
   if (zhText) {
     const enSet = new Set(enImgs.map((r) => r.path));
@@ -447,10 +463,10 @@ function main() {
 
   // ---- 4. tables ----
   const tabNoCaption = enTables.filter((t) => !t.caption || !EN_CAPTION.test(t.caption.text)).map((t) => `第 ${t.startLine} 行`);
-  add("tables_have_captions", tabNoCaption.length === 0, tabNoCaption.length ? `有 ${tabNoCaption.length} 个表格缺少紧邻题注（Table N.）：${tabNoCaption.slice(0, 6).join(", ")}` : `${enTables.length} 个表格均有题注`);
+  add("tables_have_captions", tabNoCaption.length === 0, tabNoCaption.length ? `有 ${tabNoCaption.length} 个表格缺少紧邻题注（Table N. 或 Table N:）：${tabNoCaption.slice(0, 6).join(", ")}` : `${enTables.length} 个表格均有题注`);
   if (zhText) {
     const tabNoCaptionZh = zhTables.filter((t) => !t.caption || !ZH_CAPTION.test(t.caption.text)).map((t) => `第 ${t.startLine} 行`);
-    add("tables_zh_captions", tabNoCaptionZh.length === 0, tabNoCaptionZh.length ? `中文 md 有 ${tabNoCaptionZh.length} 个表格缺少题注（表 N.）：${tabNoCaptionZh.slice(0, 6).join(", ")}` : "中文表格题注齐全");
+    add("tables_zh_captions", tabNoCaptionZh.length === 0, tabNoCaptionZh.length ? `中文 md 有 ${tabNoCaptionZh.length} 个表格缺少题注（表 N. 或 表 N:）：${tabNoCaptionZh.slice(0, 6).join(", ")}` : "中文表格题注齐全");
     const n = Math.min(enTables.length, zhTables.length);
     let mismatch = enTables.length === zhTables.length ? "" : `表格数量不一致：英文 ${enTables.length}，中文 ${zhTables.length}`;
     for (let i = 0; i < n && !mismatch; i++) {

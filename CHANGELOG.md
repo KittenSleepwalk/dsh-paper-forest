@@ -2,6 +2,14 @@
 
 Version history of `@kittensleepwalk/dsh-paper-forest`.
 
+## v1.5.3
+
+- 修复 `mineru-latex-ocr` 本地模型路径来源：不再在插件技能内硬编码/推荐 `~/.agents` 安装位置，统一由运行时配置 `<DSH_HOME>/paper-forest/mineru-env.json`（可用 `MINERU_CONFIG` 指定）驱动；插件内 `config.json` 只保留模型清单模板。
+- `setup.py` 新增 `--root <MinerU 安装目录>` 与 `--register-only`：首次安装或登记已有安装时原子写入运行时配置（绝对路径、含 `environments` 与 `models`），之后改目录只需重跑 `--root`，插件同步/升级不覆盖配置。
+- 新增 `env_config.py --show [--json]` 检查入口：配置缺失时明确报"未配置本地模型位置"，不再误报"没下载"或指向 `.agents`；`pdf_pipeline.py`、worker、`audit.mjs` 统一从该配置读取路径。旧版配置仅作只读回退。
+- 更新主技能与 `mineru-latex-ocr` SKILL/FAQ 文档，新增 `test/mineru-config.test.mjs`。
+- 修复 `audit.mjs` / `pdf_facts.py` 的题注识别：不再只认句点，支持 `Figure N:`、`Table N:` 及全角冒号/句点，避免 PDF 冒号题注被误判为缺失；新增 `test/pdf-caption.test.mjs`。
+
 ## v1.5.2
 
 - 新增术语来源链查询（`paper_forest terminology` 的 `mode:"lookup"`、`terminology.mjs --lookup`）：默认顺序为 **概念库 → Wiki百科 → web_search**，顺序可用 `sourceOrder` 调整。概念库支持复合术语按中心词聚合多个概念（如 `LLM token` → 词元）；`token` 的 LLM 语境译「词元」，访问令牌/认证令牌/会话令牌/签发的令牌等安全语义保留「令牌」。

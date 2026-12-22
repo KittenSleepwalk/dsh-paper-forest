@@ -56,6 +56,8 @@
 | `genre-judgment` | 判断研究论文还是综述 |
 | `mineru-latex-ocr` | PDF 转 Markdown + 图片/表格解析包 |
 
+`mineru-latex-ocr` 的本地模型安装目录由首次安装/登记时的 `setup.py --root <目录>` 写入运行时配置 `<DSH_HOME>/paper-forest/mineru-env.json`（可用 `MINERU_CONFIG` 覆盖）；插件内 `config.json` 只是模型清单模板，不含机器路径。
+
 ## 论文库目录
 
 ```text

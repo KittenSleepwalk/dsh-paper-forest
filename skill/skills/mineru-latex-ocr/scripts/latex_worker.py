@@ -3,7 +3,7 @@
 """LaTeX_OCR 公式精修 worker —— 由 pdf_pipeline.py 经 venv python 调用。
 
 把 MinerU 输出的 ![](images/formula_*.png) 替换为 $$latex$$。
-模型权重缓存到 <MinerU 安装目录>/models/latex_ocr（默认 ~/.agents/skills/mineru-latex-ocr/tools/MinerU）。
+模型权重缓存位置由运行时配置（mineru-env.json 的 environments）决定。
 """
 import argparse
 import hashlib
@@ -14,9 +14,15 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # 不在插件技能目录写 __pycache__
+
 # 必须先 import（在 import 任何模型库前把缓存重定向到 D 盘）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import env_config  # noqa: F401
+
+if not env_config.mineru_root():
+    print(env_config.config_problem() or "未配置本地模型位置", file=sys.stderr)
+    sys.exit(1)
 
 
 def image_hash(raw: bytes) -> str:

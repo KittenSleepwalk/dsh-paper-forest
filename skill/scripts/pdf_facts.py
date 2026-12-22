@@ -28,8 +28,8 @@ def main():
     try:
         doc = pymupdf.open(pdf)
         text = "\n".join(page.get_text() for page in doc)
-        figs = sorted({int(x) for x in re.findall(r"Figure\s+(\d+)\.", text)})
-        tabs = sorted({int(x) for x in re.findall(r"Table\s+(\d+)\.", text)})
+        figs = sorted({int(x) for x in re.findall(r"Figure\s+(\d+)[.:：．]", text)})
+        tabs = sorted({int(x) for x in re.findall(r"Table\s+(\d+)[.:：．]", text)})
         eqs = sorted({int(x) for x in re.findall(r"\((\d{1,2})\)\s*$", text, re.M)})
         detected_tables = 0
         for page in doc:

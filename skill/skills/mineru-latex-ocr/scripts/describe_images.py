@@ -22,6 +22,8 @@ import os
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True  # 不在插件技能目录写 __pycache__
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
 import env_config  # noqa: F401  (导入即重定向缓存，无需模型)
