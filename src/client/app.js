@@ -10,6 +10,8 @@ import { ForestPage } from "./forest.js";
 import { GraphPage } from "./graph-page.js";
 import { ReaderPage } from "./reader.js";
 import { ConceptDrawer, Rail, SearchOverlay, SettingsDrawer, SetupView, Splash, Topbar } from "./chrome.js";
+import { resolveRailTarget } from "./nav.js";
+import { ErrorBoundary } from "./error-boundary.js";
 
 const h = React.createElement;
 const { useCallback, useEffect, useRef, useState } = React;
@@ -18,6 +20,7 @@ const PANEL_ID = "paper-forest";
 const PREFS_KEY = "dsh-paper-forest:prefs";
 const RECENT_KEY = "dsh-paper-forest:recent";
 const RECENT_LIMIT = 12;
+const EMBLEM_URL = "/paper-forest/api/asset/emblem";
 
 function readPrefs() {
   try {
@@ -85,12 +88,14 @@ function sanitizeLibraryFilters(value) {
   };
 }
 
-export function PaperForestPanel() {
+function PaperForestPanelInner() {
   const prefs = useRef(readPrefs());
-  const [boot, setBoot] = useState({ loading: true, settings: null, overview: null, error: "" });
+  const [boot, setBoot] = useState({ loading: true, settings: null, overview: null, writingOverview: null, writingError: "", error: "" });
   const [bootError, setBootError] = useState("");
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState("overview");
+  const [area, setArea] = useState("library");
+  const [conceptArea, setConceptArea] = useState("library");
   const [forestId, setForestId] = useState("");
   const [treeId, setTreeId] = useState("");
   const [nodeId, setNodeId] = useState("");
@@ -116,17 +121,34 @@ export function PaperForestPanel() {
     try {
       const settings = await api("/settings");
       if (!settings.configured) {
-        setBoot({ loading: false, settings, overview: null, error: "" });
+        setBoot({ loading: false, settings, overview: null, writingOverview: null, writingError: "", error: "" });
         setBootError("");
         return;
       }
-      const overview = await api("/overview", { allowNotOk: true });
+      const [overview, writingOverview] = await Promise.all([
+        api("/overview", { allowNotOk: true }),
+        api("/overview", { area: "writing", allowNotOk: true }).catch(() => null),
+      ]);
       if (overview?.ok === false) {
-        setBoot({ loading: false, settings, overview: null, error: overview.reason || "论文库索引失败" });
+        setBoot({
+          loading: false,
+          settings,
+          overview: null,
+          writingOverview: writingOverview?.ok === false ? null : writingOverview ?? null,
+          writingError: writingOverview?.ok === false ? writingOverview.reason || "" : "",
+          error: overview.reason || "论文库索引失败",
+        });
         setBootError(overview.reason || "");
         return;
       }
-      setBoot({ loading: false, settings, overview, error: "" });
+      setBoot({
+        loading: false,
+        settings,
+        overview,
+        writingOverview: writingOverview?.ok === false ? null : writingOverview ?? null,
+        writingError: writingOverview?.ok === false ? writingOverview.reason || "" : "",
+        error: "",
+      });
       setBootError("");
       const forests = overview?.forests ?? [];
       const savedForest = prefs.current.forestId;
@@ -175,8 +197,18 @@ export function PaperForestPanel() {
 
   const settings = boot.settings;
   const overview = boot.overview;
-  const papers = overview?.forests ?? [];
+  const writingOverview = boot.writingOverview;
+  const libraryPapers = overview?.forests ?? [];
+  const writingPapers = writingOverview?.forests ?? [];
+  const activeOverview = area === "writing" ? writingOverview : overview;
+  const papers = area === "writing" ? writingPapers : libraryPapers;
   const currentPaper = papers.find((paper) => paper.id === forestId);
+
+  const pickForestFor = (areaName, currentId) => {
+    const list = areaName === "writing" ? writingPapers : libraryPapers;
+    if (list.some((paper) => paper.id === currentId)) return currentId;
+    return list[0]?.id || "";
+  };
 
   const recordRecent = useCallback((id) => {
     if (!id) return;
@@ -200,9 +232,18 @@ export function PaperForestPanel() {
   const refresh = async () => {
     setBusy(true);
     try {
-      const next = await api("/refresh", { method: "POST", timeout: 120000 });
-      setBoot((current) => ({ ...current, overview: next, error: "" }));
-      const forests = next?.forests ?? [];
+      const [next, nextWriting] = await Promise.all([
+        api("/refresh", { method: "POST", timeout: 120000 }),
+        api("/refresh", { method: "POST", timeout: 120000, area: "writing" }).catch(() => null),
+      ]);
+      setBoot((current) => ({
+        ...current,
+        overview: next,
+        writingOverview: nextWriting?.ok === false ? null : nextWriting ?? current.writingOverview,
+        writingError: nextWriting?.ok === false ? nextWriting.reason || "" : current.writingError,
+        error: "",
+      }));
+      const forests = area === "writing" ? nextWriting?.forests ?? [] : next?.forests ?? [];
       setForestId((current) => (forests.some((paper) => paper.id === current) ? current : forests[0]?.id || ""));
       push("索引已刷新", "success");
     } catch (error) {
@@ -216,8 +257,19 @@ export function PaperForestPanel() {
     setBusy(true);
     try {
       await api("/settings", { json: { libraryRoot: path } });
-      const [nextSettings, nextOverview] = await Promise.all([api("/settings"), api("/overview")]);
-      setBoot({ loading: false, settings: nextSettings, overview: nextOverview, error: "" });
+      const [nextSettings, nextOverview, nextWriting] = await Promise.all([
+        api("/settings"),
+        api("/overview"),
+        api("/overview", { area: "writing", allowNotOk: true }).catch(() => null),
+      ]);
+      setBoot({
+        loading: false,
+        settings: nextSettings,
+        overview: nextOverview,
+        writingOverview: nextWriting?.ok === false ? null : nextWriting ?? null,
+        writingError: nextWriting?.ok === false ? nextWriting.reason || "" : "",
+        error: "",
+      });
       const forests = nextOverview?.forests ?? [];
       if (!forests.some((paper) => paper.id === forestId)) setForestId(forests[0]?.id || "");
       push("论文库已更新", "success");
@@ -231,7 +283,7 @@ export function PaperForestPanel() {
   const validate = async (fix) => {
     setBusy(true);
     try {
-      const result = await api("/validate", { json: { fix } });
+      const result = await api("/validate", { json: { fix, area: area === "writing" ? "writing" : "library" } });
       setValidation(result);
       setSettingsOpen(true);
       push(result.ok ? "校验通过" : "校验发现需要处理的问题", result.ok ? "success" : "error");
@@ -274,8 +326,31 @@ export function PaperForestPanel() {
     setView("reader");
   };
 
-  const openLibrary = () => setView("library");
-  const openPapers = () => setView("papers");
+  const openLibrary = () => {
+    setArea("library");
+    setForestId((current) => pickForestFor("library", current));
+    setView("library");
+  };
+  const openWriting = () => {
+    setArea("writing");
+    setForestId((current) => pickForestFor("writing", current));
+    setView("writing");
+  };
+  const openPapers = () => {
+    setArea("library");
+    setForestId((current) => pickForestFor("library", current));
+    setView("papers");
+  };
+  const openHome = () => {
+    setArea("library");
+    setForestId((current) => pickForestFor("library", current));
+    setView("overview");
+  };
+  const openConcept = (id, areaName = area) => {
+    if (!id) return;
+    setConceptId(id);
+    setConceptArea(areaName === "writing" ? "writing" : "library");
+  };
 
   const changeLibraryView = (next) => {
     if (!LIBRARY_VIEWS.includes(next)) return;
@@ -290,24 +365,25 @@ export function PaperForestPanel() {
   };
 
   const navigate = (id) => {
-    if (id === "papers") openPapers();
-    else if (id === "library" || id === "forest") openLibrary();
-    else if (id === "graph") openGraph("");
-    else if (id === "reader") {
-      if (papers.length) openReader(forestId || papers[0]?.id);
-      else {
-        push("论文库里还没有论文", "info");
-        openLibrary();
-      }
-    }
-    else setView("overview");
+    const target = resolveRailTarget(id, { papers, forestId, area });
+    if (target.notice) push(target.notice, "info");
+    if (target.view === "forest" && target.paperId) {
+      if (view === "forest" && forestId === target.paperId) return;
+      openForest(target.paperId);
+    } else if (target.view === "reader" && target.paperId) {
+      openReader(target.paperId);
+    } else if (target.view === "library") openLibrary();
+    else if (target.view === "writing") openWriting();
+    else if (target.view === "papers") openPapers();
+    else if (target.view === "graph") openGraph("");
+    else openHome();
   };
 
   const navigateSearch = (result) => {
     if (result.type === "paper") openForest(result.forestId || result.id);
     else if (result.type === "tree") openForest(result.forestId, result.treeId);
     else if (result.type === "node") openForest(result.forestId, result.treeId, result.nodeId);
-    else if (result.type === "concept") setConceptId(result.conceptId || result.id);
+    else if (result.type === "concept") openConcept(result.conceptId || result.id);
   };
 
   const rootRef = useRef(null);
@@ -376,44 +452,50 @@ export function PaperForestPanel() {
   }
 
   const readerPaper = papers.find((paper) => paper.id === forestId) || papers[0];
+  const fallbackView = area === "writing" ? "writing" : "overview";
+  const resolvedView = view === "forest" && !forestId ? fallbackView : view === "reader" && !readerPaper ? fallbackView : view;
+  const backToArea = () => setView(area === "writing" ? "writing" : "library");
   let page = null;
-  if (view === "forest" && forestId) {
+  if (resolvedView === "forest") {
     page = h(ForestPage, {
       key: forestId,
       forestId,
       papers,
-      onOpenLibrary: () => setView("library"),
+      area,
+      onOpenLibrary: backToArea,
       initialTreeId: treeId,
       initialNodeId: nodeId,
       onSwitchPaper: (id) => openForest(id),
       onOpenReader: openReader,
       onOpenGraph: openGraph,
-      onConcept: setConceptId,
-      onBack: openLibrary,
+      onConcept: (id) => openConcept(id, area),
+      onBack: backToArea,
     });
-  } else if (view === "library") {
+  } else if (resolvedView === "library" || resolvedView === "writing") {
+    const isWriting = resolvedView === "writing";
     page = h(LibraryPage, {
-      overview,
-      papers,
+      mode: resolvedView,
+      overview: isWriting ? writingOverview : overview,
+      papers: isWriting ? writingPapers : libraryPapers,
       loading: boot.loading,
-      error: boot.error,
+      error: isWriting ? boot.writingError : boot.error,
       busy,
       viewMode: libraryView,
       onViewMode: changeLibraryView,
       filters: libraryFilters,
       onFilters: changeLibraryFilters,
       onOpenForest: (id) => openForest(id),
-      onOpenReader: openReader,
+      onOpenReader: isWriting ? undefined : openReader,
       onOpenSettings: () => setSettingsOpen(true),
       onRefresh: refresh,
-      onUpload: () => {
+      onUpload: isWriting ? undefined : () => {
         setSettingsFocus("upload");
         setSettingsOpen(true);
       },
     });
-  } else if (view === "papers") {
+  } else if (resolvedView === "papers") {
     page = h(PapersPage, {
-      papers,
+      papers: libraryPapers,
       root: overview?.root || "",
       currentId: forestId,
       recent,
@@ -428,21 +510,23 @@ export function PaperForestPanel() {
         setSettingsOpen(true);
       },
     });
-  } else if (view === "graph") {
+  } else if (resolvedView === "graph") {
     page = h(GraphPage, {
       key: `${graphForest}:${graphScope}`,
       forestId: graphForest,
       forests: papers,
       initialScope: graphScope,
+      area,
       onOpenForest: (id) => openForest(id),
-      onOpenConcept: setConceptId,
+      onOpenConcept: (id) => openConcept(id, area),
       onOpenNode: openForest,
     });
-  } else if (view === "reader" && readerPaper) {
+  } else if (resolvedView === "reader" && readerPaper) {
     page = h(ReaderPage, {
       papers,
       paperId: readerPaper.id,
       lang,
+      area,
       onSelectPaper: (id) => {
         const nextPaper = papers.find((paper) => paper.id === id);
         const nextLang = nextPaper?.sources?.[lang] ? lang : nextPaper?.sources?.zh ? "zh" : nextPaper?.sources?.en ? "en" : lang;
@@ -460,7 +544,7 @@ export function PaperForestPanel() {
   } else {
     page = h(OverviewPage, {
       overview,
-      papers,
+      papers: libraryPapers,
       loading: boot.loading,
       error: boot.error,
       busy,
@@ -471,7 +555,7 @@ export function PaperForestPanel() {
       onOpenLibrary: openLibrary,
       onOpenPapers: openPapers,
       onOpenGraph: () => openGraph(""),
-      onOpenConcept: setConceptId,
+      onOpenConcept: (id) => openConcept(id, "library"),
       onOpenSettings: () => setSettingsOpen(true),
       onValidate: () => validate(false),
       onUpload: () => {
@@ -482,8 +566,8 @@ export function PaperForestPanel() {
     });
   }
 
-  const railView = view === "forest" ? "library" : view;
-  const topbarPaper = view === "forest" || view === "reader" ? currentPaper || readerPaper : null;
+  const topbarPaper = resolvedView === "forest" || resolvedView === "reader" ? currentPaper || readerPaper : null;
+  const pageBoundaryKey = [resolvedView, area, forestId, graphForest, graphScope, conceptId].join(":");
   return h(
     "div",
     { className: "pf-root", ref: attachRoot },
@@ -491,9 +575,11 @@ export function PaperForestPanel() {
       "div",
       { className: "pf-shell" },
       h(Rail, {
-        view: railView,
+        view: resolvedView,
         forestId,
         overview,
+        writingOverview,
+        area,
         onNavigate: navigate,
         onSearch: () => setSearchOpen(true),
         onSettings: () => {
@@ -506,10 +592,10 @@ export function PaperForestPanel() {
         "main",
         { className: "pf-main" },
         h(Topbar, {
-          view,
+          view: resolvedView,
           paper: topbarPaper,
           busy,
-          onHome: () => setView("overview"),
+          onHome: openHome,
           onPaper: topbarPaper ? () => openForest(topbarPaper.id) : null,
           onSearch: () => setSearchOpen(true),
           onRefresh: refresh,
@@ -518,10 +604,22 @@ export function PaperForestPanel() {
           setSettingsOpen(true);
         },
         }),
-        h("div", { className: ["pf-content", view === "reader" ? "is-reader" : "", view === "forest" ? "is-forest" : ""].filter(Boolean).join(" "), ref: contentRef }, page),
+        h(
+          "div",
+          { className: ["pf-content", resolvedView === "reader" ? "is-reader" : "", resolvedView === "forest" ? "is-forest" : ""].filter(Boolean).join(" "), ref: contentRef },
+          h(
+            ErrorBoundary,
+            {
+              key: pageBoundaryKey,
+              title: "这个页面暂时无法显示",
+              description: "页面渲染时遇到异常。可以重试，或从左侧切换到其他页面继续查看。",
+            },
+            page,
+          ),
+        ),
       ),
     ),
-    h(SearchOverlay, { open: searchOpen, onClose: () => setSearchOpen(false), papers, onNavigate: navigateSearch }),
+    h(SearchOverlay, { open: searchOpen, onClose: () => setSearchOpen(false), papers, area, onNavigate: navigateSearch }),
     h(SettingsDrawer, {
       open: settingsOpen,
       focus: settingsFocus,
@@ -539,29 +637,142 @@ export function PaperForestPanel() {
     }),
     h(ConceptDrawer, {
       conceptId,
+      area: conceptArea,
       onClose: () => setConceptId(""),
       onOpenForest: (id) => {
         setConceptId("");
+        if (conceptArea !== area) setArea(conceptArea);
         openForest(id);
       },
       onOpenNode: (fid, tid, nid) => {
         setConceptId("");
+        if (conceptArea !== area) setArea(conceptArea);
         openForest(fid, tid, nid);
       },
-      onConcept: setConceptId,
+      onConcept: (id) => openConcept(id, conceptArea),
     }),
     h(ToastStack, { toasts, onDismiss: dismiss }),
   );
 }
 
+export function PaperForestPanel() {
+  return h(
+    ErrorBoundary,
+    {
+      title: "论文森林界面遇到错误",
+      description: "界面渲染被中断，其他功能不受影响。重新加载即可恢复。",
+      resetLabel: "重新加载界面",
+      onReset: () => {
+        if (typeof window !== "undefined") window.location.reload();
+      },
+    },
+    h(PaperForestPanelInner),
+  );
+}
+
 export const inject = ["slots"];
 
+function PaperForestSettingsEmblem() {
+  return h(
+    "span",
+    { className: "pf-settings-emblem", role: "img", "aria-label": "我的徽记" },
+    h("img", { src: EMBLEM_URL, alt: "", draggable: false }),
+  );
+}
+
+function GuideStep(number, title, text) {
+  return h(
+    "li",
+    { className: "pf-settings-step" },
+    h("span", { className: "pf-settings-step-num" }, String(number)),
+    h(
+      "div",
+      { className: "pf-settings-step-copy" },
+      h("strong", { className: "pf-settings-step-title" }, title),
+      h("p", { className: "pf-settings-step-text" }, text),
+    ),
+  );
+}
+
+export function PaperForestSettingsPage() {
+  return h(
+    "div",
+    { className: "pf-settings-page" },
+    h(
+      "header",
+      { className: "pf-settings-header" },
+      h(
+        "div",
+        { className: "pf-settings-head-copy" },
+        h("h2", { className: "pf-settings-title" }, "论文森林"),
+        h("p", { className: "pf-settings-lede" }, "把一篇论文，长成一片可以漫游的森林。"),
+      ),
+      PaperForestSettingsEmblem(),
+    ),
+    h(
+      "section",
+      { className: "pf-settings-card" },
+      h("h3", { className: "pf-settings-card-title" }, "从这里开始"),
+      h(
+        "p",
+        { className: "pf-settings-card-intro" },
+        "插件直接接管 paper2forest 的展示层，不需要单独启动服务。",
+      ),
+      h(
+        "ol",
+        { className: "pf-settings-steps" },
+        GuideStep(
+          1,
+          "选择论文库根目录",
+          "打开论文森林界面里的「设置」，选择论文库根目录；目录应包含 dirs.json，或 references/researches、references/surveys。",
+        ),
+        GuideStep(
+          2,
+          "在森林里浏览",
+          "从左侧栏进入「论文森林」，在概览、论文面板、论文库、森林、概念网络和精读之间切换。",
+        ),
+        GuideStep(
+          3,
+          "搜索与校验",
+          "按 Ctrl K 搜索论文、结构树、节点和概念；交付前运行一次校验，把报告里的问题修正。",
+        ),
+      ),
+    ),
+    h(
+      "div",
+      { className: "pf-settings-note" },
+      h("span", { className: "pf-settings-note-mark", "aria-hidden": "true" }, "i"),
+      h(
+        "p",
+        { className: "pf-settings-note-text" },
+        "论文写作区位于 <libraryRoot>/writing/，与论文库在列表、森林、概念网络、搜索和校验中分区隔离，不会混在一起。",
+      ),
+    ),
+  );
+}
+
+export function PaperForestBundleSettings(props) {
+  const subject = props && props.subject;
+  if (
+    !subject ||
+    subject.kind !== "bundle" ||
+    !subject.pkg ||
+    subject.pkg.name !== "@kittensleepwalk/dsh-paper-forest"
+  ) {
+    return null;
+  }
+  return PaperForestSettingsPage();
+}
+
 export function apply(ctx) {
-  if (typeof document !== "undefined" && !document.querySelector("style[data-dsh-paper-forest]")) {
-    const style = document.createElement("style");
-    style.dataset.dshPaperForest = "true";
-    style.textContent = __CSS__;
-    document.head.appendChild(style);
+  if (typeof document !== "undefined") {
+    let style = document.querySelector("style[data-dsh-paper-forest]");
+    if (!style) {
+      style = document.createElement("style");
+      style.dataset.dshPaperForest = "true";
+      document.head.appendChild(style);
+    }
+    if (style.textContent !== __CSS__) style.textContent = __CSS__;
   }
   const slots = ctx.slots;
   if (!slots) return;
@@ -572,6 +783,15 @@ export function apply(ctx) {
   ctx.effect(() => {
     const dispose = slots.inject("sidebar.panellist", () =>
       slots.register({ name: "sidebar.panellist", id: PANEL_ID, order: 3, label: () => "论文森林" }, ForestNavIcon),
+    );
+    return () => dispose?.();
+  });
+  ctx.effect(() => {
+    const dispose = slots.inject("plugins.bundle.settings", () =>
+      slots.register(
+        { name: "plugins.bundle.settings", id: "dsh-paper-forest-settings", order: 144 },
+        PaperForestBundleSettings,
+      ),
     );
     return () => dispose?.();
   });

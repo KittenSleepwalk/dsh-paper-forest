@@ -1,24 +1,44 @@
 const NODE_WIDTH = 180;
 const NODE_HEIGHT = 44;
+const MAX_TREE_DEPTH = 512;
 
 function childrenOf(node) {
   return Array.isArray(node?.children) ? node.children : [];
 }
 
+function nodeIdOf(node) {
+  return node?.id == null ? "" : String(node.id);
+}
+
 export function countTree(node) {
   let total = 0;
-  const visit = (item) => {
+  const ids = new Set();
+  const objects = new Set();
+  const visit = (item, depth) => {
+    if (!item || typeof item !== "object" || depth > MAX_TREE_DEPTH) return;
+    const id = nodeIdOf(item);
+    if (objects.has(item) || (id && ids.has(id))) return;
+    if (id) ids.add(id);
+    objects.add(item);
     total += 1;
-    for (const child of childrenOf(item)) visit(child);
+    for (const child of childrenOf(item)) visit(child, depth + 1);
+    if (id) ids.delete(id);
+    objects.delete(item);
   };
-  visit(node);
+  visit(node, 0);
   return total;
 }
 
-export function flattenTree(node, depth = 0, output = []) {
-  if (!node) return output;
+export function flattenTree(node, depth = 0, output = [], ids = new Set(), objects = new Set()) {
+  if (!node || typeof node !== "object" || depth > MAX_TREE_DEPTH) return output;
+  const id = nodeIdOf(node);
+  if (objects.has(node) || (id && ids.has(id))) return output;
+  if (id) ids.add(id);
+  objects.add(node);
   output.push({ node, depth });
-  for (const child of childrenOf(node)) flattenTree(child, depth + 1, output);
+  for (const child of childrenOf(node)) flattenTree(child, depth + 1, output, ids, objects);
+  if (id) ids.delete(id);
+  objects.delete(node);
   return output;
 }
 
@@ -33,13 +53,22 @@ export function layoutTree(root, options = {}) {
   let leafIndex = 0;
   let maxDepth = 0;
   let nextKey = 0;
+  const ids = new Set();
+  const objects = new Set();
 
   const measure = (node, depth, parentKey) => {
+    if (!node || typeof node !== "object" || depth > MAX_TREE_DEPTH) return null;
+    const id = nodeIdOf(node);
+    if (objects.has(node) || (id && ids.has(id))) return null;
+    if (id) ids.add(id);
+    objects.add(node);
     const key = `n${nextKey++}`;
-    const children = childrenOf(node);
+    const children = childrenOf(node).filter(
+      (child) => child && typeof child === "object" && !objects.has(child) && !(nodeIdOf(child) && ids.has(nodeIdOf(child))),
+    );
     const record = {
       key,
-      id: String(node.id ?? ""),
+      id,
       name: String(node.name ?? node.id ?? "未命名"),
       tag: String(node.tag ?? ""),
       summary: String(node.summary ?? ""),
@@ -61,14 +90,23 @@ export function layoutTree(root, options = {}) {
     } else {
       for (const child of children) {
         const childRecord = measure(child, depth + 1, key);
+        if (!childRecord) continue;
         record.children.push(childRecord.key);
         edges.push({ from: key, to: childRecord.key });
       }
-      const first = nodes.find((item) => item.key === record.children[0]);
-      const last = nodes.find((item) => item.key === record.children[record.children.length - 1]);
-      record.y = ((first?.y ?? 0) + (last?.y ?? 0)) / 2;
+      if (record.children.length === 0) {
+        record.y = padding + leafIndex * gapY;
+        leafIndex += 1;
+        record.leaf = true;
+      } else {
+        const first = nodes.find((item) => item.key === record.children[0]);
+        const last = nodes.find((item) => item.key === record.children[record.children.length - 1]);
+        record.y = ((first?.y ?? 0) + (last?.y ?? 0)) / 2;
+      }
     }
     record.x = padding + depth * gapX;
+    if (id) ids.delete(id);
+    objects.delete(node);
     return record;
   };
 
@@ -103,11 +141,22 @@ export function edgePath(edge) {
 }
 
 export function findTreeNode(root, id) {
-  if (!root) return null;
-  if (String(root.id) === String(id)) return root;
-  for (const child of childrenOf(root)) {
-    const found = findTreeNode(child, id);
-    if (found) return found;
+  const target = String(id);
+  const stack = [{ node: root, depth: 0 }];
+  const objects = new Set();
+  const ids = new Set();
+  while (stack.length > 0) {
+    const { node, depth } = stack.pop();
+    if (!node || typeof node !== "object" || depth > MAX_TREE_DEPTH) continue;
+    const nodeId = nodeIdOf(node);
+    if (objects.has(node) || (nodeId && ids.has(nodeId))) continue;
+    if (nodeId === target) return node;
+    objects.add(node);
+    if (nodeId) ids.add(nodeId);
+    const children = childrenOf(node);
+    for (let index = children.length - 1; index >= 0; index -= 1) {
+      stack.push({ node: children[index], depth: depth + 1 });
+    }
   }
   return null;
 }

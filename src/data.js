@@ -281,14 +281,31 @@ function resolveAddress(root, paperDir, address) {
   return null;
 }
 
-function walkPmeta(node, visitor, parent = null, depth = 0, uid = "") {
-  if (!isObject(node)) return;
+const PMETA_MAX_DEPTH = 256;
+
+function walkPmeta(node, visitor, parent = null, depth = 0, uid = "", ancestors = new Set()) {
+  if (!isObject(node) || depth > PMETA_MAX_DEPTH) return;
   const id = asString(node.id).trim();
+  if (id && ancestors.has(id)) return;
+  const nextAncestors = id ? new Set(ancestors).add(id) : ancestors;
   const currentUid = uid ? `${uid}/${id || "node"}` : id || "root";
   visitor(node, parent, depth, currentUid);
+  walkPmetaChildren(node, id, visitor, node, depth, currentUid, nextAncestors, 0);
+}
+
+function walkPmetaChildren(node, ownId, visitor, parent, depth, uid, ancestors, wrapperHops) {
+  if (depth >= PMETA_MAX_DEPTH || wrapperHops > PMETA_MAX_DEPTH) return;
   for (const [index, child] of asArray(node.children).entries()) {
     if (!isObject(child)) continue;
-    walkPmeta(child, visitor, node, depth + 1, `${currentUid}:${index}`);
+    const childId = asString(child.id).trim();
+    const childUid = `${uid}:${index}`;
+    if (ownId && childId === ownId) {
+      // 有些综述把完整树包在一个与根同 id 的外壳节点里（如 S12-MECIoT）。
+      // 这里不重复访问外壳本身，只下钻它的 children，避免丢整棵树。
+      walkPmetaChildren(child, ownId, visitor, parent, depth, `${childUid}:self`, ancestors, wrapperHops + 1);
+      continue;
+    }
+    walkPmeta(child, visitor, parent, depth + 1, childUid, ancestors);
   }
 }
 
@@ -451,6 +468,7 @@ function scanForest(root, base, dirName, warnings, conceptAppearances) {
     updatedAt: updatedAt || null,
   };
   Object.defineProperty(forest, "_dirAbs", { value: paperDir, enumerable: false });
+  Object.defineProperty(forest, "_root", { value: root, enumerable: false });
   for (const concept of conceptUnion.values()) {
     const bucket = conceptAppearances.get(concept.id) ?? [];
     if (!bucket.some((item) => item.forestId === id)) {
@@ -520,7 +538,8 @@ export function findTree(forest, treeId) {
 
 export function getTreePmeta(root, forest, tree) {
   if (tree._pmeta) return tree._pmeta;
-  const absolute = tree.relAddress ? join(root, tree.relAddress) : resolveAddress(root, forest._dirAbs, tree.address);
+  const baseRoot = forest?._root ?? root;
+  const absolute = tree.relAddress ? join(baseRoot, tree.relAddress) : resolveAddress(baseRoot, forest._dirAbs, tree.address);
   if (!absolute || !isFile(absolute)) return null;
   try {
     const pmeta = readJsonFile(absolute);
@@ -596,9 +615,10 @@ export function loadNodeDetail(root, index, forestId, treeId, nodeId) {
   if (!pmeta) return { ok: false, reason: `无法读取 ${tree.address}` };
   const node = findNode(pmeta, nodeId);
   if (!node) return { ok: false, reason: `找不到节点：${nodeId}` };
+  const view = normalizePmetaTree(node);
   const read = readNodeContent(root, forest, node);
   const frontmatter = read.frontmatter ?? {};
-  const related = collectNodeConcepts(node);
+  const related = collectNodeConcepts(view);
   const refs = uniqueStrings(asArray(frontmatter.refs));
   for (const ref of refs) {
     if (!related.some((item) => item.id === ref)) {
@@ -614,11 +634,11 @@ export function loadNodeDetail(root, index, forestId, treeId, nodeId) {
       summary: asString(node.summary).trim(),
       address: asString(node.address).trim(),
       details: isObject(node.details) ? node.details : {},
-      children: asArray(node.children).map((child) => ({
-        id: asString(child.id),
-        title: asString(child.name).trim() || asString(child.id),
-        tag: asString(child.tag).trim(),
-        summary: asString(child.summary).trim(),
+      children: view.children.map((child) => ({
+        id: child.id,
+        title: child.name || child.id,
+        tag: child.tag,
+        summary: child.summary,
       })),
     },
     paper: { id: forest.id, title: forest.title, kind: forest.kind },
@@ -721,7 +741,7 @@ export function loadConcept(root, index, conceptId) {
   };
 }
 
-export function loadForestDetail(root, index, forestId) {
+export function loadForestDetail(root, index, forestId, options = {}) {
   const forest = findForest(index, forestId);
   if (!forest) return { ok: false, reason: `找不到论文：${forestId}` };
   const trees = forest.trees.map((tree) => {
@@ -736,6 +756,29 @@ export function loadForestDetail(root, index, forestId) {
       root: pmeta ? normalizePmetaTree(pmeta) : null,
     };
   });
+  if (forest.kind === "survey") {
+    for (const { forest: cited, ref } of matchCitedResearchForests(index, forest, options.referenceForests)) {
+      const citedTrees = asArray(cited.trees);
+      const citedTree =
+        citedTrees.find((item) => item.id === "master" && !item.missing) ??
+        citedTrees.find((item) => !item.missing) ??
+        citedTrees[0];
+      if (!citedTree) continue;
+      const pmeta = getTreePmeta(options.referenceRoot ?? root, cited, citedTree);
+      trees.push({
+        id: `cited:${cited.id}:${citedTree.id}`,
+        title: `${researchShortName(cited, ref)}论文`,
+        address: citedTree.address,
+        origin: "cited",
+        forestId: cited.id,
+        treeId: citedTree.id,
+        nodeCount: citedTree.nodeCount,
+        conceptCount: citedTree.conceptCount,
+        missing: citedTree.missing ?? !pmeta,
+        root: pmeta ? normalizePmetaTree(pmeta) : null,
+      });
+    }
+  }
   return {
     ok: true,
     paper: {
@@ -758,18 +801,181 @@ export function loadForestDetail(root, index, forestId) {
   };
 }
 
-function normalizePmetaTree(node) {
+// 注意：citationSourceKey / citationAliasKey / researchIdSuffixKey / referenceMatchesCandidate 的匹配规则
+// 与 skill/scripts/validate.mjs 中「综述被引论文覆盖校验」保持同步；改一处须同步另一处。
+export function citationSourceKey(value) {
+  const raw = asString(value).trim().toLowerCase();
+  if (!raw) return "";
+  const arxiv = raw.match(/(\d{4}\.\d{4,5})(?:v\d+)?/);
+  if (arxiv) return `arxiv:${arxiv[1]}`;
+  const text = raw
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .replace(/^doi:\s*/, "")
+    .replace(/\/+$/, "");
+  return normalizeAlnum(text) || text;
+}
+
+export function citationAliasKey(name) {
+  // agents.json 里的文献名有 `ref-react`、`ref-74-react` 两种写法：去掉数字序号前缀再归一化。
+  return normalizeAlnum(
+    asString(name)
+      .replace(/^ref-/i, "")
+      .replace(/^(?:\d+-)+/, "")
+  );
+}
+
+function normalizeAlnum(value) {
+  return asString(value).toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function researchShortName(forest, ref) {
+  const id = asString(forest?.id).trim();
+  const dash = id.indexOf("-");
+  const suffix = dash >= 0 ? id.slice(dash + 1) : id;
+  return (
+    asString(suffix).trim() ||
+    asString(ref?.name).replace(/^ref-/i, "").trim() ||
+    asString(forest?.title).trim() ||
+    id
+  );
+}
+
+function researchIdSuffixKey(id) {
+  const text = asString(id).trim();
+  const dash = text.indexOf("-");
+  return normalizeAlnum(dash >= 0 ? text.slice(dash + 1) : text);
+}
+
+function readSurveyReferenceItems(forest) {
+  const dir = forest?._dirAbs;
+  if (!dir) return [];
+  const file = join(dir, "agents.json");
+  if (!isFile(file)) return [];
+  try {
+    const data = readJsonFile(file);
+    return asArray(data?.children)
+      .filter((item) => isObject(item) && item.role === "reference" && asString(item.name).trim())
+      .map((item) => ({
+        name: asString(item.name).trim(),
+        source: asString(item.source).trim(),
+        subagent: asString(item.subagent).trim(),
+        confidence: item.confidence == null ? null : Number(item.confidence),
+        depth: item.depth == null ? 1 : Number(item.depth),
+      }));
+  } catch {
+    return [];
+  }
+}
+
+function citedResearchCandidates(index, surveyForest, referenceForests) {
+  const seen = new Set();
+  const pool = [];
+  for (const forest of [...asArray(referenceForests), ...asArray(index?.forests)]) {
+    if (!forest || forest.kind !== "research" || !forest.id || forest.id === surveyForest.id) continue;
+    if (seen.has(forest.id)) continue;
+    seen.add(forest.id);
+    pool.push(forest);
+  }
+  return pool
+    .map((forest) => ({
+      forest,
+      sourceKey: citationSourceKey(forest.details?.source),
+      aliasKey: researchIdSuffixKey(forest.id),
+      titleKey: normalizeAlnum(forest.title),
+    }));
+}
+
+function referenceMatchesCandidate(ref, item) {
+  const refSource = citationSourceKey(ref.source);
+  const refSourceAlnum = normalizeAlnum(ref.source);
+  const refAlias = citationAliasKey(ref.name);
+  const bySource = Boolean(refSource && item.sourceKey && refSource === item.sourceKey);
+  const byAlias = Boolean(refAlias && item.aliasKey && refAlias === item.aliasKey);
+  const byTitle = Boolean(
+    item.titleKey && item.titleKey.length >= 12 && refSourceAlnum.includes(item.titleKey)
+  );
+  return bySource || byAlias || byTitle;
+}
+
+// 列出综述在 agents.json 中登记的每条被引论文及其落实状态：
+// parsed = 库内已有匹配的研究论文森林（复用）；pending = 尚未解析/未匹配到研究森林。
+export function surveyReferenceStatuses(index, surveyForest, referenceForests) {
+  if (surveyForest?.kind !== "survey" || !Array.isArray(index?.forests)) return [];
+  const refs = readSurveyReferenceItems(surveyForest);
+  if (refs.length === 0) return [];
+  const candidates = citedResearchCandidates(index, surveyForest, referenceForests);
+  return refs.map((ref) => {
+    const hit = candidates.find((item) => referenceMatchesCandidate(ref, item)) ?? null;
+    return {
+      ...ref,
+      status: hit ? "parsed" : "pending",
+      matchedForestId: hit ? hit.forest.id : "",
+      matchedTitle: hit ? asString(hit.forest.title) : "",
+    };
+  });
+}
+
+export function matchCitedResearchForests(index, surveyForest, referenceForests) {
+  if (surveyForest?.kind !== "survey" || !Array.isArray(index?.forests)) return [];
+  const refs = readSurveyReferenceItems(surveyForest);
+  if (refs.length === 0) return [];
+  const candidates = citedResearchCandidates(index, surveyForest, referenceForests);
+  const matched = [];
+  const seen = new Set();
+  for (const ref of refs) {
+    for (const item of candidates) {
+      if (seen.has(item.forest.id)) continue;
+      if (!referenceMatchesCandidate(ref, item)) continue;
+      seen.add(item.forest.id);
+      matched.push({ forest: item.forest, ref });
+      break;
+    }
+  }
+  return matched;
+}
+
+function normalizePmetaTree(node, ancestors = new Set(), depth = 0) {
   const id = asString(node?.id).trim();
-  return {
-    id,
-    name: asString(node?.name).trim() || id,
+  const nextAncestors = id ? new Set(ancestors).add(id) : ancestors;
+  const meta = {
+    name: asString(node?.name).trim(),
     tag: asString(node?.tag).trim(),
     summary: asString(node?.summary).trim(),
     address: asString(node?.address).trim(),
-    children: asArray(node?.children)
-      .filter(isObject)
-      .map((child) => normalizePmetaTree(child)),
   };
+  const children = [];
+  if (depth < PMETA_MAX_DEPTH) {
+    collectNormalizedChildren(node, id, nextAncestors, depth, children, meta, 0);
+  }
+  return {
+    id,
+    name: meta.name || id,
+    tag: meta.tag,
+    summary: meta.summary,
+    address: meta.address,
+    children,
+  };
+}
+
+function collectNormalizedChildren(node, ownId, ancestors, depth, children, meta, wrapperHops) {
+  if (depth > PMETA_MAX_DEPTH || wrapperHops > PMETA_MAX_DEPTH) return;
+  for (const child of asArray(node?.children)) {
+    if (!isObject(child)) continue;
+    const childId = asString(child.id).trim();
+    if (!childId) continue;
+    if (ownId && childId === ownId) {
+      // 同 id 外壳：把外壳缺省的字段与它的真实 children 并入当前节点。
+      if (!meta.name) meta.name = asString(child.name).trim();
+      if (!meta.tag) meta.tag = asString(child.tag).trim();
+      if (!meta.summary) meta.summary = asString(child.summary).trim();
+      if (!meta.address) meta.address = asString(child.address).trim();
+      collectNormalizedChildren(child, ownId, ancestors, depth, children, meta, wrapperHops + 1);
+      continue;
+    }
+    if (ancestors.has(childId)) continue;
+    children.push(normalizePmetaTree(child, ancestors, depth + 1));
+  }
 }
 
 export function loadGraph(root, index, options = {}) {

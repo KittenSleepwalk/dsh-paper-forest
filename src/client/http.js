@@ -1,9 +1,16 @@
 const API_BASE = "/paper-forest/api";
 
+function withArea(route, area) {
+  if (area !== "writing") return route;
+  const [base, query = ""] = route.split("?");
+  if (/(?:^|&)area=/.test(query)) return route;
+  return `${base}?${query ? `${query}&` : ""}area=writing`;
+}
+
 export async function api(path, options = {}) {
   // 调用方有的写 "overview"、有的写 "/overview"，统一补斜杠，
   // 否则会拼成 /paper-forest/api/overview 这种 404。
-  const route = path.startsWith("/") ? path : `/${path}`;
+  const route = withArea(path.startsWith("/") ? path : `/${path}`, options.area);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeout ?? 30000);
   const headers = { accept: "application/json", ...(options.headers ?? {}) };
@@ -41,11 +48,12 @@ export async function api(path, options = {}) {
   }
 }
 
-export function fileUrl(path, download = false) {
+export function fileUrl(path, download = false, area = "") {
   if (!path) return "";
   if (/^(?:https?:|data:)/i.test(path)) return path;
   const params = new URLSearchParams({ path: String(path) });
   if (download) params.set("download", "1");
+  if (area === "writing") params.set("area", "writing");
   return `${API_BASE}/file?${params.toString()}`;
 }
 

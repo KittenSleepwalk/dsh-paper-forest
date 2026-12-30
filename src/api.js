@@ -1,4 +1,4 @@
-import { createReadStream, existsSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { libraryShape } from "./data.js";
 import { PLUGIN_NAME, asString, shortError } from "./shared.js";
 
@@ -39,11 +39,17 @@ function parseBool(value) {
 }
 
 export function createApiHandler(options) {
-  const { store, getConfig, saveConfig, candidates, bodyLimit } = options;
+  const { store, writingStore, getConfig, saveConfig, candidates, bodyLimit } = options;
   const limit = bodyLimit ?? 64 * 1024;
+  const writingConfigured = () => Boolean(writingStore && writingStore.root());
+  const storeFor = (scope) => (scope === "writing" && writingConfigured() ? writingStore : store);
+  const requestScope = (url, path) => {
+    const explicit = asString(url.searchParams.get("area") || (path === "api/graph" ? "" : url.searchParams.get("scope"))).trim();
+    return explicit === "writing" && writingConfigured() ? "writing" : "library";
+  };
 
-  const sendFile = (req, res, rel, download) => {
-    const info = store.fileInfo(rel);
+  const sendFile = (req, res, rel, download, activeStore = store) => {
+    const info = activeStore.fileInfo(rel);
     if (!info) {
       sendJson(res, 404, { ok: false, reason: "文件不存在或路径不合法" });
       return;
@@ -89,9 +95,29 @@ export function createApiHandler(options) {
       const url = new URL(req.url || "/", "http://paper-forest.local");
       const path = url.pathname.replace(/^\/paper-forest\/?/, "");
       const method = (req.method || "GET").toUpperCase();
+      const activeStore = storeFor(requestScope(url, path));
+
+      if (path === "api/asset/emblem") {
+        if (method !== "GET") return methodNotAllowed(res, ["GET"]);
+        let data;
+        try {
+          data = readFileSync(new URL("../assets/emblem.png", import.meta.url));
+        } catch {
+          sendJson(res, 404, { ok: false, reason: "资源不存在" });
+          return;
+        }
+        res.writeHead(200, {
+          "content-type": "image/png",
+          "cache-control": "public, max-age=86400",
+          "content-length": data.length,
+        });
+        res.end(data);
+        return;
+      }
 
       // 索引重建在 worker 里做；这里只等待结果，不阻塞主线程。
       await store.ready();
+      if (writingStore && writingStore !== store) await writingStore.ready();
 
       if (path === "api/health") {
         if (method !== "GET") return methodNotAllowed(res, ["GET"]);
@@ -107,6 +133,8 @@ export function createApiHandler(options) {
             ok: true,
             configured: Boolean(config.libraryRoot),
             libraryRoot: config.libraryRoot,
+            writingRoot: writingStore ? writingStore.root() : "",
+            writingStatus: writingStore ? writingStore.status() : undefined,
             candidates: candidates.map((path) => ({
               path,
               exists: existsSync(path),
@@ -126,8 +154,16 @@ export function createApiHandler(options) {
           }
           const saved = saveConfig({ libraryRoot: nextRoot });
           store.invalidate();
+          writingStore?.invalidate();
           await store.ready();
-          sendJson(res, 200, { ok: true, libraryRoot: saved.libraryRoot, status: store.status() });
+          if (writingStore) await writingStore.ready();
+          sendJson(res, 200, {
+            ok: true,
+            libraryRoot: saved.libraryRoot,
+            writingRoot: writingStore ? writingStore.root() : "",
+            status: store.status(),
+            writingStatus: writingStore ? writingStore.status() : undefined,
+          });
           return;
         }
         return methodNotAllowed(res, ["GET", "POST"]);
@@ -135,22 +171,24 @@ export function createApiHandler(options) {
 
       if (path === "api/overview") {
         if (method !== "GET") return methodNotAllowed(res, ["GET"]);
-        sendJson(res, 200, store.overview());
+        sendJson(res, 200, activeStore.overview());
         return;
       }
 
       if (path === "api/refresh") {
         if (method !== "POST") return methodNotAllowed(res, ["POST"]);
         store.invalidate();
+        writingStore?.invalidate();
         await store.ready();
-        sendJson(res, 200, store.overview());
+        if (writingStore) await writingStore.ready();
+        sendJson(res, 200, activeStore.overview());
         return;
       }
 
       if (path.startsWith("api/forest/")) {
         if (method !== "GET") return methodNotAllowed(res, ["GET"]);
         const id = decodeURIComponent(path.slice("api/forest/".length));
-        sendJson(res, 200, store.forest(id));
+        sendJson(res, 200, activeStore.forest(id));
         return;
       }
 
@@ -159,7 +197,7 @@ export function createApiHandler(options) {
         sendJson(
           res,
           200,
-          store.node(
+          activeStore.node(
             url.searchParams.get("forest") ?? "",
             url.searchParams.get("tree") ?? "",
             url.searchParams.get("id") ?? "",
@@ -171,7 +209,7 @@ export function createApiHandler(options) {
       if (path.startsWith("api/concept/")) {
         if (method !== "GET") return methodNotAllowed(res, ["GET"]);
         const id = decodeURIComponent(path.slice("api/concept/".length));
-        sendJson(res, 200, store.concept(id));
+        sendJson(res, 200, activeStore.concept(id));
         return;
       }
 
@@ -180,7 +218,7 @@ export function createApiHandler(options) {
         sendJson(
           res,
           200,
-          store.reader(url.searchParams.get("forest") ?? "", url.searchParams.get("lang") === "zh" ? "zh" : "en"),
+          activeStore.reader(url.searchParams.get("forest") ?? "", url.searchParams.get("lang") === "zh" ? "zh" : "en"),
         );
         return;
       }
@@ -191,7 +229,7 @@ export function createApiHandler(options) {
         sendJson(
           res,
           200,
-          store.graph({
+          activeStore.graph({
             forestId: scope === "paper" ? url.searchParams.get("forest") ?? "" : "",
           }),
         );
@@ -204,14 +242,14 @@ export function createApiHandler(options) {
         sendJson(
           res,
           200,
-          store.search(url.searchParams.get("q") ?? "", Number.isFinite(limitValue) ? limitValue : 20),
+          activeStore.search(url.searchParams.get("q") ?? "", Number.isFinite(limitValue) ? limitValue : 20),
         );
         return;
       }
 
       if (path === "api/file") {
         if (method !== "GET") return methodNotAllowed(res, ["GET"]);
-        sendFile(req, res, url.searchParams.get("path") ?? "", parseBool(url.searchParams.get("download")));
+        sendFile(req, res, url.searchParams.get("path") ?? "", parseBool(url.searchParams.get("download")), activeStore);
         return;
       }
 
@@ -219,7 +257,7 @@ export function createApiHandler(options) {
         if (method !== "POST") return methodNotAllowed(res, ["POST"]);
         const name = url.searchParams.get("name") ?? "upload.pdf";
         const length = Number(req.headers["content-length"] ?? 0);
-        const saved = await store.saveUpload(name, req, length);
+        const saved = await activeStore.saveUpload(name, req, length);
         sendJson(res, 200, saved);
         return;
       }
@@ -227,7 +265,8 @@ export function createApiHandler(options) {
       if (path === "api/validate") {
         if (method !== "POST") return methodNotAllowed(res, ["POST"]);
         const body = await readJsonBody(req, limit);
-        sendJson(res, 200, await store.validate({ fix: Boolean(body.fix) }));
+        const scope = asString(body.area || body.scope).trim() === "writing" ? "writing" : "library";
+        sendJson(res, 200, await storeFor(scope).validate({ fix: Boolean(body.fix) }));
         return;
       }
 

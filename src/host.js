@@ -5,7 +5,7 @@ import { createApiHandler } from "./api.js";
 import { candidateRoots, configFile, readConfig, writeConfig } from "./config.js";
 import { PaperForestStore } from "./store.js";
 import { createPaperForestTool } from "./tool.js";
-import { PANEL_ID, PLUGIN_NAME, SKILL_NAME, shortError } from "./shared.js";
+import { PANEL_ID, PLUGIN_NAME, SKILL_NAME, shortError, writingRootFor } from "./shared.js";
 
 export const name = PLUGIN_NAME;
 export const inject = ["webServer", "skills", "tools"];
@@ -27,15 +27,34 @@ export function apply(ctx) {
       }
     },
   });
+  const writingStore = new PaperForestStore({
+    getRoot: () => (config.libraryRoot ? writingRootFor(config.libraryRoot) : ""),
+    scope: "writing",
+    getReferenceForests: () => {
+      const index = store.ensureIndex();
+      return index.ok ? index.forests : [];
+    },
+    getCatalogRoot: () => config.libraryRoot,
+    log: (message) => {
+      try {
+        ctx.logger?.info?.(`[paper-forest] writing: ${message}`);
+      } catch {
+        // ignore
+      }
+    },
+  });
 
   const saveConfig = (patch) => {
     const next = writeConfig(ctx, patch);
     config.libraryRoot = next.libraryRoot;
+    store.invalidate();
+    writingStore.invalidate();
     return next;
   };
 
   const handler = createApiHandler({
     store,
+    writingStore,
     getConfig: () => config,
     saveConfig,
     candidates: candidateRoots(ctx),
@@ -71,10 +90,11 @@ export function apply(ctx) {
       ctx.skills.register({
         name: SKILL_NAME,
         description:
-          "把论文/综述转换成四层知识森林（结构树 + 概念网络 + 原文/中文），写入论文库并用「论文森林」界面浏览。用户说“论文森林 / paper2forest / 把这篇论文做成森林 / 解析这篇 PDF”时使用。",
+          "把论文/综述转换成四层知识森林（结构树 + 概念网络 + 原文/中文），写入论文库并用「论文森林」界面浏览；也可用 paper_forest 的 write_* 动作把模型生成的论文树/综述森林写入「论文写作」分区（MR*/MS*）。用户说“论文森林 / paper2forest / 把这篇论文做成森林 / 解析这篇 PDF / 写论文并写入论文写作区”时使用。",
         whenToUse:
-          "需要解析论文 PDF/Markdown、判断研究论文或综述、生成 .pmeta 与骨架/概念文件、翻译中文、校验论文库格式，或在界面中浏览论文森林时。",
+          "需要解析论文 PDF/Markdown、判断研究论文或综述、生成 .pmeta 与骨架/概念文件、翻译中文、校验论文库格式、生成模型论文树/综述森林到论文写作区，或在界面中浏览论文森林时。",
         content: skillContent,
+        source: "runtime",
         provider: PLUGIN_NAME,
         invocation: { modelInvocable: true, userInvocable: true },
         resourceBase: { kind: "directory", path: skillDir },
@@ -82,7 +102,7 @@ export function apply(ctx) {
     "paper-forest: paper2forest skill",
   );
 
-  const tool = createPaperForestTool(store, {
+  const tool = createPaperForestTool({ library: store, writing: writingStore }, {
     skillDir,
     skillFile,
     scriptsDir,

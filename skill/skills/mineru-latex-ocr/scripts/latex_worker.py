@@ -7,7 +7,6 @@
 """
 import argparse
 import hashlib
-import json
 import os
 import shutil
 import sys
@@ -19,6 +18,8 @@ sys.dont_write_bytecode = True  # 不在插件技能目录写 __pycache__
 # 必须先 import（在 import 任何模型库前把缓存重定向到 D 盘）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import env_config  # noqa: F401
+from cache_util import merge_cache, read_cache
+from filelock import atomic_write_text
 
 if not env_config.mineru_root():
     print(env_config.config_problem() or "未配置本地模型位置", file=sys.stderr)
@@ -52,12 +53,7 @@ def main():
     parser.add_argument("--cache", default="")
     args = parser.parse_args()
 
-    cache = {}
-    if args.cache and os.path.exists(args.cache):
-        try:
-            cache = json.loads(Path(args.cache).read_text(encoding="utf-8"))
-        except Exception:
-            cache = {}
+    cache = read_cache(args.cache) if args.cache else {}
 
     images_dir = args.images
     if not os.path.isdir(images_dir):
@@ -76,6 +72,7 @@ def main():
 
     model = load_model()
     replacements = {}
+    new_entries = {}
     todo = []
     for name in formulas:
         raw = open(os.path.join(images_dir, name), "rb").read()
@@ -93,6 +90,7 @@ def main():
                 print(f"[warn] 加载失败 {name}")
                 continue
             cache[h] = latex
+            new_entries[h] = latex
             replacements[f"![](images/{name})"] = f"$${latex}$$"
             print(f"{name} -> $${latex}$$")
 
@@ -105,12 +103,10 @@ def main():
     content = Path(md_file).read_text(encoding="utf-8")
     for old, new in replacements.items():
         content = content.replace(old, new)
-    Path(md_file).write_text(content, encoding="utf-8")
+    atomic_write_text(md_file, content)
 
-    if args.cache:
-        Path(args.cache).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.cache).write_text(json.dumps(cache, ensure_ascii=False),
-                                    encoding="utf-8")
+    if args.cache and new_entries:
+        merge_cache(args.cache, new_entries)
     print(f"[done] 替换 {len(replacements)} 个公式: {md_file}")
     return 0
 

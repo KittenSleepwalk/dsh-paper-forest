@@ -62,6 +62,7 @@ def describe_with_vision(vision_py, img_path, out_txt, img_name):
         r = subprocess.run(
             [sys.executable, vision_py, "understand", img_path, PROMPT, "--out", out_txt + ".json"],
             capture_output=True, timeout=180,
+            creationflags=env_config.hidden_console_creationflags(),
         )
         result = json.loads((r.stdout or b"").decode(errors="replace"))
         if not result.get("ok"):

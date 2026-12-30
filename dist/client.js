@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
   factory: (require) => {
     const __modules = {
 "src/client/app.js": function (module, exports, __require) {
-const __CSS__ = "﻿/* dsh-paper-forest · forest-green, warm paper, native DSH workbench */\n.pf-root {\n  --pf-bg: var(--dsw-alias-bg-base, #f7f5ee);\n  --pf-surface: var(--dsw-alias-bg-elevated, #fffdf8);\n  --pf-surface-2: color-mix(in srgb, var(--pf-surface) 88%, #e8e2d1);\n  --pf-ink: var(--dsw-alias-label-primary, #1c241d);\n  --pf-muted: var(--dsw-alias-label-secondary, #687064);\n  --pf-faint: var(--dsw-alias-label-tertiary, #92998e);\n  --pf-border: var(--dsw-alias-border-l1, rgba(35, 48, 36, 0.1));\n  --pf-border-strong: var(--dsw-alias-border-l2, rgba(35, 48, 36, 0.18));\n  --pf-accent: #2f6b4f;\n  --pf-accent-strong: #24543e;\n  --pf-input-bg: #e9e2ce;\n  --pf-input-border: #d7d0bc;\n  --pf-accent-soft: #e4eee5;\n  --pf-accent-wash: rgba(47, 107, 79, 0.08);\n  --pf-gold: #b08a44;\n  --pf-gold-soft: #f3ead6;\n  --pf-paper: #f8f3e7;\n  --pf-red: #b4553f;\n  --pf-red-soft: #f8e7e1;\n  --pf-shadow: 0 1px 2px rgba(31, 45, 33, 0.04), 0 12px 32px rgba(31, 45, 33, 0.05);\n  --pf-shadow-lift: 0 2px 6px rgba(31, 45, 33, 0.06), 0 20px 48px rgba(31, 45, 33, 0.1);\n  --pf-radius: 16px;\n  --pf-radius-sm: 10px;\n  --pf-serif: \"Iowan Old Style\", \"Palatino Linotype\", \"Songti SC\", \"Noto Serif SC\", Georgia, serif;\n  --pf-sans: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  --pf-mono: \"SFMono-Regular\", \"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace;\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  max-height: none;\n  min-height: 0;\n  overflow: hidden;\n  color: var(--pf-ink);\n  background:\n    radial-gradient(1200px 480px at 85% -10%, rgba(176, 138, 68, 0.12), transparent 60%),\n    radial-gradient(900px 420px at -5% 110%, rgba(47, 107, 79, 0.09), transparent 60%),\n    var(--pf-bg);\n  font-family: var(--pf-sans);\n  font-size: 14px;\n  line-height: 1.55;\n  -webkit-font-smoothing: antialiased;\n}\n.pf-root *,\n.pf-root *::before,\n.pf-root *::after {\n  box-sizing: border-box;\n}\n.pf-root button {\n  font: inherit;\n  color: inherit;\n}\n.pf-shell {\n  display: grid;\n  grid-template-columns: 248px minmax(0, 1fr);\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n}\n.pf-main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n.pf-content {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  background: var(--pf-bg);\n  scrollbar-gutter: stable;\n}\n.pf-content.is-reader {\n  overflow: hidden;\n}\n.pf-content.is-forest {\n  overflow: hidden;\n  scrollbar-gutter: auto;\n}\n.pf-page {\n  width: min(1220px, calc(100% - 64px));\n  margin: 0 auto;\n  padding: 34px 0 64px;\n}\n.pf-muted {\n  color: var(--pf-muted);\n}\n.pf-eyebrow {\n  display: inline-block;\n  color: var(--pf-accent);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n  letter-spacing: 0.16em;\n  text-transform: uppercase;\n}\n.pf-tag {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: var(--pf-surface-2);\n  font-size: 10.5px;\n  letter-spacing: 0.04em;\n}\n.pf-hint {\n  color: var(--pf-faint);\n  font-size: 12.5px;\n}\n\n/* ---------- rail ---------- */\n.pf-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  margin: 12px;\n  padding: 20px 14px 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: 16px;\n  background: #fffdf8;\n  box-shadow:\n    0 18px 36px rgba(31, 45, 33, 0.1),\n    0 2px 6px rgba(31, 45, 33, 0.06);\n  min-height: 0;\n}\n.pf-rail-brand {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 0 6px 8px;\n}\n.pf-brand-mark {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: 13px;\n  color: #f6f2e5;\n  background: linear-gradient(150deg, #3d7a5b, #24543e);\n  box-shadow: 0 6px 16px rgba(36, 84, 62, 0.28);\n}\n.pf-rail-brand div {\n  display: flex;\n  flex-direction: column;\n  line-height: 1.25;\n}\n.pf-rail-brand strong {\n  font-family: var(--pf-serif);\n  font-size: 17px;\n  letter-spacing: 0.03em;\n}\n.pf-rail-brand div span {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  letter-spacing: 0.18em;\n}\n.pf-rail-search {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 9px 10px;\n  border: 1px solid var(--pf-border-strong);\n  border-radius: 11px;\n  color: var(--pf-muted);\n  background: var(--pf-surface-2);\n  box-shadow: inset 0 1px 2px rgba(31, 45, 33, 0.05);\n  cursor: pointer;\n  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;\n}\n.pf-rail-search:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border-strong));\n  background: #fffdf8;\n  box-shadow: 0 1px 3px rgba(31, 45, 33, 0.07);\n}\n.pf-rail-search span {\n  flex: 1;\n  overflow: hidden;\n  text-align: left;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12.5px;\n}\n.pf-rail-search kbd,\n.pf-search-foot kbd {\n  padding: 1px 5px;\n  border: 1px solid var(--pf-border);\n  border-bottom-width: 2px;\n  border-radius: 5px;\n  color: var(--pf-faint);\n  background: var(--pf-surface-2);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n.pf-rail-nav {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-height: 0;\n  overflow-y: auto;\n}\n.pf-rail-item {\n  position: relative;\n  display: grid;\n  grid-template-columns: 20px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 9px 10px;\n  border: 0;\n  border-radius: 10px;\n  color: var(--pf-muted);\n  background: transparent;\n  cursor: pointer;\n  text-align: left;\n  transition: color 0.15s ease, background 0.15s ease;\n}\n.pf-rail-item:hover {\n  color: var(--pf-ink);\n  background: var(--pf-accent-wash);\n}\n.pf-rail-item.is-active {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-rail-item.is-active::before {\n  content: \"\";\n  position: absolute;\n  top: 9px;\n  bottom: 9px;\n  left: -16px;\n  width: 3px;\n  border-radius: 0 3px 3px 0;\n  background: var(--pf-accent);\n}\n.pf-rail-label {\n  font-size: 13px;\n  font-weight: 500;\n}\n.pf-rail-hint {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  white-space: nowrap;\n}\n.pf-rail-current {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  margin-top: 6px;\n  padding: 12px;\n  flex: none;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--pf-paper) 55%, var(--pf-surface));\n}\n.pf-rail-current strong {\n  display: -webkit-box;\n  overflow: hidden;\n  font-family: var(--pf-serif);\n  font-size: 13px;\n  line-height: 1.35;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n.pf-rail-current-meta {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-rail-current.is-empty {\n  flex-direction: row;\n  align-items: center;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n}\n.pf-rail-foot {\n  margin-top: auto;\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding-top: 10px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-rail-root {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-rail-root span:last-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-status-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--pf-faint);\n}\n.pf-status-dot.is-ok {\n  background: #4e9468;\n  box-shadow: 0 0 0 3px rgba(78, 148, 104, 0.16);\n}\n.pf-status-dot.is-warn {\n  background: var(--pf-gold);\n  box-shadow: 0 0 0 3px rgba(176, 138, 68, 0.16);\n}\n\n/* ---------- topbar ---------- */\n.pf-topbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  flex: none;\n  height: 52px;\n  padding: 0 26px;\n  border-bottom: 1px solid var(--pf-border);\n  background: color-mix(in srgb, var(--pf-bg) 72%, transparent);\n  backdrop-filter: blur(10px);\n}\n.pf-crumbs {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n}\n.pf-crumb-link {\n  max-width: 240px;\n  overflow: hidden;\n  padding: 0;\n  border: 0;\n  color: var(--pf-muted);\n  background: none;\n  cursor: pointer;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-crumb-link:hover {\n  color: var(--pf-accent);\n}\n.pf-crumb-sep {\n  flex: none;\n  opacity: 0.6;\n}\n.pf-crumb-current {\n  color: var(--pf-ink);\n  font-weight: 500;\n}\n.pf-topbar-actions {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n\n/* ---------- buttons / fields ---------- */\n.pf-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 7px;\n  border: 1px solid transparent;\n  border-radius: 9px;\n  cursor: pointer;\n  font-weight: 500;\n  white-space: nowrap;\n  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;\n}\n.pf-btn:active:not(:disabled) {\n  transform: translateY(1px);\n}\n.pf-btn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.pf-btn-md {\n  min-height: 34px;\n  padding: 0 13px;\n  font-size: 13px;\n}\n.pf-btn-sm {\n  min-height: 28px;\n  padding: 0 9px;\n  border-radius: 7px;\n  font-size: 12.5px;\n}\n.pf-btn-lg {\n  min-height: 42px;\n  padding: 0 18px;\n  border-radius: 11px;\n  font-size: 14px;\n}\n.pf-btn-primary {\n  color: #f7f3e8;\n  background: linear-gradient(160deg, #3a7557, #24543e);\n  box-shadow: 0 6px 16px rgba(36, 84, 62, 0.2);\n}\n.pf-btn-primary:hover:not(:disabled) {\n  background: linear-gradient(160deg, #41805f, #2b6047);\n}\n.pf-btn-secondary {\n  border-color: var(--pf-border);\n  background: var(--pf-surface);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.04);\n}\n.pf-btn-secondary:hover:not(:disabled) {\n  border-color: var(--pf-border-strong);\n  background: var(--pf-surface-2);\n}\n.pf-btn-ghost {\n  color: var(--pf-muted);\n  background: transparent;\n}\n.pf-btn-ghost:hover:not(:disabled) {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-icon-btn {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: 30px;\n  height: 30px;\n  padding: 0;\n  border: 1px solid transparent;\n  border-radius: 8px;\n  color: var(--pf-muted);\n  background: transparent;\n  cursor: pointer;\n  transition: background 0.15s ease, color 0.15s ease;\n}\n.pf-icon-btn:hover:not(:disabled) {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-icon-btn:disabled {\n  opacity: 0.4;\n  cursor: not-allowed;\n}\n.pf-icon-btn-sm {\n  width: 24px;\n  height: 24px;\n  border-radius: 6px;\n}\n.pf-search-field {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 0 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  color: var(--pf-faint);\n  background: var(--pf-surface);\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n.pf-search-field:focus-within {\n  border-color: color-mix(in srgb, var(--pf-accent) 55%, var(--pf-border));\n  box-shadow: 0 0 0 3px var(--pf-accent-wash);\n}\n.pf-search-field-md {\n  min-height: 38px;\n}\n.pf-search-field-sm {\n  min-height: 30px;\n  max-width: 230px;\n}\n.pf-search-field input {\n  flex: 1;\n  min-width: 0;\n  border: 0;\n  outline: 0;\n  color: var(--pf-ink);\n  background: transparent;\n  font-size: 13px;\n}\n.pf-search-field-sm input {\n  font-size: 12.5px;\n}\n.pf-search-field input::placeholder {\n  color: var(--pf-faint);\n}\n.pf-segmented {\n  display: inline-flex;\n  gap: 2px;\n  padding: 3px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  background: var(--pf-surface-2);\n}\n.pf-segmented button {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 5px 11px;\n  border: 0;\n  border-radius: 7px;\n  white-space: nowrap;\n  color: var(--pf-muted);\n  background: transparent;\n  cursor: pointer;\n  font-size: 12.5px;\n}\n.pf-segmented button.is-active {\n  color: var(--pf-accent-strong);\n  background: var(--pf-surface);\n  box-shadow: 0 1px 3px rgba(31, 45, 33, 0.1);\n  font-weight: 600;\n}\n.pf-segmented-sm button {\n  padding: 3px 8px;\n  font-size: 11.5px;\n}\n.pf-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 3px 9px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  font-size: 11.5px;\n}\n.pf-pill-green {\n  border-color: rgba(47, 107, 79, 0.18);\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-pill-gold {\n  border-color: rgba(176, 138, 68, 0.22);\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-pill-is-clickable {\n  cursor: pointer;\n}\n.pf-kind {\n  display: inline-flex;\n  padding: 1px 6px;\n  border-radius: 5px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  letter-spacing: 0.05em;\n}\n.pf-kind-survey {\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-kind-concept {\n  color: #6e5a86;\n  background: #eee8f4;\n}\n.pf-kind-tree {\n  color: #5c6470;\n  background: #e9edf0;\n}\n\n/* ---------- spinner / empty / stat ---------- */\n.pf-spinner {\n  display: inline-block;\n  flex: none;\n}\n.pf-spinner-ring {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border: 2px solid color-mix(in srgb, var(--pf-accent) 22%, transparent);\n  border-top-color: var(--pf-accent);\n  border-radius: 50%;\n  animation: pf-spin 0.8s linear infinite;\n}\n@keyframes pf-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.pf-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 64px 24px;\n  text-align: center;\n}\n.pf-empty-icon {\n  display: grid;\n  place-items: center;\n  width: 56px;\n  height: 56px;\n  border: 1px solid var(--pf-border);\n  border-radius: 50%;\n  color: var(--pf-accent);\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-empty-glyph {\n  font-family: var(--pf-serif);\n  font-size: 26px;\n  font-style: italic;\n}\n.pf-empty h3 {\n  margin: 8px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 19px;\n  font-weight: 500;\n}\n.pf-empty p {\n  max-width: 460px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 13px;\n}\n.pf-empty-action {\n  margin-top: 8px;\n}\n.pf-empty.is-compact {\n  padding: 28px 16px;\n}\n.pf-error {\n  padding: 40px;\n  border: 1px solid rgba(180, 85, 63, 0.25);\n  border-radius: var(--pf-radius);\n  color: var(--pf-red);\n  background: var(--pf-red-soft);\n}\n.pf-loading-page {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  min-height: 320px;\n  color: var(--pf-muted);\n  font-size: 13px;\n}\n.pf-stats {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 12px;\n  margin: 22px 0 26px;\n}\n.pf-stat {\n  position: relative;\n  overflow: hidden;\n  padding: 14px 16px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--pf-surface) 88%, transparent);\n}\n.pf-stat::after {\n  content: \"\";\n  position: absolute;\n  right: -20px;\n  bottom: -28px;\n  width: 74px;\n  height: 74px;\n  border-radius: 50%;\n  background: var(--pf-accent-wash);\n}\n.pf-stat-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  color: var(--pf-faint);\n}\n.pf-stat-label {\n  font-size: 11.5px;\n  letter-spacing: 0.03em;\n}\n.pf-stat-value {\n  display: flex;\n  align-items: baseline;\n  gap: 5px;\n  margin-top: 6px;\n}\n.pf-stat-value strong {\n  font-family: var(--pf-serif);\n  font-size: 30px;\n  font-weight: 500;\n  line-height: 1;\n  letter-spacing: -0.02em;\n}\n.pf-stat-value span {\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-stat-hint {\n  margin: 6px 0 0;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-stat-gold::after {\n  background: rgba(176, 138, 68, 0.12);\n}\n.pf-stat-gold .pf-stat-value strong {\n  color: #8b6426;\n}\n.pf-stat-slate::after {\n  background: rgba(92, 100, 112, 0.1);\n}\n.pf-section-title {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  margin-bottom: 14px;\n}\n.pf-section-title h2 {\n  margin: 3px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 23px;\n  font-weight: 500;\n  letter-spacing: -0.015em;\n}\n.pf-section-title p {\n  margin: 5px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-section-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n/* ---------- overview ---------- */\n.pf-hero {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);\n  gap: 24px;\n  overflow: hidden;\n  margin-bottom: 8px;\n  padding: 36px 38px;\n  border: 1px solid var(--pf-border);\n  border-radius: 22px;\n  background:\n    linear-gradient(120deg, rgba(255, 253, 246, 0.94), rgba(244, 240, 226, 0.7)),\n    var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-hero::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background-image: radial-gradient(rgba(47, 107, 79, 0.1) 0.6px, transparent 0.6px);\n  background-size: 18px 18px;\n  opacity: 0.5;\n  pointer-events: none;\n  -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 100%);\n  mask-image: linear-gradient(100deg, transparent 30%, #000 100%);\n}\n.pf-hero-copy {\n  position: relative;\n  z-index: 1;\n}\n.pf-hero-copy h1 {\n  margin: 10px 0 12px;\n  font-family: var(--pf-serif);\n  font-size: clamp(30px, 3vw, 42px);\n  font-weight: 500;\n  line-height: 1.12;\n  letter-spacing: -0.025em;\n}\n.pf-hero-copy h1 em {\n  color: var(--pf-accent);\n  font-style: normal;\n}\n.pf-hero-copy > p {\n  max-width: 560px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 14px;\n  line-height: 1.7;\n}\n.pf-hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 9px;\n  margin-top: 20px;\n}\n.pf-hero-visual {\n  position: relative;\n  min-height: 210px;\n}\n.pf-hero-orbit {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 230px;\n  height: 230px;\n  margin: -115px 0 0 -115px;\n  border: 1px dashed rgba(47, 107, 79, 0.28);\n  border-radius: 50%;\n}\n.pf-hero-orbit::before,\n.pf-hero-orbit::after {\n  content: \"\";\n  position: absolute;\n  border-radius: 50%;\n  border: 1px solid rgba(47, 107, 79, 0.14);\n}\n.pf-hero-orbit::before {\n  inset: 28px;\n}\n.pf-hero-orbit::after {\n  inset: 64px;\n  border-style: dashed;\n}\n.pf-hero-paper {\n  position: absolute;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  background: #fffdf7;\n  box-shadow: 0 8px 20px rgba(31, 45, 33, 0.1);\n}\n.pf-hero-paper.p1 {\n  top: 18%;\n  left: 12%;\n  width: 52px;\n  height: 66px;\n  transform: rotate(-12deg);\n}\n.pf-hero-paper.p2 {\n  top: 46%;\n  right: 10%;\n  width: 58px;\n  height: 72px;\n  transform: rotate(9deg);\n  background: #f4edda;\n}\n.pf-hero-paper.p3 {\n  bottom: 6%;\n  left: 34%;\n  width: 46px;\n  height: 58px;\n  transform: rotate(-4deg);\n}\n.pf-hero-art {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 120px;\n  height: 120px;\n  margin: -60px 0 0 -60px;\n  color: var(--pf-accent-strong);\n  filter: drop-shadow(0 12px 22px rgba(36, 84, 62, 0.2));\n}\n.pf-hero-stat {\n  position: absolute;\n  right: 0;\n  bottom: 4px;\n  padding: 10px 13px;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: rgba(255, 253, 246, 0.92);\n  box-shadow: var(--pf-shadow);\n  backdrop-filter: blur(6px);\n}\n.pf-hero-stat span {\n  display: block;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  letter-spacing: 0.1em;\n}\n.pf-hero-stat strong {\n  font-family: var(--pf-serif);\n  font-size: 20px;\n  font-weight: 500;\n}\n.pf-overview-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);\n  gap: 18px;\n  margin-top: 18px;\n}\n.pf-panel {\n  padding: 18px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 90%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.03);\n}\n.pf-panel-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  margin-bottom: 12px;\n}\n.pf-panel-head h3 {\n  margin: 0;\n  font-family: var(--pf-serif);\n  font-size: 16px;\n  font-weight: 500;\n}\n.pf-panel-head p {\n  margin: 2px 0 0;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-mini-actions {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n.pf-paper-list {\n  display: flex;\n  flex-direction: column;\n}\n.pf-paper-row {\n  display: grid;\n  grid-template-columns: 28px minmax(0, 1fr) auto;\n  gap: 12px;\n  align-items: start;\n  padding: 14px 8px;\n  border-top: 1px solid var(--pf-border);\n  cursor: pointer;\n  text-align: left;\n}\n.pf-paper-row:first-child {\n  border-top: 0;\n}\n.pf-paper-row:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-paper-index {\n  padding-top: 2px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-paper-body {\n  min-width: 0;\n}\n.pf-paper-body strong {\n  display: block;\n  overflow: hidden;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-paper-body p {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 3px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 1;\n}\n.pf-paper-meta {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 7px;\n  margin-top: 6px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-paper-counts {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 2px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-paper-counts strong {\n  color: var(--pf-accent-strong);\n  font-size: 13px;\n  font-weight: 600;\n}\n.pf-quick-actions {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n  margin-bottom: 14px;\n}\n.pf-quick {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 11px 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 11px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  text-align: left;\n  transition: border-color 0.15s ease, transform 0.15s ease;\n}\n.pf-quick:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 40%, var(--pf-border));\n  transform: translateY(-1px);\n}\n.pf-quick-icon {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 30px;\n  height: 30px;\n  border-radius: 9px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-quick strong {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 600;\n}\n.pf-quick span {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-health-list {\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n  margin: 0;\n}\n.pf-health-list > div {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.pf-health-list dt {\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-health-list dd {\n  margin: 0;\n  font-family: var(--pf-mono);\n  font-size: 11.5px;\n}\n.pf-health-note {\n  display: flex;\n  gap: 8px;\n  margin-top: 14px;\n  padding: 10px 11px;\n  border-radius: 10px;\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n  font-size: 11.5px;\n}\n.pf-health-note.is-ok {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-concept-cloud {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.pf-concept-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 4px 9px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  cursor: pointer;\n  font-size: 11.5px;\n  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;\n}\n.pf-concept-chip:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border));\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-concept-chip em {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  font-style: normal;\n}\n.pf-concept-chip.is-small {\n  padding: 2px 7px;\n  font-size: 10.5px;\n}\n.pf-tag-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.pf-counts {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-counts strong {\n  color: var(--pf-ink);\n}\n\n/* ---------- forest ---------- */\n.pf-forest-page {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-height: 0;\n}\n.pf-page.pf-forest-page {\n  display: flex;\n  flex-direction: column;\n  height: calc(100vh - 52px);\n  padding-bottom: 20px;\n}\n.pf-forest-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 20px;\n  flex: none;\n}\n.pf-forest-head h1 {\n  margin: 4px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 27px;\n  font-weight: 500;\n  line-height: 1.2;\n}\n.pf-forest-head p {\n  margin: 5px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-forest-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex: none;\n}\n.pf-forest-layout {\n  display: grid;\n  grid-template-columns: 300px minmax(0, 1fr);\n  gap: 14px;\n  flex: 1;\n  min-height: 0;\n}\n.pf-outline-panel {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-height: 0;\n  overflow: hidden;\n  padding: 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 88%, transparent);\n}\n.pf-outline-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.pf-outline-head strong {\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n}\n.pf-tree-select {\n  width: 100%;\n  padding: 7px 9px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  outline: 0;\n  color: var(--pf-ink);\n  background: var(--pf-surface);\n  font-size: 12.5px;\n}\n.pf-outline-tree {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  margin: 0 -4px;\n  padding: 2px 4px;\n}\n.pf-outline-tree-title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin: 4px 0;\n  padding: 5px 6px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-outline-empty {\n  padding: 30px 12px;\n  color: var(--pf-muted);\n  text-align: center;\n  font-size: 12.5px;\n}\n.pf-tree-list {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.pf-tree-list > .children {\n  padding-left: 14px;\n  border-left: 1px solid var(--pf-border);\n  margin-left: 9px;\n}\n.pf-outline-row {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n  width: 100%;\n  padding: 5px 6px;\n  border: 0;\n  border-radius: 7px;\n  color: var(--pf-muted);\n  background: transparent;\n  cursor: pointer;\n  text-align: left;\n}\n.pf-outline-row:hover {\n  color: var(--pf-ink);\n  background: var(--pf-accent-wash);\n}\n.pf-outline-row.is-active {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-outline-row.is-missing {\n  color: var(--pf-red);\n}\n.pf-outline-caret {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 16px;\n  height: 18px;\n  color: var(--pf-faint);\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.pf-outline-caret.is-empty {\n  opacity: 0.35;\n}\n.pf-outline-text {\n  min-width: 0;\n  font-size: 12.5px;\n  line-height: 1.45;\n}\n.pf-tree-summary {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.pf-tree-summary p {\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-node-detail {\n  min-height: 0;\n  overflow: auto;\n  padding: 24px 28px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n}\n.pf-detail-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.pf-detail-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n.pf-node-kind {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border-radius: 6px;\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n.pf-node-kind.is-paper,\n.pf-node-kind.is-research {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-node-kind.is-survey {\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-node-kind.is-concept {\n  color: #6e5a86;\n  background: #eee8f4;\n}\n.pf-node-kind.is-skeleton {\n  color: #5c6470;\n  background: #e9edf0;\n}\n.pf-detail-address {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-detail-tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin: 10px 0 0;\n}\n.pf-node-detail h1 {\n  margin: 14px 0 8px;\n  font-family: var(--pf-serif);\n  font-size: 28px;\n  font-weight: 500;\n  line-height: 1.25;\n  letter-spacing: -0.02em;\n}\n.pf-detail-body {\n  max-width: 820px;\n}\n.pf-detail-body > p {\n  margin: 0 0 12px;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.75;\n}\n.pf-detail-body ul,\n.pf-detail-body ol {\n  margin: 0 0 14px;\n  padding-left: 20px;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.75;\n}\n.pf-breadcrumb {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  margin-bottom: 10px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-breadcrumb-item {\n  max-width: 220px;\n  overflow: hidden;\n  padding: 0;\n  border: 0;\n  color: var(--pf-muted);\n  background: none;\n  cursor: pointer;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-breadcrumb-item:hover {\n  color: var(--pf-accent);\n}\n.pf-related {\n  margin-top: 26px;\n  padding-top: 18px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-related h3 {\n  margin: 0 0 10px;\n  font-family: var(--pf-serif);\n  font-size: 16px;\n  font-weight: 500;\n}\n.pf-related-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));\n  gap: 8px;\n}\n.pf-related-item {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  padding: 10px 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  text-align: left;\n}\n.pf-related-item:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 40%, var(--pf-border));\n  background: var(--pf-accent-wash);\n}\n.pf-related-item strong {\n  overflow: hidden;\n  font-size: 12.5px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-related-item span {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n\n/* ---------- graph ---------- */\n.pf-graph-page {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  height: 100%;\n  padding-bottom: 24px;\n}\n.pf-graph-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  flex: none;\n}\n.pf-graph-head h1 {\n  margin: 4px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 27px;\n  font-weight: 500;\n}\n.pf-graph-head p {\n  max-width: 640px;\n  margin: 5px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-graph-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n}\n.pf-graph-layout {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  flex: 1;\n  min-height: 0;\n  overflow: hidden;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background:\n    radial-gradient(600px 300px at 30% 10%, rgba(47, 107, 79, 0.06), transparent 70%),\n    radial-gradient(500px 300px at 90% 90%, rgba(176, 138, 68, 0.08), transparent 70%),\n    color-mix(in srgb, var(--pf-surface) 85%, transparent);\n}\n.pf-graph-layout.has-panel {\n  grid-template-columns: minmax(0, 1fr) 330px;\n}\n.pf-graph-stage {\n  position: relative;\n  min-width: 0;\n  min-height: 0;\n}\n.pf-graph-canvas {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  cursor: grab;\n  touch-action: none;\n}\n.pf-graph-canvas:active {\n  cursor: grabbing;\n}\n.pf-graph-edge {\n  stroke: rgba(47, 107, 79, 0.16);\n  stroke-width: 1;\n  transition: stroke 0.15s ease, opacity 0.15s ease;\n}\n.pf-graph-edge.is-concept {\n  stroke: rgba(176, 138, 68, 0.34);\n  stroke-dasharray: 3 4;\n}\n.pf-graph-edge.is-tree {\n  stroke: rgba(92, 100, 112, 0.22);\n}\n.pf-graph-edge.is-active {\n  stroke: var(--pf-accent);\n  stroke-width: 1.8;\n}\n.pf-graph-edge.is-dim {\n  opacity: 0.25;\n}\n.pf-graph-node {\n  cursor: pointer;\n  transition: opacity 0.15s ease;\n}\n.pf-graph-node.is-dim {\n  opacity: 0.22;\n}\n\n/* 节点本体：实色纸面配色 + 纸白描边，保证在浅色画布上彼此分开 */\n.pf-graph-node > circle,\n.pf-graph-node > rect {\n  stroke: #fffdf8;\n  stroke-width: 1.4;\n}\n.pf-graph-node.is-paper > rect {\n  fill: #24543e;\n}\n.pf-graph-node.is-concept > circle {\n  fill: #b08a44;\n  opacity: 0.94;\n}\n.pf-graph-node.is-skeleton > circle {\n  fill: #8a9389;\n}\n.pf-graph-node.is-hover > circle,\n.pf-graph-node.is-hover > rect {\n  stroke: #1c241d;\n  stroke-width: 2.2;\n}\n.pf-graph-node.is-selected > circle,\n.pf-graph-node.is-selected > rect {\n  stroke: var(--pf-accent-strong);\n  stroke-width: 2.5;\n}\n.pf-graph-node circle,\n.pf-graph-node rect {\n  transition: fill 0.15s ease;\n}\n.pf-graph-labels {\n  pointer-events: none;\n}\n.pf-graph-label.is-hover {\n  fill: #24543e;\n  font-weight: 600;\n}\n.pf-graph-label {\n  fill: var(--pf-ink);\n  font-family: var(--pf-sans);\n  font-size: 10.5px;\n  paint-order: stroke;\n  stroke: #fffdf8;\n  stroke-width: 3.4px;\n  stroke-linejoin: round;\n}\n.pf-graph-node.is-concept .pf-graph-label {\n  fill: #7d5a22;\n}\n.pf-graph-node.is-skeleton .pf-graph-label {\n  fill: var(--pf-muted);\n  font-size: 10px;\n}\n.pf-map-controls {\n  position: absolute;\n  right: 12px;\n  bottom: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  padding: 3px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n  box-shadow: var(--pf-shadow);\n}\n.pf-graph-legend {\n  position: absolute;\n  top: 12px;\n  left: 14px;\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 6px 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  color: var(--pf-muted);\n  background: color-mix(in srgb, var(--pf-surface) 90%, transparent);\n  font-size: 10.5px;\n  backdrop-filter: blur(6px);\n}\n.pf-graph-legend span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.pf-graph-legend i {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: var(--pf-slate, #6c7568);\n}\n.pf-graph-legend i.is-paper {\n  background: var(--pf-accent-strong);\n  border-radius: 2px;\n}\n.pf-graph-legend i.is-concept {\n  background: var(--pf-gold);\n}\n.pf-graph-count {\n  padding-left: 10px;\n  border-left: 1px solid var(--pf-border);\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-graph-tooltip {\n  position: absolute;\n  right: 18px;\n  top: 18px;\n  max-width: 260px;\n  padding: 9px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow-lift);\n  pointer-events: none;\n}\n.pf-graph-tooltip strong {\n  display: block;\n  font-size: 12.5px;\n}\n.pf-graph-tooltip span {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-graph-tooltip p {\n  margin: 3px 0 0;\n  color: var(--pf-muted);\n  font-size: 10.5px;\n}\n.pf-graph-panel {\n  overflow: auto;\n  padding: 18px;\n  border-left: 1px solid var(--pf-border);\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n}\n.pf-graph-panel header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.pf-graph-panel h2 {\n  margin: 12px 0 6px;\n  font-family: var(--pf-serif);\n  font-size: 22px;\n  font-weight: 500;\n  line-height: 1.25;\n}\n.pf-graph-panel-summary {\n  margin: 0 0 16px;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.65;\n}\n.pf-graph-panel-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n  margin-top: 18px;\n  padding-top: 14px;\n  border-top: 1px solid var(--pf-border);\n}\n\n/* ---------- reader ---------- */\n.pf-reader-page {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  padding: 0;\n}\n.pf-reader-toolbar {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  flex: none;\n  padding: 12px 26px;\n  border-bottom: 1px solid var(--pf-border);\n  background: color-mix(in srgb, var(--pf-surface) 60%, transparent);\n}\n.pf-reader-picker {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  max-width: 420px;\n  flex: 1 1 auto;\n  min-width: 0;\n  color: var(--pf-muted);\n}\n.pf-reader-picker select {\n  width: 100%;\n  max-width: 380px;\n  padding: 6px 26px 6px 2px;\n  border: 0;\n  outline: 0;\n  color: var(--pf-ink);\n  background: transparent;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  appearance: none;\n  cursor: pointer;\n}\n.pf-select-caret {\n  position: absolute;\n  right: 4px;\n  pointer-events: none;\n  opacity: 0.6;\n}\n.pf-reader-controls {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex: none;\n}\n.pf-font-controls {\n  display: flex;\n  align-items: center;\n  gap: 1px;\n  padding: 2px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n}\n.pf-fs {\n  font-family: var(--pf-serif);\n  font-size: 11.5px;\n  line-height: 1;\n}\n.pf-fs.is-large {\n  font-size: 13px;\n}\n.pf-reader-progress {\n  position: absolute;\n  right: 0;\n  bottom: -1px;\n  left: 0;\n  height: 2px;\n  background: linear-gradient(90deg, var(--pf-accent) var(--progress, 0%), transparent var(--progress, 0%));\n}\n.pf-reader-layout {\n  display: grid;\n  grid-template-columns: 230px minmax(0, 1fr);\n  flex: 1;\n  min-height: 0;\n}\n.pf-reader-toc {\n  overflow: auto;\n  padding: 22px 16px 40px 26px;\n  border-right: 1px solid var(--pf-border);\n}\n.pf-reader-toc nav {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin-top: 10px;\n}\n.pf-toc-item {\n  width: 100%;\n  padding: 4px 7px;\n  border: 0;\n  border-left: 2px solid transparent;\n  color: var(--pf-muted);\n  background: none;\n  cursor: pointer;\n  text-align: left;\n  font-size: 11.5px;\n  line-height: 1.4;\n}\n.pf-toc-item:hover {\n  color: var(--pf-ink);\n}\n.pf-toc-item.is-h2 {\n  padding-left: 14px;\n}\n.pf-toc-item.is-h3 {\n  padding-left: 22px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-toc-item.is-active {\n  border-left-color: var(--pf-accent);\n  color: var(--pf-accent-strong);\n  font-weight: 500;\n}\n.pf-reader-scroll {\n  position: relative;\n  overflow: auto;\n  min-width: 0;\n}\n.pf-reader-article {\n  max-width: 760px;\n  margin: 0 auto;\n  padding: 38px 40px 100px;\n  font-size: calc(14.5px * var(--font-scale, 1));\n}\n.pf-reader-article-head {\n  margin-bottom: 28px;\n  padding-bottom: 22px;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-reader-article-head h1 {\n  margin: 8px 0 10px;\n  font-family: var(--pf-serif);\n  font-size: calc(32px * var(--font-scale, 1));\n  font-weight: 500;\n  line-height: 1.2;\n  letter-spacing: -0.02em;\n}\n.pf-reader-article-head p {\n  margin: 0;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-reader-md {\n  font-size: 1em;\n}\n.pf-reader-empty {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  justify-content: center;\n}\n\n/* ---------- markdown ---------- */\n.pf-markdown {\n  color: var(--pf-ink);\n  font-size: 1em;\n  line-height: 1.78;\n  word-break: break-word;\n}\n.pf-markdown > *:first-child {\n  margin-top: 0;\n}\n.pf-markdown h1,\n.pf-markdown h2,\n.pf-markdown h3,\n.pf-markdown h4,\n.pf-markdown h5,\n.pf-markdown h6 {\n  margin: 1.55em 0 0.6em;\n  font-family: var(--pf-serif);\n  font-weight: 500;\n  line-height: 1.3;\n  letter-spacing: -0.015em;\n  scroll-margin-top: 24px;\n}\n.pf-markdown h1 {\n  font-size: 1.9em;\n}\n.pf-markdown h2 {\n  font-size: 1.42em;\n  padding-bottom: 0.28em;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-markdown h3 {\n  font-size: 1.15em;\n}\n.pf-markdown h4 {\n  font-size: 1em;\n  font-family: var(--pf-sans);\n  font-weight: 600;\n}\n.pf-markdown p {\n  margin: 0 0 1em;\n}\n.pf-markdown ul,\n.pf-markdown ol {\n  margin: 0 0 1em;\n  padding-left: 1.4em;\n}\n.pf-markdown li {\n  margin: 0.28em 0;\n}\n.pf-markdown li > p {\n  margin: 0.2em 0;\n}\n.pf-markdown blockquote {\n  margin: 1em 0;\n  padding: 0.7em 1em;\n  border-left: 3px solid var(--pf-gold);\n  border-radius: 0 8px 8px 0;\n  color: var(--pf-muted);\n  background: var(--pf-gold-soft);\n}\n.pf-markdown blockquote p:last-child {\n  margin-bottom: 0;\n}\n.pf-markdown code {\n  padding: 0.12em 0.35em;\n  border: 1px solid var(--pf-border);\n  border-radius: 4px;\n  color: #7a4a2f;\n  background: var(--pf-surface-2);\n  font-family: var(--pf-mono);\n  font-size: 0.86em;\n}\n.pf-markdown pre {\n  overflow: auto;\n  margin: 1em 0;\n  padding: 13px 15px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  background: #f4f1e7;\n}\n.pf-markdown pre code {\n  padding: 0;\n  border: 0;\n  color: #2c332c;\n  background: transparent;\n  font-size: 0.84em;\n  line-height: 1.65;\n}\n.pf-markdown a {\n  color: var(--pf-accent-strong);\n  text-decoration-color: rgba(47, 107, 79, 0.35);\n  text-underline-offset: 2px;\n}\n.pf-markdown a:hover {\n  text-decoration-color: var(--pf-accent);\n}\n.pf-markdown img {\n  max-width: 100%;\n  border-radius: 10px;\n  box-shadow: var(--pf-shadow);\n}\n.pf-markdown table {\n  width: 100%;\n  margin: 1em 0;\n  border-collapse: collapse;\n  font-size: 0.92em;\n}\n.pf-markdown th,\n.pf-markdown td {\n  padding: 7px 10px;\n  border: 1px solid var(--pf-border);\n  text-align: left;\n}\n.pf-markdown th {\n  background: var(--pf-surface-2);\n  font-weight: 600;\n}\n.pf-markdown hr {\n  margin: 1.6em 0;\n  border: 0;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-markdown .pf-img-fallback {\n  display: block;\n  padding: 8px 10px;\n  border: 1px dashed var(--pf-border-strong);\n  border-radius: 8px;\n  color: var(--pf-faint);\n  font-size: 0.8em;\n}\n.pf-markdown .pf-img-fallback code {\n  font-size: 1em;\n}\n.pf-markdown input[type=\"checkbox\"] {\n  margin-right: 0.4em;\n}\n\n/* ---------- overlays: modal / drawer / search / toasts ---------- */\n.pf-overlay {\n  --pf-surface: #fffdf8;\n  --pf-surface-2: #f4f1e6;\n  --pf-bg: #f7f5ee;\n  --pf-paper: #f8f3e7;\n  position: fixed;\n  inset: 0;\n  z-index: 1000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: rgba(22, 30, 23, 0.34);\n  backdrop-filter: blur(3px);\n  animation: pf-fade 0.16s ease;\n}\n.pf-overlay-drawer {\n  justify-content: flex-end;\n  padding: 0;\n}\n@keyframes pf-fade {\n  from {\n    opacity: 0;\n  }\n}\n.pf-modal {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  max-height: calc(100vh - 56px);\n  overflow: hidden;\n  border: 1px solid var(--pf-border);\n  border-radius: 16px;\n  background: var(--pf-surface, #fffdf8);\n  box-shadow: 0 30px 90px rgba(20, 30, 22, 0.24);\n  animation: pf-rise 0.18s ease;\n}\n@keyframes pf-rise {\n  from {\n    opacity: 0;\n    transform: translateY(8px) scale(0.995);\n  }\n}\n.pf-modal.is-bare {\n  border-radius: 18px;\n}\n.pf-modal-head,\n.pf-drawer-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 16px;\n  flex: none;\n  padding: 18px 20px 14px;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-modal-head h2,\n.pf-drawer-head h2 {\n  margin: 0;\n  font-family: var(--pf-serif);\n  font-size: 19px;\n  font-weight: 500;\n}\n.pf-modal-head p,\n.pf-drawer-head p {\n  margin: 3px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-modal-body {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding: 18px 20px;\n}\n.pf-modal.is-flush .pf-modal-body {\n  padding: 0;\n}\n.pf-modal-foot,\n.pf-drawer-foot {\n  flex: none;\n  padding: 12px 20px;\n  border-top: 1px solid var(--pf-border);\n  text-align: right;\n}\n.pf-drawer {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  max-width: 96vw;\n  border-left: 1px solid var(--pf-border);\n  background: var(--pf-surface, #fffdf8);\n  box-shadow: -20px 0 60px rgba(20, 30, 22, 0.18);\n  animation: pf-slide 0.2s ease;\n}\n@keyframes pf-slide {\n  from {\n    transform: translateX(24px);\n    opacity: 0.6;\n  }\n}\n.pf-drawer-body {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding: 18px 20px 30px;\n}\n.pf-search-modal {\n  display: flex;\n  flex-direction: column;\n  max-height: min(680px, calc(100vh - 80px));\n}\n.pf-search-head {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 12px 14px;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-search-head .pf-search-field {\n  border: 1px solid var(--pf-border-strong);\n  border-radius: 12px;\n  background: var(--pf-surface-2);\n  box-shadow: inset 0 1px 2px rgba(31, 45, 33, 0.05);\n}\n.pf-search-head .pf-search-field input {\n  font-size: 15.5px;\n}\n.pf-search-body {\n  flex: 1;\n  min-height: 120px;\n  overflow: auto;\n  padding: 12px 10px 16px;\n}\n.pf-search-idle {\n  padding: 10px 8px 16px;\n}\n.pf-search-quick {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  margin-top: 8px;\n}\n.pf-search-quick button {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 8px 10px;\n  border: 0;\n  border-radius: 8px;\n  background: none;\n  cursor: pointer;\n  text-align: left;\n}\n.pf-search-quick button:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-search-quick span {\n  flex: 1;\n  overflow: hidden;\n  font-size: 12.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-search-quick em {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-search-tip {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin: 14px 0 0;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-search-loading {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 18px 10px;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-search-empty {\n  padding: 34px 20px;\n  text-align: center;\n}\n.pf-search-empty strong {\n  font-family: var(--pf-serif);\n  font-size: 17px;\n  font-weight: 500;\n}\n.pf-search-empty p {\n  margin: 6px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-search-group {\n  padding: 4px 0 8px;\n}\n.pf-search-group-title {\n  display: block;\n  padding: 6px 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n}\n.pf-search-result {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 9px 10px;\n  border: 0;\n  border-radius: 8px;\n  background: none;\n  cursor: pointer;\n  text-align: left;\n}\n.pf-search-result.is-active {\n  background: var(--pf-accent-soft);\n}\n.pf-search-result-icon {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 28px;\n  height: 28px;\n  border-radius: 8px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-surface-2);\n}\n.pf-search-result-icon.is-concept {\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-search-result-icon.is-tree,\n.pf-search-result-icon.is-node {\n  color: #5c6470;\n  background: #edf0f1;\n}\n.pf-search-result-text {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 0;\n  flex: 1;\n}\n.pf-search-result-text strong {\n  overflow: hidden;\n  font-size: 12.5px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-search-result-text span {\n  overflow: hidden;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-search-result-text mark {\n  padding: 0 1px;\n  border-radius: 2px;\n  color: inherit;\n  background: rgba(176, 138, 68, 0.26);\n}\n.pf-search-result-arrow {\n  flex: none;\n  color: var(--pf-faint);\n}\n.pf-search-foot {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  flex: none;\n  padding: 9px 16px;\n  border-top: 1px solid var(--pf-border);\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-search-foot span {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.pf-search-count {\n  margin-left: auto;\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-toasts {\n  position: fixed;\n  right: 20px;\n  bottom: 20px;\n  z-index: 1100;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 380px;\n}\n.pf-toast {\n  display: flex;\n  align-items: flex-start;\n  gap: 9px;\n  padding: 10px 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 11px;\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow-lift);\n  animation: pf-rise 0.2s ease;\n}\n.pf-toast-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  margin-top: 6px;\n  border-radius: 50%;\n  background: var(--pf-accent);\n}\n.pf-toast-error .pf-toast-dot {\n  background: var(--pf-red);\n}\n.pf-toast-success .pf-toast-dot {\n  background: #4e9468;\n}\n.pf-toast-text {\n  flex: 1;\n  font-size: 12.5px;\n  line-height: 1.5;\n}\n\n/* ---------- setup / settings / concept ---------- */\n.pf-splash {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  width: 100%;\n  height: 100%;\n  color: var(--pf-muted);\n  background: var(--pf-bg, #f7f5ee);\n}\n.pf-splash-mark {\n  color: #2f6b4f;\n}\n.pf-splash h1 {\n  margin: 8px 0 0;\n  color: var(--pf-ink, #1c241d);\n  font-family: var(--pf-serif, Georgia, serif);\n  font-size: 22px;\n  font-weight: 500;\n}\n.pf-splash p {\n  margin: 0;\n  font-size: 12.5px;\n}\n.pf-setup {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  min-height: 520px;\n  padding: 32px;\n  background:\n    radial-gradient(900px 400px at 15% 0%, rgba(47, 107, 79, 0.1), transparent 60%),\n    radial-gradient(700px 380px at 95% 100%, rgba(176, 138, 68, 0.12), transparent 60%),\n    var(--pf-bg, #f7f5ee);\n}\n.pf-setup-card {\n  width: min(560px, 100%);\n  padding: 34px;\n  border: 1px solid var(--pf-border, rgba(35, 48, 36, 0.1));\n  border-radius: 20px;\n  background: var(--pf-surface, #fffdf8);\n  box-shadow: 0 24px 70px rgba(31, 45, 33, 0.12);\n}\n.pf-setup-brand {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--pf-accent, #2f6b4f);\n  font-family: var(--pf-mono, monospace);\n  font-size: 10.5px;\n  letter-spacing: 0.18em;\n  text-transform: uppercase;\n}\n.pf-setup-card h1 {\n  margin: 16px 0 8px;\n  font-family: var(--pf-serif, Georgia, serif);\n  font-size: 28px;\n  font-weight: 500;\n  letter-spacing: -0.02em;\n}\n.pf-setup-card > p {\n  margin: 0 0 18px;\n  color: var(--pf-muted, #687064);\n  font-size: 13px;\n  line-height: 1.7;\n}\n.pf-setup-field {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.pf-setup-field label {\n  color: var(--pf-muted, #687064);\n  font-size: 11.5px;\n}\n.pf-setup-field input {\n  width: 100%;\n  padding: 10px 12px;\n  border: 1px solid var(--pf-border, rgba(35, 48, 36, 0.1));\n  border-radius: 9px;\n  outline: 0;\n  color: var(--pf-ink, #1c241d);\n  background: var(--pf-surface-2, #f5f1e6);\n  font-family: var(--pf-mono, monospace);\n  font-size: 12.5px;\n}\n.pf-setup-field input:focus {\n  border-color: var(--pf-accent, #2f6b4f);\n  box-shadow: 0 0 0 3px var(--pf-accent-wash, rgba(47, 107, 79, 0.08));\n}\n.pf-setup-candidates,\n.pf-candidate-list {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  margin: 14px 0 4px;\n}\n.pf-candidate {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 8px 10px;\n  border: 1px solid var(--pf-border, rgba(35, 48, 36, 0.1));\n  border-radius: 8px;\n  background: var(--pf-surface, #fffdf8);\n  cursor: pointer;\n  text-align: left;\n}\n.pf-candidate span {\n  flex: 1;\n  overflow: hidden;\n  color: var(--pf-muted, #687064);\n  font-family: var(--pf-mono, monospace);\n  font-size: 10.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-candidate em {\n  flex: none;\n  color: var(--pf-accent, #2f6b4f);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-candidate em.is-warn {\n  color: var(--pf-gold, #b08a44);\n}\n.pf-candidate em.is-missing {\n  color: var(--pf-red, #b4553f);\n}\n.pf-candidate.is-active {\n  border-color: color-mix(in srgb, var(--pf-accent, #2f6b4f) 50%, transparent);\n  background: var(--pf-accent-soft, #e4eee5);\n}\n.pf-candidate.is-missing {\n  opacity: 0.65;\n}\n.pf-setup-actions {\n  display: flex;\n  gap: 8px;\n  margin-top: 18px;\n}\n.pf-setup-hint {\n  display: flex;\n  align-items: flex-start;\n  gap: 9px;\n  margin-top: 22px;\n  padding-top: 18px;\n  border-top: 1px solid var(--pf-border, rgba(35, 48, 36, 0.1));\n  color: var(--pf-faint, #92998e);\n}\n.pf-setup-hint div {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.pf-setup-hint strong {\n  color: var(--pf-muted, #687064);\n  font-size: 11.5px;\n  font-weight: 500;\n}\n.pf-setup-hint code {\n  font-family: var(--pf-mono, monospace);\n  font-size: 10.5px;\n}\n.pf-inline-error {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 8px 10px;\n  border: 1px solid rgba(180, 85, 63, 0.28);\n  border-radius: 8px;\n  color: var(--pf-red, #b4553f);\n  background: var(--pf-red-soft, #f8e7e1);\n  font-size: 11.5px;\n}\n.pf-settings-section {\n  padding: 16px 0;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-settings-section:first-child {\n  padding-top: 0;\n}\n.pf-settings-section:last-child {\n  border-bottom: 0;\n}\n.pf-settings-section h3 {\n  margin: 0 0 10px;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n}\n.pf-settings-section > p {\n  margin: 0 0 8px;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n}\n.pf-settings-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n  margin-top: 10px;\n}\n.pf-settings-status {\n  margin-top: 12px;\n  padding: 10px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: var(--pf-surface-2);\n}\n.pf-settings-status p {\n  margin: 4px 0 0;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n}\n.pf-status-line {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 11.5px;\n  font-weight: 500;\n}\n.pf-status-line.is-ok {\n  color: var(--pf-accent-strong);\n}\n.pf-status-line.is-warn {\n  color: #8b6426;\n}\n.pf-warning-list {\n  margin: 8px 0 0;\n  padding-left: 16px;\n  color: #8b6426;\n  font-size: 10.5px;\n}\n.pf-validation {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  margin-top: 12px;\n}\n.pf-validation-item {\n  padding: 8px 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  background: var(--pf-surface-2);\n}\n.pf-validation-item strong {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n}\n.pf-validation-item.is-ok strong {\n  color: var(--pf-accent-strong);\n}\n.pf-validation-item.is-warn strong {\n  color: #8b6426;\n}\n.pf-validation-item pre {\n  overflow: auto;\n  max-height: 160px;\n  margin: 6px 0 0;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  line-height: 1.5;\n  white-space: pre-wrap;\n}\n.pf-dropzone {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 5px;\n  padding: 24px 18px;\n  border: 1.5px dashed var(--pf-border-strong);\n  border-radius: 11px;\n  color: var(--pf-muted);\n  background: var(--pf-surface-2);\n  cursor: pointer;\n  text-align: center;\n  transition: border-color 0.15s ease, background 0.15s ease;\n}\n.pf-dropzone:hover,\n.pf-dropzone.is-dragging {\n  border-color: var(--pf-accent);\n  background: var(--pf-accent-wash);\n}\n.pf-dropzone strong {\n  font-size: 12.5px;\n  font-weight: 500;\n}\n.pf-dropzone span {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-settings-about p {\n  margin: 0 0 6px;\n}\n.pf-concept-detail h2 {\n  margin: 10px 0 8px;\n  font-family: var(--pf-serif);\n  font-size: 24px;\n  font-weight: 500;\n  line-height: 1.25;\n}\n.pf-concept-detail-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.pf-concept-summary {\n  margin: 0 0 10px;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.7;\n}\n.pf-concept-file {\n  margin-bottom: 14px;\n}\n.pf-concept-section {\n  margin-top: 22px;\n  padding-top: 16px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-concept-section h3 {\n  margin: 0 0 10px;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n}\n.pf-concept-inline {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n}\n.pf-concept-appearance-group {\n  margin-bottom: 12px;\n}\n.pf-concept-appearance-paper {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  padding: 4px 0;\n  border: 0;\n  color: var(--pf-accent-strong);\n  background: none;\n  cursor: pointer;\n  text-align: left;\n  font-family: var(--pf-serif);\n  font-size: 13px;\n}\n.pf-concept-appearance {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  width: 100%;\n  padding: 5px 8px 5px 20px;\n  border: 0;\n  border-radius: 6px;\n  background: none;\n  cursor: pointer;\n  text-align: left;\n}\n.pf-concept-appearance:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-concept-appearance span {\n  overflow: hidden;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-concept-appearance em {\n  flex: none;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-concept-source {\n  margin: 0 0 8px;\n  padding: 8px 11px;\n  border-left: 2px solid var(--pf-gold);\n  background: var(--pf-gold-soft);\n  font-size: 11.5px;\n}\n.pf-concept-source p {\n  margin: 0 0 4px;\n  color: var(--pf-muted);\n  line-height: 1.6;\n}\n.pf-concept-source footer {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n\n/* ---------- responsive ---------- */\n@media (max-width: 1080px) {\n  .pf-shell {\n    grid-template-columns: 220px minmax(0, 1fr);\n  }\n  .pf-page {\n    width: calc(100% - 40px);\n  }\n  .pf-hero {\n    grid-template-columns: 1fr;\n  }\n  .pf-hero-visual {\n    display: none;\n  }\n  .pf-overview-grid {\n    grid-template-columns: 1fr;\n  }\n  .pf-stats {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n@media (max-width: 860px) {\n  .pf-shell {\n    grid-template-columns: 66px minmax(0, 1fr);\n  }\n  .pf-rail {\n    align-items: center;\n    margin: 8px;\n    padding: 14px 8px;\n    border-radius: 14px;\n  }\n  .pf-rail-brand {\n    padding: 0;\n  }\n  .pf-rail-brand div,\n  .pf-rail-search span,\n  .pf-rail-search kbd,\n  .pf-rail-label,\n  .pf-rail-hint,\n  .pf-rail-current,\n  .pf-rail-root {\n    display: none;\n  }\n  .pf-rail nav {\n    width: 100%;\n  }\n  .pf-rail-item {\n    grid-template-columns: 1fr;\n    justify-items: center;\n    padding: 10px;\n  }\n  .pf-rail-item.is-active::before {\n    left: -8px;\n  }\n  .pf-rail-foot {\n    justify-content: center;\n  }\n  .pf-forest-layout {\n    grid-template-columns: 1fr;\n  }\n  .pf-outline-panel {\n    max-height: 280px;\n  }\n  .pf-reader-layout {\n    grid-template-columns: 1fr;\n  }\n  .pf-reader-toc {\n    display: none;\n  }\n  .pf-reader-article {\n    padding: 26px 22px 80px;\n  }\n  .pf-graph-layout.has-panel {\n    grid-template-columns: 1fr;\n  }\n  .pf-graph-panel {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    left: 0;\n    max-height: 46%;\n    border-top: 1px solid var(--pf-border);\n    border-left: 0;\n  }\n  .pf-graph-head {\n    flex-direction: column;\n    align-items: stretch;\n  }\n  .pf-graph-head-actions {\n    justify-content: space-between;\n  }\n  .pf-search-field-sm {\n    max-width: none;\n  }\n}\n@media (max-width: 640px) {\n  .pf-page {\n    width: calc(100% - 24px);\n    padding-top: 20px;\n  }\n  .pf-topbar {\n    padding: 0 12px;\n  }\n  .pf-hero {\n    padding: 24px 20px;\n  }\n  .pf-stats {\n    gap: 8px;\n  }\n  .pf-reader-toolbar {\n    flex-wrap: wrap;\n    padding: 10px 14px;\n  }\n  .pf-reader-controls {\n    flex-wrap: wrap;\n    gap: 6px;\n  }\n  .pf-setup-card {\n    padding: 24px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .pf-root *,\n  .pf-root *::before,\n  .pf-root *::after {\n    animation-duration: 0.001ms !important;\n    transition-duration: 0.001ms !important;\n  }\n}\n/* ============================================================\n   Additions: rail-current button, dashboard, library, papers,\n   forest workspace / outline / map / node detail.\n   (These classes are rendered by the client but were missing styles.)\n   ============================================================ */\n\n/* ---------- rail current as a button ---------- */\nbutton.pf-rail-current {\n  appearance: none;\n  width: 100%;\n  text-align: left;\n  font: inherit;\n  color: inherit;\n  cursor: pointer;\n  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;\n}\nbutton.pf-rail-current:hover {\n  border-color: var(--pf-border-strong);\n  background: color-mix(in srgb, var(--pf-paper) 70%, var(--pf-surface));\n  transform: translateY(-1px);\n}\n.pf-rail-current-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  width: 100%;\n}\n.pf-rail-current-head svg {\n  color: var(--pf-faint);\n}\nbutton.pf-rail-current:hover .pf-rail-current-head svg {\n  color: var(--pf-accent);\n}\n.pf-rail-current-link {\n  margin-top: 1px;\n  color: var(--pf-accent);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.04em;\n}\nbutton.pf-rail-current.is-empty {\n  justify-content: flex-start;\n}\n\n/* ---------- dashboard (overview) ---------- */\n.pf-overview {\n  display: flex;\n  flex-direction: column;\n}\n.pf-dash-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 22px;\n  flex-wrap: wrap;\n}\n.pf-dash-head-copy {\n  min-width: 0;\n}\n.pf-dash-head-copy h1 {\n  margin: 6px 0 6px;\n  font-family: var(--pf-serif);\n  font-size: clamp(26px, 2.6vw, 34px);\n  font-weight: 500;\n  line-height: 1.15;\n  letter-spacing: -0.02em;\n}\n.pf-dash-head-copy h1 em {\n  color: var(--pf-accent);\n  font-style: normal;\n}\n.pf-dash-head-copy p {\n  max-width: 640px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.65;\n}\n.pf-dash-root {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n  margin-top: 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-dash-root em {\n  padding: 1px 7px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  font-style: normal;\n}\n.pf-dash-root-time {\n  color: var(--pf-faint);\n}\n.pf-dash-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.pf-dash-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);\n  gap: 16px;\n  align-items: start;\n  margin-top: 18px;\n}\n.pf-dash-main,\n.pf-dash-aside {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.pf-dash-panel {\n  padding: 16px 18px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.03);\n}\n.pf-dash-list {\n  display: flex;\n  flex-direction: column;\n}\n.pf-dash-row {\n  appearance: none;\n  display: grid;\n  grid-template-columns: 26px minmax(0, 1fr) auto auto 16px;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  padding: 11px 6px;\n  border: 0;\n  border-top: 1px solid var(--pf-border);\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n  font: inherit;\n}\n.pf-dash-row:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-dash-row:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: -2px;\n}\n.pf-dash-row-index {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-dash-row-main {\n  min-width: 0;\n}\n.pf-dash-row-title {\n  display: block;\n  overflow: hidden;\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 15px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-dash-row-sub {\n  display: block;\n  overflow: hidden;\n  margin-top: 2px;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-dash-row-metrics {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-dash-row-metrics span {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n}\n.pf-dash-row-updated {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-dash-row-arrow {\n  color: var(--pf-faint);\n}\n.pf-dash-row:hover .pf-dash-row-arrow {\n  color: var(--pf-accent);\n}\n.pf-dash-more {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  width: 100%;\n  margin-top: 8px;\n  padding: 8px;\n  border: 1px dashed var(--pf-border);\n  border-radius: 9px;\n  color: var(--pf-muted);\n  background: transparent;\n  font-size: 11.5px;\n  cursor: pointer;\n}\n.pf-dash-more:hover {\n  border-color: var(--pf-accent);\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-dash-recent {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.pf-dash-recent-item {\n  appearance: none;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  width: 100%;\n  padding: 8px 7px;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  font: inherit;\n  cursor: pointer;\n}\n.pf-dash-recent-item:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-dash-recent-title {\n  max-width: 100%;\n  overflow: hidden;\n  font-size: 12.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-dash-recent-meta {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-dash-empty {\n  margin: 0;\n  padding: 14px 8px;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n  text-align: center;\n}\n.pf-dash-current {\n  display: flex;\n  flex-direction: column;\n}\n.pf-dash-current-empty {\n  padding: 16px;\n  border: 1px dashed var(--pf-border);\n  border-radius: 10px;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n  text-align: center;\n}\n.pf-panel-empty {\n  margin: 0;\n  padding: 12px 4px;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n}\n.pf-panel-actions {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.pf-mini-paper {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  padding: 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--pf-paper) 45%, var(--pf-surface));\n}\n.pf-mini-paper-status {\n  color: var(--pf-accent);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n.pf-mini-paper-title {\n  font-family: var(--pf-serif);\n  font-size: 15px;\n  line-height: 1.4;\n}\n.pf-mini-paper-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-mini-paper-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-top: 4px;\n}\n\n/* ---------- library page ---------- */\n.pf-page.pf-library-page {\n  width: min(1260px, calc(100% - 80px));\n}\n.pf-lib-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  flex-wrap: wrap;\n}\n.pf-lib-head-copy {\n  min-width: 0;\n}\n.pf-lib-head-copy h1 {\n  margin: 5px 0 6px;\n  font-family: var(--pf-serif);\n  font-size: clamp(26px, 2.4vw, 32px);\n  font-weight: 500;\n  line-height: 1.15;\n  letter-spacing: -0.02em;\n}\n.pf-lib-head-copy p {\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-lib-root {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-top: 8px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-lib-root em {\n  padding: 1px 7px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  font-style: normal;\n}\n.pf-lib-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex-wrap: wrap;\n}\n.pf-lib-toolbar {\n  position: sticky;\n  top: 10px;\n  z-index: 6;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  flex-wrap: wrap;\n  margin: 20px 0 18px;\n  padding: 11px 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--pf-surface) 94%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.04), 0 10px 24px -18px rgba(31, 45, 33, 0.28);\n  backdrop-filter: blur(10px);\n}\n.pf-lib-search {\n  flex: 1 1 240px;\n  max-width: 340px;\n}\n.pf-lib-search .pf-search-field-sm {\n  max-width: none;\n}\n.pf-lib-filters {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  flex-wrap: wrap;\n  padding: 3px;\n  border: 1px solid var(--pf-input-border, #d7d0bc);\n  border-radius: 999px;\n  background: var(--pf-input-bg, #e9e2ce);\n}\n.pf-lib-toolbar .pf-filter-chip {\n  gap: 5px;\n  padding: 5px 11px;\n  border: 0;\n  background: transparent;\n}\n.pf-lib-toolbar .pf-filter-chip:hover {\n  background: color-mix(in srgb, var(--pf-surface) 70%, transparent);\n}\n.pf-lib-toolbar .pf-filter-chip.is-active {\n  color: #fffdf8;\n  background: var(--pf-accent-strong);\n}\n.pf-lib-toolbar .pf-filter-chip.is-active em {\n  color: rgba(255, 253, 248, 0.66);\n}\n.pf-lib-toolbar .pf-filter-chip em {\n  margin-left: 1px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-sort {\n  position: relative;\n  margin-left: auto;\n}\n.pf-sort-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  height: 33px;\n  padding: 0 11px 0 13px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  font-family: var(--pf-sans);\n  font-size: 12.5px;\n  cursor: pointer;\n  transition: border-color 0.15s ease, background 0.15s ease;\n}\n.pf-sort-btn:hover,\n.pf-sort.is-open .pf-sort-btn {\n  border-color: var(--pf-border-strong);\n  background: #fffdf8;\n}\n.pf-sort-label {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n}\n.pf-sort-btn strong {\n  color: var(--pf-ink);\n  font-weight: 500;\n}\n.pf-sort-caret {\n  color: var(--pf-faint);\n  transition: transform 0.15s ease;\n}\n.pf-sort.is-open .pf-sort-caret {\n  transform: rotate(180deg);\n}\n.pf-sort-menu {\n  position: absolute;\n  top: calc(100% + 7px);\n  right: 0;\n  z-index: 30;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  width: 168px;\n  padding: 6px;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: #fffdf8;\n  box-shadow: 0 18px 34px -14px rgba(31, 45, 33, 0.32), 0 2px 6px rgba(31, 45, 33, 0.06);\n  animation: pf-rise 0.14s ease both;\n}\n.pf-sort-option {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 7px 10px;\n  border: 0;\n  border-radius: 7px;\n  color: var(--pf-ink-soft);\n  background: transparent;\n  font-family: var(--pf-sans);\n  font-size: 12.5px;\n  text-align: left;\n  cursor: pointer;\n}\n.pf-sort-option:hover {\n  background: var(--pf-surface-2);\n}\n.pf-sort-option.is-active {\n  color: var(--pf-accent-strong);\n  font-weight: 600;\n}\n.pf-filter-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  font-size: 12.5px;\n  cursor: pointer;\n  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;\n}\n.pf-filter-chip em {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-filter-chip:hover {\n  border-color: var(--pf-border-strong);\n  color: var(--pf-ink);\n}\n.pf-filter-chip.is-active {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border));\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n  font-weight: 600;\n}\n.pf-filter-chip.is-active em {\n  color: var(--pf-accent-strong);\n}\n.pf-select {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n.pf-select select {\n  appearance: none;\n  padding: 6px 28px 6px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  outline: 0;\n  color: var(--pf-ink);\n  background: var(--pf-surface);\n  font-family: var(--pf-sans);\n  font-size: 12.5px;\n  cursor: pointer;\n}\n.pf-select select:focus-visible {\n  border-color: var(--pf-accent);\n  box-shadow: 0 0 0 3px var(--pf-accent-wash);\n}\n.pf-select-caret {\n  position: absolute;\n  right: 9px;\n  color: var(--pf-faint);\n  pointer-events: none;\n}\n.pf-lib-count {\n  margin-left: auto;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-lib-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  padding: 56px 24px;\n  border: 1px dashed var(--pf-border);\n  border-radius: var(--pf-radius);\n  color: var(--pf-faint);\n  text-align: center;\n}\n.pf-lib-empty strong {\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 17px;\n  font-weight: 500;\n}\n.pf-lib-empty p {\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-lib-empty button {\n  margin-top: 4px;\n}\n\n/* library ·card view */\n.pf-lib-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));\n  gap: 14px;\n}\n.pf-lib-card {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 16px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  text-align: left;\n  font: inherit;\n  color: inherit;\n  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;\n}\n.pf-lib-card:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 38%, var(--pf-border));\n  box-shadow: var(--pf-shadow);\n  transform: translateY(-2px);\n}\n.pf-lib-card:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: 2px;\n}\n.pf-lib-card.is-survey {\n  background: linear-gradient(160deg, color-mix(in srgb, var(--pf-gold-soft) 42%, var(--pf-surface)), var(--pf-surface) 62%);\n}\n.pf-lib-card-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding-right: 30px;\n}\n.pf-lib-card-status {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  overflow: hidden;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.03em;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-lib-card-status::before {\n  content: \"\";\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--pf-accent);\n  opacity: 0.7;\n}\n.pf-lib-card.is-survey .pf-lib-card-status::before {\n  background: var(--pf-gold);\n}\n.pf-lib-card-title {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 2px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 1.42;\n  letter-spacing: -0.01em;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n.pf-lib-card-summary {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.6;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n}\n.pf-lib-card-authors {\n  overflow: hidden;\n  margin: 0;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-lib-card-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin-top: auto;\n  padding-top: 10px;\n  border-top: 1px dashed var(--pf-border);\n}\n.pf-lib-card-open {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  color: var(--pf-accent);\n  font-size: 11.5px;\n  font-weight: 500;\n}\n.pf-lib-card:hover .pf-lib-card-open {\n  color: var(--pf-accent-strong);\n}\n.pf-lib-card .pf-lib-card-reader {\n  position: absolute;\n  top: 10px;\n  right: 10px;\n  background: var(--pf-surface);\n}\n.pf-lib-card .pf-lib-card-top {\n  padding-right: 30px;\n}\n.pf-lib-metrics {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-metric {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n\n/* library ·list view */\n.pf-lib-table-wrap {\n  overflow: hidden;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: var(--pf-surface);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.03);\n}\n.pf-lib-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 12.5px;\n}\n.pf-lib-table th {\n  padding: 9px 14px;\n  border-bottom: 1px solid var(--pf-border);\n  color: var(--pf-faint);\n  background: color-mix(in srgb, var(--pf-surface) 70%, transparent);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  text-align: left;\n  text-transform: uppercase;\n}\n.pf-lib-table td {\n  padding: 11px 14px;\n  border-bottom: 1px solid var(--pf-border);\n  vertical-align: middle;\n}\n.pf-lib-row {\n  cursor: pointer;\n  transition: background 0.12s ease;\n}\n.pf-lib-row:last-child td {\n  border-bottom: 0;\n}\n.pf-lib-row:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-lib-row:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: -2px;\n}\n.pf-lib-table .pf-lib-cell-kind {\n  width: 74px;\n}\n.pf-lib-table .pf-lib-cell-year {\n  width: 58px;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 11.5px;\n}\n.pf-lib-table .pf-lib-cell-metrics {\n  width: 128px;\n}\n.pf-lib-table .pf-lib-cell-updated {\n  width: 88px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-lib-table .pf-lib-cell-actions {\n  width: 78px;\n  text-align: right;\n  white-space: nowrap;\n}\n.pf-lib-table .pf-lib-cell-actions .pf-icon-btn {\n  display: inline-grid;\n  vertical-align: middle;\n}\n.pf-lib-row-title {\n  display: block;\n  overflow: hidden;\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 15px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-lib-row-sub {\n  display: block;\n  max-width: 560px;\n  overflow: hidden;\n  margin-top: 2px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-lib-row-arrow {\n  margin-left: 4px;\n  color: var(--pf-faint);\n  vertical-align: middle;\n}\n.pf-lib-row:hover .pf-lib-row-arrow {\n  color: var(--pf-accent);\n}\n\n/* library ·board view */\n.pf-board {\n  display: grid;\n  grid-auto-flow: column;\n  grid-auto-columns: minmax(252px, 1fr);\n  gap: 14px;\n  align-items: start;\n  overflow-x: auto;\n  padding-bottom: 10px;\n}\n.pf-board-col {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-height: 220px;\n  padding: 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--pf-surface) 68%, transparent);\n}\n.pf-board-col.is-survey {\n  background: color-mix(in srgb, var(--pf-gold-soft) 32%, var(--pf-surface));\n}\n.pf-board-col-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 2px 4px 4px;\n}\n.pf-board-col-title {\n  font-family: var(--pf-serif);\n  font-size: 15px;\n  font-weight: 500;\n}\n.pf-board-col-count {\n  display: inline-grid;\n  place-items: center;\n  min-width: 22px;\n  height: 20px;\n  padding: 0 6px;\n  border-radius: 999px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-board-col.is-survey .pf-board-col-count {\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-board-col-body {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.pf-board-card {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  padding: 11px 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 11px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  text-align: left;\n  font: inherit;\n  color: inherit;\n  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;\n}\n.pf-board-card:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 40%, var(--pf-border));\n  box-shadow: 0 4px 14px rgba(31, 45, 33, 0.08);\n  transform: translateY(-1px);\n}\n.pf-board-card:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: 2px;\n}\n.pf-board-card-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n.pf-board-card-status {\n  color: var(--pf-accent);\n}\n.pf-board-card-time {\n  white-space: nowrap;\n}\n.pf-board-card-title {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 0;\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  font-weight: 500;\n  line-height: 1.42;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n.pf-board-card-meta {\n  overflow: hidden;\n  margin: 0;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-board-card-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin-top: 2px;\n}\n.pf-board-card-foot .pf-lib-metrics {\n  font-size: 10.5px;\n}\n.pf-board-empty {\n  margin: 0;\n  padding: 14px;\n  border: 1px dashed var(--pf-border);\n  border-radius: 9px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n  text-align: center;\n}\n\n/* ---------- papers / current records ---------- */\n.pf-papers-page {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n}\n.pf-papers-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  flex-wrap: wrap;\n}\n.pf-papers-head h1 {\n  margin: 5px 0 6px;\n  font-family: var(--pf-serif);\n  font-size: clamp(26px, 2.4vw, 32px);\n  font-weight: 500;\n  line-height: 1.15;\n  letter-spacing: -0.02em;\n}\n.pf-papers-head p {\n  max-width: 600px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.6;\n}\n.pf-papers-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.pf-current-card {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 210px;\n  gap: 22px;\n  overflow: hidden;\n  padding: 24px 26px;\n  border: 1px solid var(--pf-border);\n  border-radius: 20px;\n  background: linear-gradient(\n    130deg,\n    color-mix(in srgb, var(--pf-accent-soft) 55%, var(--pf-surface)),\n    var(--pf-surface) 62%\n  );\n  box-shadow: var(--pf-shadow);\n}\n.pf-current-card::after {\n  content: \"\";\n  position: absolute;\n  top: -46px;\n  right: -46px;\n  width: 190px;\n  height: 190px;\n  border: 1px dashed rgba(47, 107, 79, 0.18);\n  border-radius: 50%;\n  pointer-events: none;\n}\n.pf-current-main {\n  position: relative;\n  z-index: 1;\n  min-width: 0;\n}\n.pf-current-kicker {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.08em;\n}\n.pf-live-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: #4e9468;\n  box-shadow: 0 0 0 3px rgba(78, 148, 104, 0.16);\n}\n.pf-current-title {\n  margin: 10px 0 8px;\n  font-family: var(--pf-serif);\n  font-size: clamp(21px, 2.2vw, 27px);\n  font-weight: 500;\n  line-height: 1.26;\n  letter-spacing: -0.015em;\n}\n.pf-current-summary {\n  display: -webkit-box;\n  overflow: hidden;\n  max-width: 780px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.68;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n}\n.pf-current-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n  margin-top: 12px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-current-meta span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.pf-current-actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 16px;\n}\n.pf-current-side {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 5px;\n  padding-left: 20px;\n  border-left: 1px dashed var(--pf-border);\n  color: var(--pf-muted);\n  font-size: 11.5px;\n}\n.pf-current-side-mark {\n  display: grid;\n  place-items: center;\n  width: 54px;\n  height: 54px;\n  margin-bottom: 6px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-current-side strong {\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  font-weight: 500;\n}\n.pf-current-side-updated {\n  margin-top: 4px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-papers-hint {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 20px;\n  border: 1px dashed var(--pf-border-strong);\n  border-radius: 14px;\n  color: var(--pf-muted);\n}\n.pf-papers-hint strong {\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  font-weight: 500;\n}\n.pf-papers-hint p {\n  margin: 3px 0 0;\n  font-size: 12.5px;\n}\n.pf-papers-hint > button {\n  margin-left: auto;\n}\n.pf-recent-section {\n  display: flex;\n  flex-direction: column;\n}\n.pf-recent-list {\n  overflow: hidden;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: var(--pf-surface);\n}\n.pf-recent-row {\n  display: grid;\n  grid-template-columns: 34px minmax(0, 1fr) auto auto;\n  gap: 12px;\n  align-items: center;\n  padding: 10px 14px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-recent-row:first-child {\n  border-top: 0;\n}\n.pf-recent-row:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-recent-index {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-recent-main {\n  appearance: none;\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n  font: inherit;\n}\n.pf-recent-main:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: 2px;\n  border-radius: 4px;\n}\n.pf-recent-title {\n  overflow: hidden;\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-recent-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-recent-time {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-recent-actions {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.pf-recent-arrow {\n  color: var(--pf-faint);\n}\n.pf-recent-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  padding: 30px;\n  border: 1px dashed var(--pf-border);\n  border-radius: 14px;\n  color: var(--pf-faint);\n}\n.pf-recent-empty p {\n  margin: 0;\n  font-size: 12.5px;\n}\n.pf-papers-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding-top: 2px;\n  font-size: 10.5px;\n}\n.pf-inline-actions {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n/* ---------- forest page ---------- */\n.pf-paper-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 22px;\n  flex-wrap: wrap;\n  flex: none;\n  padding: 20px 22px;\n  border: 1px solid var(--pf-border);\n  border-radius: 18px;\n  background: color-mix(in srgb, var(--pf-surface) 94%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.04);\n}\n.pf-paper-back {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin: 0 0 10px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n  cursor: pointer;\n}\n.pf-paper-back:hover {\n  color: var(--pf-accent-strong);\n}\n.pf-paper-head-main {\n  flex: 1 1 460px;\n  min-width: 0;\n}\n.pf-paper-kicker {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 9px;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.05em;\n}\n.pf-status-text {\n  padding: 1px 7px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  font-size: 10.5px;\n}\n.pf-paper-head h1 {\n  margin: 8px 0;\n  font-family: var(--pf-serif);\n  font-size: clamp(22px, 2.3vw, 28px);\n  font-weight: 500;\n  line-height: 1.26;\n  letter-spacing: -0.015em;\n}\n.pf-paper-summary {\n  display: -webkit-box;\n  overflow: hidden;\n  max-width: 840px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.65;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n}\n.pf-paper-meta-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n  margin-top: 10px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-paper-meta-row span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.pf-paper-head-side {\n  display: flex;\n  flex: none;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 10px;\n  max-width: 460px;\n}\n.pf-paper-actions {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n}\n\n/* paper switcher */\n.pf-paper-switch {\n  position: relative;\n}\n.pf-paper-switch-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 34px;\n  padding: 0 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  font-size: 12.5px;\n  cursor: pointer;\n  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;\n}\n.pf-paper-switch-btn:hover,\n.pf-paper-switch-btn.is-open {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border));\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-paper-switch-caret {\n  transition: transform 0.15s ease;\n}\n.pf-paper-switch-btn.is-open .pf-paper-switch-caret {\n  transform: rotate(180deg);\n}\n.pf-paper-switch-menu {\n  position: absolute;\n  top: calc(100% + 8px);\n  right: 0;\n  z-index: 60;\n  width: 400px;\n  max-width: min(400px, calc(100vw - 48px));\n  padding: 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow-lift);\n}\n.pf-paper-switch-search {\n  margin-bottom: 8px;\n}\n.pf-paper-switch-search .pf-search-field-sm {\n  max-width: none;\n}\n.pf-paper-switch-list {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  max-height: 340px;\n  overflow: auto;\n}\n.pf-paper-switch-item {\n  appearance: none;\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 9px;\n  padding: 8px 9px;\n  border: 0;\n  border-radius: 9px;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n  font: inherit;\n}\n.pf-paper-switch-item:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-paper-switch-item.is-active {\n  background: var(--pf-accent-soft);\n}\n.pf-paper-switch-item-text {\n  min-width: 0;\n}\n.pf-paper-switch-item-text strong {\n  display: block;\n  overflow: hidden;\n  font-family: var(--pf-serif);\n  font-size: 13px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-paper-switch-item-text em {\n  display: block;\n  margin-top: 2px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-paper-switch-check {\n  color: var(--pf-accent-strong);\n}\n.pf-paper-switch-empty {\n  margin: 0;\n  padding: 16px;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n  text-align: center;\n}\n\n/* forest workspace */\n.pf-forest-workspace {\n  display: grid;\n  grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);\n  gap: 14px;\n  flex: 1;\n  height: auto;\n  min-height: 0;\n}\n.pf-tree-panel {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-height: 0;\n  overflow: hidden;\n  padding: 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 88%, transparent);\n}\n.pf-tree-panel-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 10px;\n  flex: none;\n}\n.pf-tree-panel-title {\n  min-width: 0;\n}\n.pf-tree-panel-title h2 {\n  overflow: hidden;\n  margin: 3px 0 1px;\n  font-family: var(--pf-serif);\n  font-size: 17px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-tree-panel-title .pf-muted {\n  font-size: 10.5px;\n}\n.pf-tree-tabs {\n  display: flex;\n  gap: 6px;\n  flex: none;\n  overflow-x: auto;\n  padding-bottom: 2px;\n}\n.pf-tree-tab {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex: none;\n  padding: 5px 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  font-size: 11.5px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.pf-tree-tab span {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-tree-tab:hover {\n  border-color: var(--pf-border-strong);\n}\n.pf-tree-tab.is-active {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border));\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-tree-filter {\n  flex: none;\n}\n.pf-tree-filter .pf-search-field-sm {\n  max-width: none;\n}\n.pf-tree-body {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding: 4px 2px 6px;\n}\n.pf-tree-body.is-map {\n  overflow: hidden;\n  padding: 0;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n}\n.pf-outline {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.pf-outline-row {\n  align-items: flex-start;\n}\n.pf-outline-row.is-match {\n  box-shadow: inset 2px 0 0 var(--pf-gold);\n}\n.pf-outline-children {\n  margin-left: 9px;\n  padding-left: 12px;\n  border-left: 1px solid var(--pf-border);\n}\n.pf-outline-dot {\n  flex: none;\n  width: 5px;\n  height: 5px;\n  margin-top: 7px;\n  border-radius: 50%;\n  background: var(--pf-border-strong);\n}\n.pf-outline-dot.is-concept {\n  background: var(--pf-gold);\n}\n.pf-outline-title {\n  display: block;\n  overflow: hidden;\n  color: inherit;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-outline-tag {\n  display: inline-block;\n  margin-top: 2px;\n  padding: 0 5px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n.pf-outline-count {\n  flex: none;\n  margin-left: auto;\n  padding-left: 4px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n.pf-tree-summary {\n  height: 100%;\n  overflow: auto;\n  padding: 26px 30px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n}\n.pf-tree-summary-head h2 {\n  margin: 4px 0 5px;\n  font-family: var(--pf-serif);\n  font-size: 24px;\n  font-weight: 500;\n  line-height: 1.25;\n}\n.pf-tree-summary-head p {\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-tree-root-summary {\n  margin: 16px 0;\n  padding: 12px 16px;\n  border-left: 3px solid var(--pf-accent);\n  border-radius: 0 10px 10px 0;\n  color: var(--pf-muted);\n  background: var(--pf-accent-wash);\n  font-size: 12.5px;\n  line-height: 1.7;\n}\n.pf-tree-top-level {\n  display: flex;\n  flex-direction: column;\n  margin-top: 8px;\n}\n.pf-tree-top-item {\n  display: grid;\n  grid-template-columns: 32px minmax(0, 1fr);\n  gap: 10px;\n  padding: 9px 4px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-tree-top-item strong {\n  display: block;\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  font-weight: 500;\n}\n.pf-tree-top-item p {\n  margin: 2px 0 0;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-tree-top-index {\n  padding-top: 3px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-tree-summary-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 18px;\n}\n.pf-node-panel {\n  display: flex;\n  min-height: 0;\n  overflow: hidden;\n}\n.pf-node-panel > * {\n  flex: 1;\n  min-width: 0;\n}\n.pf-node-detail {\n  height: 100%;\n  overflow: auto;\n  padding: 22px 26px;\n}\n.pf-node-detail-top {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n.pf-node-address {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-node-address span + span::before {\n  content: \"›\";\n  margin-right: 4px;\n  color: var(--pf-border-strong);\n}\n.pf-node-badges {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 11.5px;\n}\n.pf-node-title {\n  margin: 12px 0 8px;\n  font-family: var(--pf-serif);\n  font-size: 24px;\n  font-weight: 500;\n  line-height: 1.3;\n  letter-spacing: -0.01em;\n}\n.pf-node-summary {\n  margin: 0 0 14px;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.7;\n}\n.pf-detail-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 10px;\n  margin: 0 0 18px;\n}\n.pf-detail-grid > div {\n  padding: 9px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--pf-surface) 60%, transparent);\n}\n.pf-detail-grid dt {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n.pf-detail-grid dd {\n  margin: 4px 0 0;\n  color: var(--pf-ink);\n  font-size: 12.5px;\n  line-height: 1.55;\n}\n.pf-node-content {\n  color: var(--pf-ink);\n  font-size: 13px;\n  line-height: 1.75;\n}\n.pf-node-children,\n.pf-node-related {\n  margin-top: 20px;\n  padding-top: 16px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-node-children h3,\n.pf-node-related h3 {\n  margin: 0 0 10px;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n}\n.pf-node-child-list {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));\n  gap: 8px;\n}\n.pf-node-child {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  padding: 9px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  color: inherit;\n  background: var(--pf-surface);\n  text-align: left;\n  font: inherit;\n  cursor: pointer;\n}\n.pf-node-child:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 40%, var(--pf-border));\n  background: var(--pf-accent-wash);\n}\n.pf-node-child-title {\n  font-size: 12.5px;\n  font-weight: 500;\n}\n.pf-node-child-tag {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-node-actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 22px;\n  padding-top: 14px;\n  border-top: 1px dashed var(--pf-border);\n}\n.pf-node-file {\n  margin-left: auto;\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  word-break: break-all;\n}\n.pf-detail-loading {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  height: 100%;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n\n/* structure map */\n.pf-tree-map {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  min-height: 340px;\n  overflow: hidden;\n  cursor: grab;\n  background-color: #fbf8ef;\n  background-image: radial-gradient(rgba(47, 107, 79, 0.13) 0.7px, transparent 0.7px);\n  background-size: 20px 20px;\n}\n.pf-tree-map:active {\n  cursor: grabbing;\n}\n.pf-map-edge {\n  fill: none;\n  stroke: rgba(47, 107, 79, 0.28);\n  stroke-width: 1.4;\n}\n.pf-map-node {\n  cursor: pointer;\n}\n.pf-map-node-box {\n  fill: #fffdf8;\n  stroke: rgba(35, 48, 36, 0.16);\n  stroke-width: 1;\n  transition: fill 0.12s ease, stroke 0.12s ease;\n}\n.pf-map-node:hover .pf-map-node-box {\n  stroke: var(--pf-accent);\n}\n.pf-map-node.is-active .pf-map-node-box {\n  fill: var(--pf-accent-soft);\n  stroke: var(--pf-accent);\n}\n.pf-map-node-dot {\n  fill: var(--pf-accent);\n}\n.pf-map-node.is-concept .pf-map-node-dot {\n  fill: var(--pf-gold);\n}\n.pf-map-node-title {\n  fill: var(--pf-ink);\n  font-family: var(--pf-sans);\n  font-size: 11.5px;\n  font-weight: 600;\n  pointer-events: none;\n}\n.pf-map-node-sub {\n  fill: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  pointer-events: none;\n}\n.pf-map-controls {\n  position: absolute;\n  right: 10px;\n  bottom: 10px;\n  display: flex;\n  gap: 2px;\n  padding: 3px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-map-hint {\n  position: absolute;\n  left: 10px;\n  bottom: 12px;\n  padding: 3px 8px;\n  border-radius: 999px;\n  color: var(--pf-faint);\n  background: color-mix(in srgb, var(--pf-surface) 80%, transparent);\n  font-size: 10.5px;\n  pointer-events: none;\n}\n\n/* btn label */\n.pf-btn-label {\n  display: inline-block;\n}\n\n/* ---------- responsive ---------- */\n@media (max-width: 1180px) {\n  .pf-dash-grid {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .pf-forest-workspace {\n    grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);\n  }\n  .pf-paper-head-side {\n    align-items: flex-start;\n    max-width: 100%;\n  }\n  .pf-paper-actions,\n  .pf-concept-inline {\n    justify-content: flex-start;\n  }\n}\n@media (max-width: 980px) {\n  .pf-page.pf-forest-page {\n    height: auto;\n    padding-bottom: 56px;\n  }\n  .pf-forest-workspace {\n    grid-template-columns: minmax(0, 1fr);\n    flex: none;\n    height: auto;\n  }\n  .pf-tree-panel {\n    max-height: 520px;\n  }\n  .pf-node-detail,\n  .pf-tree-summary {\n    height: auto;\n    max-height: none;\n  }\n  .pf-node-panel {\n    min-height: 420px;\n  }\n  .pf-page.pf-library-page {\n    width: calc(100% - 40px);\n  }\n  .pf-paper-switch-menu {\n    right: auto;\n    left: 0;\n  }\n  .pf-lib-table .pf-lib-cell-year,\n  .pf-lib-table .pf-lib-cell-updated {\n    display: none;\n  }\n}\n@media (max-width: 760px) {\n  .pf-lib-head,\n  .pf-papers-head,\n  .pf-dash-head {\n    align-items: flex-start;\n  }\n  .pf-lib-grid {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .pf-current-card {\n    grid-template-columns: minmax(0, 1fr);\n    padding: 20px;\n  }\n  .pf-current-side {\n    align-items: center;\n    flex-direction: row;\n    gap: 10px;\n    padding-left: 0;\n    padding-top: 14px;\n    border-top: 1px dashed var(--pf-border);\n    border-left: 0;\n  }\n  .pf-current-side-mark {\n    width: 40px;\n    height: 40px;\n    margin-bottom: 0;\n  }\n  .pf-current-side-updated {\n    margin-top: 0;\n  }\n  .pf-recent-row {\n    grid-template-columns: 28px minmax(0, 1fr) auto;\n  }\n  .pf-recent-time {\n    display: none;\n  }\n  .pf-paper-head {\n    padding: 16px;\n  }\n  .pf-paper-head-side {\n    width: 100%;\n  }\n  .pf-paper-actions {\n    justify-content: flex-start;\n  }\n  .pf-paper-switch-menu {\n    width: min(360px, calc(100vw - 40px));\n  }\n  .pf-lib-toolbar {\n    position: static;\n  }\n  .pf-lib-count {\n    margin-left: 0;\n  }\n  .pf-dash-row {\n    grid-template-columns: 22px minmax(0, 1fr) auto 14px;\n  }\n  .pf-dash-row-metrics {\n    display: none;\n  }\n}\n@media (max-width: 560px) {\n  .pf-page.pf-library-page {\n    width: calc(100% - 24px);\n  }\n  .pf-lib-table .pf-lib-cell-metrics {\n    display: none;\n  }\n  .pf-dash-head-actions .pf-btn,\n  .pf-lib-head-actions .pf-btn {\n    flex: 1;\n  }\n  .pf-lib-card .pf-lib-card-reader {\n    display: none;\n  }\n}\n\n/* leftover structural classes */\n.pf-outline-node {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n.pf-lib-cell-main {\n  min-width: 0;\n}\n.pf-paper-identity {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.03em;\n}\n\n/* review pass 2: contrast, tables, focus, theme tokens */\n.pf-status-text.is-warn {\n  border-color: #e3c3ae;\n  background: #fbeee6;\n  color: #a4542c;\n}\n.pf-lib-table-wrap {\n  overflow-x: auto;\n}\n.pf-lib-table {\n  table-layout: fixed;\n}\n.pf-lib-cell-main {\n  max-width: 0;\n}\n.pf-markdown .pf-table-wrap {\n  overflow-x: auto;\n  margin: 1em 0;\n}\n.pf-markdown .pf-table-wrap table {\n  margin: 0;\n}\n.pf-dash-row:first-child {\n  border-top: 0;\n}\n.pf-btn.is-loading {\n  opacity: 0.7;\n  cursor: progress;\n}\n.pf-modal.is-bare .pf-modal-body {\n  overflow: hidden;\n}\n.pf-root :is(button, a, [tabindex]):focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: 2px;\n}\n.pf-tree-map {\n  min-height: 220px;\n  background-color: var(--pf-paper);\n  background-image: radial-gradient(color-mix(in srgb, var(--pf-accent) 14%, transparent) 0.7px, transparent 0.7px);\n}\n.pf-map-node-box {\n  fill: var(--pf-surface);\n  stroke: var(--pf-border-strong);\n}\n.pf-map-edge {\n  stroke: color-mix(in srgb, var(--pf-border-strong) 70%, transparent);\n}\n.pf-node-kind.is-research,\n.pf-kind-research {\n  border-color: var(--pf-accent-soft);\n  background: var(--pf-accent-soft);\n  color: var(--pf-accent-strong);\n}\n.pf-stat-moss {\n  background: color-mix(in srgb, var(--pf-accent-soft) 62%, var(--pf-surface));\n}\n.pf-stat-sand {\n  background: color-mix(in srgb, var(--pf-gold-soft) 55%, var(--pf-surface));\n}\n.pf-stat-amber {\n  background: color-mix(in srgb, var(--pf-gold-soft) 40%, var(--pf-surface));\n}\n\n/* review pass 3：搜索论文结果配色、Rail 当前项、弹层遮罩 */\n.pf-search-result-icon.is-paper {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-rail-item[aria-current=\"page\"] {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-overlay {\n  background: color-mix(in srgb, #0d1510 46%, transparent);\n}\n\n/* review pass 4：图形节点键盘焦点 */\n.pf-graph-node:focus-visible {\n  outline: none;\n}\n.pf-graph-node:focus-visible circle,\n.pf-graph-node:focus-visible rect {\n  stroke: var(--pf-accent);\n  stroke-width: 2.5;\n}\n\n/* ========== F1 森林页（原网站树视图移植） ========== */\n.pf-fshell {\n  height: 100%;\n  min-height: 0;\n  display: flex;\n  padding: 14px 22px 16px;\n  box-sizing: border-box;\n  flex-direction: column;\n  background: var(--pf-bg);\n}\n.pf-fbar {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 16px;\n  border-bottom: 1px solid #e3e0d3;\n  background: #fffdf8;\n  backdrop-filter: blur(10px);\n  flex-shrink: 0;\n}\n.pf-fback {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 26px;\n  padding: 0 10px;\n  border-radius: 999px;\n  border: 1px solid var(--pf-border);\n  background: var(--pf-surface);\n  color: var(--pf-muted);\n  font: 500 12px/1 var(--pf-sans);\n  cursor: pointer;\n}\n.pf-fback:hover { color: var(--pf-ink); border-color: var(--pf-border-strong); }\n.pf-ftitle { display: flex; align-items: center; gap: 8px; min-width: 0; }\n.pf-fname {\n  font: 600 14px/1.3 var(--pf-serif);\n  color: var(--pf-ink);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  max-width: 46ch;\n}\n.pf-factions { margin-left: auto; display: flex; align-items: center; gap: 6px; }\n.pf-ftabs {\n  display: flex;\n  gap: 6px;\n  padding: 8px 16px;\n  overflow-x: auto;\n  border-bottom: 1px solid var(--pf-border);\n  flex-shrink: 0;\n}\n.pf-ftab {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex: 0 0 auto;\n  height: 28px;\n  padding: 0 12px;\n  border-radius: 999px;\n  border: 1px solid var(--pf-border);\n  background: var(--pf-surface);\n  color: var(--pf-muted);\n  font: 500 12px/1 var(--pf-sans);\n  cursor: pointer;\n  white-space: nowrap;\n}\n.pf-ftab:hover { color: var(--pf-ink); border-color: var(--pf-border-strong); }\n.pf-ftab.is-active {\n  color: #fff;\n  background: var(--pf-accent);\n  border-color: var(--pf-accent);\n}\n.pf-ftab-count { font-size: 10.5px; opacity: 0.72; }\n.pf-fbody { flex: 1; min-height: 0; display: flex; position: relative; }\n.pf-fstage {\n  position: relative;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  background:\n    radial-gradient(circle at 1px 1px, rgba(35, 48, 36, 0.08) 1px, transparent 0) 0 0 / 22px 22px,\n    var(--pf-bg);\n}\n.pf-fstage:focus-visible { outline: 2px solid #2f6b4f; outline-offset: -2px; }\n.pf-fcanvas { position: absolute; inset: 0; }\n.pf-fcanvas svg { transform-origin: 0 0; cursor: grab; }\n.pf-fcanvas svg.panning { cursor: grabbing; }\n.pf-fcanvas .tree-svg-edge {\n  fill: none;\n  stroke: #cfd4c6;\n  stroke-width: 1.4;\n}\n.pf-fcanvas .tree-svg-edge.concept { stroke: rgba(61, 107, 79, 0.55); }\n.pf-fcanvas .tree-svg-edge.rel { stroke: #b08a44; stroke-dasharray: 5 4; opacity: 0.8; }\n.pf-fcanvas .tree-svg-node { cursor: pointer; }\n.pf-fcanvas .tree-svg-node .node-bg {\n  fill: #fffdf8;\n  stroke: #cfd4c6;\n  stroke-width: 1.2;\n  transition: stroke 120ms ease, filter 120ms ease;\n}\n.pf-fcanvas .tree-svg-node:hover .node-bg { stroke: #2f6b4f; fill: #f6faf3; }\n.pf-fcanvas .tree-svg-node.root:hover .node-bg { fill: #f4ecd9; }\n.pf-fcanvas .tree-svg-node.concept:hover .node-bg { fill: #e6f0e1; }\n.pf-fcanvas .tree-svg-node.active .node-bg {\n  stroke: #2f6b4f;\n  stroke-width: 2;\n  filter: drop-shadow(0 4px 10px rgba(31, 45, 33, 0.18));\n}\n.pf-fcanvas .tree-svg-node.root .node-bg { fill: #f8f3e7; stroke: #b08a44; }\n.pf-fcanvas .tree-svg-node.concept .node-bg { fill: #eef4ea; stroke: #9db89f; }\n.pf-fcanvas .tree-svg-node.concept-index .node-bg { fill: #f3ead6; stroke: #c9a86a; }\n.pf-fcanvas .node-html {\n  padding: 7px 10px;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  font-family: var(--pf-sans);\n  pointer-events: none;\n}\n.pf-fcanvas .node-label-text {\n  color: #1c241d;\n  font-size: 12.5px;\n  font-weight: 600;\n  line-height: 1.25;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  word-break: break-word;\n}\n.pf-fcanvas .node-label-text.root { font-family: var(--pf-serif); font-size: 13px; }\n.pf-fcanvas .node-type-tag { font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; }\n.pf-fcanvas .concept-index-box {\n  fill: rgba(176, 138, 68, 0.05);\n  stroke: #c9a86a;\n  stroke-dasharray: 4 4;\n  stroke-width: 1;\n}\n.pf-fcanvas .concept-index-link {\n  fill: none;\n  stroke: #c9a86a;\n  stroke-dasharray: 4 4;\n  stroke-width: 1;\n  opacity: 0.75;\n}\n.pf-fzoom {\n  position: absolute;\n  right: 14px;\n  bottom: 14px;\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 5px 8px;\n  border-radius: 999px;\n  border: 1px solid var(--pf-border);\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-fzoom-btn {\n  width: 24px;\n  height: 24px;\n  border: none;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--pf-muted);\n  font: 600 14px/1 var(--pf-sans);\n  cursor: pointer;\n}\n.pf-fzoom-btn:hover { background: var(--pf-accent-wash); color: var(--pf-accent); }\n.pf-fzoom-val { min-width: 44px; text-align: center; font: 500 11.5px/1 var(--pf-mono); color: var(--pf-muted); }\n.pf-fhint {\n  position: absolute;\n  left: 18px;\n  bottom: 16px;\n  margin: 0;\n  font: 400 11px/1.4 var(--pf-sans);\n  color: var(--pf-faint);\n  pointer-events: none;\n}\n.pf-floading,\n.pf-fempty {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  z-index: 2;\n  background: rgba(247, 245, 238, 0.72);\n}\n.pf-fdetail {\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  display: flex;\n  flex-direction: column;\n  width: min(380px, 92%);\n  border-left: 1px solid #e3e0d3;\n  background: #fffdf8;\n  box-shadow: -18px 0 40px rgba(31, 45, 33, 0.12);\n  transform: translateX(103%);\n  transition: transform 180ms ease;\n  z-index: 6;\n  overflow-y: auto;\n  padding: 18px 18px 28px;\n  pointer-events: none;\n}\n.pf-fdetail.is-open {\n  transform: none;\n  pointer-events: auto;\n}\n.pf-fdetail-close {\n  position: absolute;\n  top: 10px;\n  right: 12px;\n  width: 26px;\n  height: 26px;\n  border: none;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--pf-faint);\n  font: 400 18px/1 var(--pf-sans);\n  cursor: pointer;\n}\n.pf-fdetail-close:hover { background: var(--pf-accent-wash); color: var(--pf-ink); }\n.pf-fdetail-loading { display: flex; align-items: center; gap: 8px; padding: 18px 0; color: var(--pf-muted); font-size: 12.5px; }\n.pf-fdetail-head h2 { margin: 0 26px 8px 0; font: 600 17px/1.35 var(--pf-serif); color: var(--pf-ink); }\n.pf-fdetail-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }\n.pf-fdetail-summary { margin: 0 0 12px; font-size: 12.5px; line-height: 1.65; color: var(--pf-muted); }\n.pf-fdetail-body { font-size: 13px; line-height: 1.7; color: var(--pf-ink); }\n.pf-fdetail-body h2,\n.pf-fdetail-body h3 { font-family: var(--pf-serif); }\n.pf-frelated,\n.pf-fchildren { margin-top: 18px; border-top: 1px solid var(--pf-border); padding-top: 12px; }\n.pf-frelated h3,\n.pf-fchildren h3 { margin: 0 0 8px; font: 600 12px/1.4 var(--pf-sans); color: var(--pf-faint); letter-spacing: 0.04em; }\n.pf-frelated-grid { display: flex; flex-wrap: wrap; gap: 6px; }\n.pf-fchip {\n  border: 1px solid var(--pf-border);\n  background: var(--pf-surface-2);\n  border-radius: 999px;\n  padding: 4px 10px;\n  font: 500 11.5px/1.3 var(--pf-sans);\n  color: var(--pf-accent);\n  cursor: pointer;\n}\n.pf-fchip:hover { border-color: var(--pf-accent); background: var(--pf-accent-wash); }\n.pf-fchildren ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }\n.pf-fchildren button {\n  border: none;\n  background: transparent;\n  color: var(--pf-ink);\n  font: 400 12.5px/1.5 var(--pf-sans);\n  padding: 2px 0;\n  text-align: left;\n  cursor: pointer;\n}\n.pf-fchildren button:hover { color: var(--pf-accent); text-decoration: underline; }\n.pf-ferror { padding: 40px 24px; }\n\n@media (max-width: 860px) {\n  \n  .pf-fbody { position: relative; }\n}\n\n/* ---------- 原版网站入口 ---------- */\n.pf-site-entry {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding: 22px 26px 40px;\n  display: flex;\n  flex-direction: column;\n  gap: 22px;\n}\n.pf-site-hero {\n  display: flex;\n  gap: 26px;\n  align-items: stretch;\n  border: 1px solid var(--pf-border);\n  border-radius: 16px;\n  background: linear-gradient(140deg, var(--pf-surface), #fbf7ec 62%, #f4efe1);\n  padding: 26px 30px;\n}\n.pf-site-hero-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }\n.pf-site-kicker { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); }\n.pf-site-title { margin: 0; font-family: var(--pf-serif); font-size: 26px; font-weight: 600; color: var(--pf-ink); }\n.pf-site-desc { margin: 0; max-width: 640px; font-size: 13px; line-height: 1.8; color: var(--pf-muted-strong); }\n.pf-site-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }\n.pf-site-status { font-size: 12.5px; color: var(--pf-muted); }\n.pf-site-status.is-error { color: var(--pf-danger, #a34636); }\n.pf-site-status code {\n  font-family: var(--pf-mono);\n  font-size: 11.5px;\n  padding: 1px 6px;\n  border-radius: 5px;\n  background: rgba(35, 48, 36, .06);\n}\n.pf-site-hero-side {\n  width: 240px;\n  flex-shrink: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  justify-content: center;\n  border-left: 1px dashed var(--pf-border-strong);\n  padding-left: 24px;\n}\n.pf-site-stat { display: flex; align-items: baseline; gap: 8px; }\n.pf-site-stat strong { font-family: var(--pf-serif); font-size: 34px; color: var(--pf-ink); line-height: 1; }\n.pf-site-stat span { font-size: 12.5px; color: var(--pf-muted); }\n.pf-site-stat-note { font-size: 11.5px; line-height: 1.7; color: var(--pf-muted); }\n.pf-site-list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }\n.pf-site-list-head h2 { margin: 0; font-family: var(--pf-serif); font-size: 16px; font-weight: 600; color: var(--pf-ink); }\n.pf-site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }\n.pf-site-card {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  text-align: left;\n  padding: 14px 16px 30px;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;\n}\n.pf-site-card:hover:not(:disabled) {\n  transform: translateY(-1px);\n  border-color: var(--pf-border-strong);\n  box-shadow: 0 8px 20px rgba(35, 48, 36, .08);\n}\n.pf-site-card:disabled { opacity: .55; cursor: default; }\n.pf-site-card.is-survey { background: #fbf8f0; }\n.pf-site-card-top { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--pf-muted); }\n.pf-lib-card-status { font-size: 10.5px; }\n.pf-lib-kind { font-size: 10.5px; color: var(--pf-muted); }\n.pf-site-card-title {\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  line-height: 1.45;\n  color: var(--pf-ink);\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.pf-site-card-meta { font-size: 11.5px; color: var(--pf-muted); }\n.pf-site-card-open {\n  position: absolute;\n  right: 12px;\n  bottom: 10px;\n  display: inline-flex;\n  color: var(--pf-muted);\n  opacity: 0;\n  transform: translateX(-4px);\n  transition: opacity .14s ease, transform .14s ease;\n}\n.pf-site-card:hover .pf-site-card-open { opacity: 1; transform: none; }\n@media (max-width: 860px) {\n  .pf-site-hero { flex-direction: column; }\n  .pf-site-hero-side { width: auto; border-left: 0; padding-left: 0; border-top: 1px dashed var(--pf-border-strong); padding-top: 16px; }\n}\n\n/* —— 森林页（web 树移植）剩余细节 —— */\n.pf-fkicker { font-size: 10.5px; letter-spacing: 0.08em; color: var(--pf-muted); text-transform: uppercase; }\n.pf-fbadge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 10.5px; color: var(--pf-accent-ink); background: var(--pf-accent-soft); }\n.pf-fchild { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 6px 0; border: 0; border-bottom: 1px dashed var(--pf-border); background: transparent; color: var(--pf-ink); font-size: 12.5px; text-align: left; cursor: pointer; }\n.pf-fchild:hover { color: var(--pf-accent); }\n.pf-fchild span { font-size: 10.5px; color: var(--pf-muted); }\n.pf-zoom-val { min-width: 40px; text-align: center; font-size: 11.5px; color: var(--pf-muted); font-variant-numeric: tabular-nums; }\n.pf-hidden { display: none; }\r\n\n.pf-fdetail-head h3 { margin: 0 26px 8px 0; font: 600 17px/1.35 var(--pf-serif); color: var(--pf-ink); }\n.pf-frelated-title { margin: 0 0 8px; font: 600 12px/1.4 var(--pf-sans); color: var(--pf-faint); letter-spacing: 0.04em; }\n\n/* ── Library toolbar refinements v2 ───────────────────────────── */\n.pf-search-field,\n.pf-search-head .pf-search-field,\n.pf-rail-search {\n  border-color: var(--pf-input-border, #d7d0bc);\n  background: var(--pf-input-bg, #e9e2ce);\n}\n.pf-search-field:focus-within,\n.pf-search-head .pf-search-field:focus-within {\n  border-color: var(--pf-accent);\n  box-shadow: 0 0 0 3px var(--pf-accent-wash), inset 0 1px 2px rgba(31, 45, 33, 0.05);\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  padding: 5px 12px;\n  border: 0;\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: transparent;\n  font-size: 12.5px;\n  cursor: pointer;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip:hover {\n  color: var(--pf-ink);\n  background: #fffdf8;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip.is-active,\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip.is-active:hover {\n  color: #fffdf8;\n  background: #24543e;\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.18);\n  font-weight: 500;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip em {\n  margin-left: 1px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip.is-active em {\n  color: rgba(255, 253, 248, 0.68);\n}\n.pf-sort-btn {\n  font-size: 12.5px;\n}\n.pf-sort-label {\n  font-size: 11.5px;\n  letter-spacing: 0.06em;\n}\n.pf-sort-btn strong {\n  font-size: 12.5px;\n}\n.pf-sort-option {\n  padding: 7px 9px;\n  font-size: 11.5px;\n}\n.pf-sort-menu {\n  width: 152px;\n}\n.pf-lib-count {\n  font-size: 11.5px;\n  letter-spacing: 0.01em;\n}\n\n/* ── 字体与形状规则 v3（分档见文件顶部注释） ─────────────────── */\n:root {\n  --pf-fs-micro: 10.5px;   /* 等宽标签、计数角标、kbd */\n  --pf-fs-meta: 11.5px;    /* 次级元信息、作者、状态 */\n  --pf-fs-ui: 12.5px;      /* 控件、选项、chip、表格 */\n  --pf-fs-body: 13px;      /* 正文小号、导航、列表 */\n  --pf-fs-body-lg: 14px;   /* 正文 */\n  --pf-fs-title: 15.5px;   /* 卡片/面板标题 */\n  --pf-fs-paper: 17px;     /* 论文标题 */\n}\n.pf-rail-item {\n  border: 1px solid transparent;\n}\n.pf-rail-item.is-active,\n.pf-rail-item[aria-current=\"page\"] {\n  color: var(--pf-accent-strong);\n  background: #eaf0e8;\n  border-color: color-mix(in srgb, var(--pf-accent) 42%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.08);\n}\n.pf-rail-item.is-active::before {\n  display: none;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  padding: 6px 15px;\n  font-size: var(--pf-fs-ui);\n}\n.pf-lib-toolbar .pf-lib-filters {\n  padding: 4px 5px;\n  gap: 3px;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip em {\n  font-size: var(--pf-fs-micro);\n}\n.pf-sort {\n  margin-left: auto;\n  margin-right: 2px;\n}\n.pf-lib-toolbar .pf-lib-count {\n  margin-left: 0;\n  padding-left: 2px;\n  font-size: var(--pf-fs-meta);\n  letter-spacing: 0.01em;\n}\n.pf-sort-label {\n  font-size: var(--pf-fs-meta);\n  letter-spacing: 0.04em;\n}\n.pf-sort-btn,\n.pf-sort-btn strong,\n.pf-sort-option {\n  font-size: var(--pf-fs-ui);\n}\n.pf-sort-option {\n  padding: 7px 10px;\n}\n.pf-lib-card-title {\n  font-size: var(--pf-fs-paper);\n}\n.pf-lib-card-summary,\n.pf-lib-row-sub,\n.pf-dash-row-sub {\n  font-size: var(--pf-fs-body);\n}\n.pf-lib-table {\n  font-size: var(--pf-fs-ui);\n}\n.pf-lib-table th {\n  font-size: var(--pf-fs-micro);\n}\n.pf-eyebrow,\n.pf-rail-hint,\n.pf-rail-brand div span,\n.pf-current-kicker,\n.pf-paper-kicker {\n  font-size: var(--pf-fs-micro);\n}\n\n/* ── 工具栏 v4：筛选组拉满、底色与投影 ───────────────────────── */\n.pf-lib-toolbar {\n  gap: 16px;\n  border-color: #e3ddcb;\n  background: #f2efe6;\n  box-shadow:\n    0 2px 4px rgba(31, 45, 33, 0.07),\n    0 22px 44px -16px rgba(31, 45, 33, 0.36);\n}\n.pf-lib-search {\n  margin-right: 4px;\n}\n.pf-lib-toolbar .pf-lib-filters {\n  flex: 1 1 auto;\n  min-width: 0;\n  justify-content: flex-start;\n}\n\n/* ── 工具栏 v5：灰底减淡、筛选均分 ──────────────────────────── */\n.pf-lib-toolbar {\n  background: #f6f3ea;\n  border-color: #e6e0cf;\n}\n.pf-lib-toolbar .pf-lib-filters {\n  justify-content: space-between;\n  padding: 4px 6px;\n  margin-right: 10px;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  flex: 1 1 0;\n  justify-content: center;\n  padding: 6px 12px;\n  font-size: 13px;\n}\n\n/* ── 工具栏 v6：右侧留白、字距与字号 ─────────────────────────── */\n.pf-lib-toolbar .pf-lib-filters {\n  margin-right: 22px;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  font-size: 14px;\n  letter-spacing: 0.03em;\n}\n\n/* ── 工具栏 v7：字距、排序字体统一 ───────────────────────────── */\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  font-size: 14px;\n  letter-spacing: 0.05em;\n}\n.pf-sort-btn,\n.pf-sort-btn strong,\n.pf-sort .pf-sort-menu .pf-sort-option {\n  font-size: 13px;\n}\n.pf-sort-label {\n  font-size: 12px;\n  letter-spacing: 0.04em;\n}\n\n/* ── 工具栏 v8：精确间距与字号 ──────────────────────────────── */\n.pf-lib-toolbar .pf-lib-filters {\n  margin-right: 29px;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  font-size: 15.5px;\n}\n\n/* ── 工具栏 v9：15px 筛选字号 + 自适应换行 ───────────────────── */\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  font-size: 15px;\n}\n.pf-lib-toolbar.is-stacked {\n  gap: 10px 14px;\n}\n.pf-lib-toolbar.is-stacked .pf-lib-search {\n  order: 1;\n  flex: 1 1 240px;\n  max-width: none;\n  margin-right: 0;\n}\n.pf-lib-toolbar.is-stacked .pf-sort {\n  order: 2;\n  margin-left: auto;\n  margin-right: 0;\n}\n.pf-lib-toolbar.is-stacked .pf-lib-count {\n  order: 3;\n  margin-left: 0;\n}\n.pf-lib-toolbar.is-stacked .pf-lib-filters {\n  order: 4;\n  flex: 1 1 100%;\n  margin: 2px 0 0;\n  justify-content: center;\n}\n\n/* ── 工具栏 v10：换行后筛选组按内容居中 ─────────────────────── */\n.pf-lib-toolbar.is-stacked .pf-lib-filters {\n  flex: 0 0 auto;\n  width: max-content;\n  max-width: 100%;\n  margin: 2px auto 0;\n  justify-content: center;\n}\n.pf-lib-toolbar.is-stacked .pf-lib-filters .pf-filter-chip {\n  flex: 0 0 auto;\n  padding: 6px 22px;\n}\n\n/* ── 主按钮文字强制白色（宿主全局 button 颜色会覆盖） ───────── */\n.pf-btn.pf-btn-primary,\n.pf-btn.pf-btn-primary .pf-btn-label,\n.pf-btn.pf-btn-primary svg {\n  color: #fffdf8 !important;\n}\n.pf-btn.pf-btn-primary:hover:not(:disabled) {\n  color: #fffdf8 !important;\n}\n.pf-btn.pf-btn-primary:disabled {\n  color: #fffdf8 !important;\n}\n\n/* ── 概览小卡片按钮：15px、加大内边距、灰色描边 ─────────────── */\n.pf-mini-paper-actions {\n  gap: 10px;\n  margin-top: 12px;\n}\n.pf-mini-paper-actions .pf-btn {\n  min-height: 38px;\n  padding: 0 18px;\n  border-radius: 10px;\n  gap: 8px;\n  font-size: 15px;\n}\n.pf-mini-paper-actions .pf-btn-secondary {\n  border-color: #d5cdb8;\n  background: #fffdf8;\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.05);\n}\n.pf-mini-paper-actions .pf-btn-secondary:hover:not(:disabled) {\n  border-color: #c4baa0;\n  background: #f4f0e4;\n}\n\n/* ── 左栏选中项：黑色描边改灰 ──────────────────────────────── */\n.pf-rail-item.is-active,\n.pf-rail-item[aria-current=\"page\"] {\n  border-color: #d6d1c3;\n  background: #eef3ec;\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.06);\n}\n.pf-rail-item.is-active:hover,\n.pf-rail-item[aria-current=\"page\"]:hover {\n  border-color: #c9c3b2;\n}\n\n/* ── 搜索弹层：提示行移到搜索框下方 ─────────────────────────── */\n.pf-search-head {\n  display: block;\n}\n.pf-search-head-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.pf-search-head .pf-search-tip {\n  margin: 9px 2px 0 6px;\n}\n.pf-search-idle {\n  padding: 16px 8px 16px;\n}\n\n/* ── LaTeX 公式排版（tex.js 输出）───────────────────────────── */\n.pf-math-block {\n  margin: 18px 0;\n  padding: 6px 2px 10px;\n  overflow-x: auto;\n  text-align: center;\n}\n.pf-math-inline {\n  display: inline-block;\n  max-width: 100%;\n  vertical-align: -0.12em;\n}\n.tex {\n  font-family: \"Cambria Math\", \"STIX Two Math\", \"Latin Modern Math\", \"Times New Roman\", serif;\n  font-size: 1.02em;\n  line-height: 1.35;\n  color: var(--pf-ink, #1f2d21);\n  font-variant-ligatures: none;\n}\n.tex-display {\n  display: inline-block;\n  white-space: nowrap;\n}\n.tex-inline {\n  display: inline-block;\n  white-space: nowrap;\n}\n.tex-mi {\n  font-style: italic;\n  padding-right: 0.02em;\n}\n.tex-mn {\n  font-style: normal;\n}\n.tex-func {\n  font-style: normal;\n  margin: 0 0.08em 0 0.12em;\n}\n.tex-text,\n.tex-upright,\n.tex-bb {\n  font-style: normal;\n}\n.tex-upright .tex-mi,\n.tex-bb .tex-mi,\n.tex-text .tex-mi {\n  font-style: normal;\n}\n.tex-bold {\n  font-weight: 700;\n}\n.tex-bold .tex-mi {\n  font-style: italic;\n  font-weight: 700;\n}\n.tex-cal {\n  font-style: italic;\n  font-family: \"STIX Two Math\", \"Cambria Math\", \"Segoe Script\", serif;\n}\n.tex-space {\n  display: inline-block;\n  vertical-align: middle;\n}\n.tex-scripts {\n  display: inline-grid;\n  grid-template-columns: auto auto;\n  grid-template-rows: auto auto;\n  align-items: center;\n  justify-items: start;\n  vertical-align: middle;\n  margin-right: 0.04em;\n}\n.tex-scripts > .tex-base {\n  grid-row: 1 / span 2;\n  grid-column: 1;\n}\n.tex-sup {\n  grid-row: 1;\n  grid-column: 2;\n  align-self: end;\n  font-size: 0.72em;\n  line-height: 1;\n  padding-left: 1px;\n}\n.tex-sub {\n  grid-row: 2;\n  grid-column: 2;\n  align-self: start;\n  font-size: 0.72em;\n  line-height: 1;\n  padding-left: 1px;\n}\n.tex-frac {\n  display: inline-flex;\n  flex-direction: column;\n  align-items: stretch;\n  text-align: center;\n  vertical-align: middle;\n  margin: 0 0.18em;\n  font-size: 0.96em;\n}\n.tex-frac > .tex-num {\n  padding: 0 0.35em 0.08em;\n  border-bottom: 1px solid currentColor;\n  line-height: 1.2;\n}\n.tex-frac > .tex-den {\n  padding: 0.08em 0.35em 0;\n  line-height: 1.2;\n}\n.tex-binoms {\n  display: inline-flex;\n  align-items: center;\n}\n.tex-sqrt {\n  display: inline-flex;\n  align-items: flex-start;\n  vertical-align: middle;\n  white-space: nowrap;\n}\n.tex-radical {\n  font-size: 1.28em;\n  line-height: 1;\n  transform: scaleY(1.2);\n  transform-origin: bottom left;\n}\n.tex-radicand {\n  border-top: 1px solid currentColor;\n  padding: 2px 5px 1px 3px;\n  margin-top: 0.14em;\n}\n.tex-root-index {\n  font-size: 0.62em;\n  line-height: 1;\n  margin-right: -0.5em;\n  align-self: flex-start;\n  padding-top: 0.1em;\n}\n.tex-bigop {\n  display: inline-flex;\n  flex-direction: column;\n  align-items: center;\n  vertical-align: middle;\n  margin: 0 0.16em;\n  line-height: 1;\n}\n.tex-bigop > .tex-op-glyph {\n  font-size: 1.5em;\n  line-height: 1;\n}\n.tex-bigop > .tex-lim-sup,\n.tex-bigop > .tex-lim-sub {\n  font-size: 0.62em;\n  line-height: 1.05;\n}\n.tex-bigop-inline .tex-sub,\n.tex-bigop-inline .tex-sup {\n  font-size: 0.7em;\n  vertical-align: baseline;\n  position: relative;\n}\n.tex-bigop-inline .tex-sub {\n  top: 0.35em;\n}\n.tex-bigop-inline .tex-sup {\n  top: -0.45em;\n}\n.tex-delim {\n  font-size: 1.08em;\n  line-height: 1;\n}\n.tex-delim.is-big {\n  font-size: 1.6em;\n}\n.tex-array {\n  border-collapse: collapse;\n  display: inline-table;\n  vertical-align: middle;\n  margin: 0 0.1em;\n}\n.tex-array td {\n  padding: 1px 5px;\n  vertical-align: middle;\n  line-height: 1.35;\n}\n.tex-cases {\n  display: inline-flex;\n  align-items: center;\n  vertical-align: middle;\n}\n.tex-cases > .tex-lbrace {\n  font-size: 2.3em;\n  line-height: 0.9;\n  font-weight: 200;\n  margin-right: 2px;\n}\n.tex-paren {\n  font-size: 1.5em;\n  line-height: 1;\n  align-self: stretch;\n  display: inline-flex;\n  align-items: center;\n}\n.tex-accent {\n  position: relative;\n  display: inline-block;\n  padding-top: 0.35em;\n}\n.tex-accent > .tex-accent-mark {\n  position: absolute;\n  top: -0.02em;\n  left: 50%;\n  transform: translateX(-50%);\n  font-size: 0.86em;\n  line-height: 1;\n}\n.tex-accent.is-vec > .tex-accent-mark {\n  top: -0.1em;\n  font-size: 0.7em;\n}\n.tex-accent.is-underline > .tex-accent-mark {\n  display: none;\n}\n.tex-accent.is-underline > .tex-accent-body {\n  border-bottom: 1px solid currentColor;\n}\n.tex-fallback {\n  font-family: var(--pf-mono, monospace);\n  font-size: 0.9em;\n}\n\n.pf-math-block .tex-display {\n  font-size: 1.06em;\n}\n.tex-radical {\n  font-size: 1.4em;\n  transform: scaleY(1.32);\n}\n.tex-cases > .tex-array td {\n  padding: 2px 8px;\n}\n\n.tex-underbrace {\n  display: inline-flex;\n  flex-direction: column;\n  align-items: center;\n  vertical-align: middle;\n  line-height: 1;\n}\n.tex-underbrace > .tex-brace-body {\n  line-height: 1.35;\n}\n.tex-underbrace > .tex-brace-mark {\n  font-size: 0.9em;\n  line-height: 0.8;\n  color: currentColor;\n}\n.tex-underbrace > .tex-brace-label {\n  font-size: 0.7em;\n  line-height: 1.1;\n  margin-top: 1px;\n}\n.tex-underbrace.is-over > .tex-brace-label {\n  margin: 0 0 1px;\n}\n.pf-math-block {\n  position: relative;\n}\n.pf-math-block > .tex > .tex-tag {\n  position: absolute;\n  right: 4px;\n  top: 50%;\n  transform: translateY(-50%);\n  font-size: 0.85em;\n  color: var(--pf-muted, #6c7a6d);\n}\n\n/* ── 论文记录页当前卡片按钮：15px、大内边距、灰描边 ─────────── */\n.pf-current-actions {\n  gap: 12px;\n  margin-top: 16px;\n}\n.pf-current-actions .pf-btn {\n  min-height: 40px;\n  padding: 0 20px;\n  border-radius: 11px;\n  gap: 8px;\n  font-size: 15px;\n}\n.pf-current-actions .pf-btn-secondary {\n  border-color: #d5cdb8;\n  background: #fffdf8;\n  color: var(--pf-ink);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.05);\n}\n.pf-current-actions .pf-btn-secondary:hover:not(:disabled) {\n  border-color: #c4baa0;\n  background: #f4f0e4;\n}\n.pf-current-actions .pf-btn-ghost {\n  color: var(--pf-ink-2);\n}\n.pf-current-actions .pf-btn-ghost:hover:not(:disabled) {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n\n/* ── 节点详情面板（参考原 web 版）────────────────────────────── */\n.pf-fdetail {\n  width: min(440px, 94%);\n  padding: 0;\n  overflow: hidden;\n  background: #fffdf8;\n}\n.pf-fdwrap {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n}\n.pf-fdhead {\n  flex: none;\n  padding: 20px 20px 14px;\n  border-bottom: 1px solid #e7e3d6;\n  background: linear-gradient(180deg, #fffdf8, #fdfbf4);\n}\n.pf-fdkicker {\n  margin: 0 26px 6px 0;\n  font: 500 10px/1.4 var(--pf-sans);\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--pf-faint);\n}\n.pf-fdtitle {\n  margin: 0 26px 10px 0;\n  font: 600 20px/1.32 var(--pf-serif);\n  color: var(--pf-ink);\n}\n.pf-fdbadges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-bottom: 12px;\n}\n.pf-fdbadge {\n  display: inline-flex;\n  align-items: center;\n  height: 22px;\n  padding: 0 9px;\n  border-radius: 999px;\n  border: 1px solid #e2ddcd;\n  background: #fbf8ef;\n  color: var(--pf-muted);\n  font: 500 11px/1 var(--pf-sans);\n}\n.pf-fdbadge.is-concept,\n.pf-fdbadge.is-ok {\n  color: #2f6b46;\n  border-color: #bfdcc9;\n  background: #f0f8f2;\n}\n.pf-fdbadge.is-skeleton {\n  color: #8a6d33;\n  border-color: #e4d7b4;\n  background: #fbf5e6;\n}\n.pf-fdbadge.is-warn {\n  color: #8a6d33;\n  border-color: #e6d3a4;\n  background: #fdf7e7;\n}\n.pf-fdsummary {\n  margin: 0;\n  padding: 10px 12px;\n  border: 1px solid #eae4d3;\n  border-left: 3px solid var(--pf-accent);\n  border-radius: 0 8px 8px 0;\n  background: #f7f4ea;\n  color: var(--pf-ink-2);\n  font: 600 13px/1.7 var(--pf-sans);\n}\n.pf-fdbody {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  padding: 16px 20px 26px;\n}\n.pf-fdsec { margin-bottom: 20px; }\n.pf-fdsec-title {\n  margin: 0 0 8px;\n  padding-bottom: 6px;\n  border-bottom: 1px solid #e7e3d6;\n  font: 600 13.5px/1.4 var(--pf-sans);\n  color: var(--pf-ink);\n}\n.pf-fdsec-body { font-size: 13px; line-height: 1.8; color: var(--pf-ink-2); }\n.pf-fdsec-body p { margin: 8px 0; }\n.pf-fdsec-body h1,\n.pf-fdsec-body h2,\n.pf-fdsec-body h3,\n.pf-fdsec-body h4 {\n  margin: 12px 0 6px;\n  font: 600 13px/1.5 var(--pf-sans);\n  color: var(--pf-ink);\n}\n.pf-fdsec-body ul,\n.pf-fdsec-body ol { margin: 8px 0 8px 20px; }\n.pf-fdsec-body li { margin: 4px 0; }\n.pf-fdsec-body .pf-math-block { margin: 10px 0; padding: 2px 0 6px; }\n.pf-fdsec-body blockquote {\n  margin: 8px 0;\n  padding: 8px 12px;\n  border-left: 3px solid #e2dcc9;\n  border-radius: 0 6px 6px 0;\n  background: #faf8f0;\n  color: var(--pf-muted);\n}\n.pf-fdpanel {\n  margin-top: 18px;\n  padding: 14px 14px 12px;\n  border: 1px solid #e7e3d6;\n  border-radius: 10px;\n  background: #fbf9f1;\n}\n.pf-fdpanel-title {\n  margin: 0 0 10px;\n  font: 600 11.5px/1.4 var(--pf-sans);\n  letter-spacing: 0.05em;\n  color: var(--pf-faint);\n}\n.pf-fdchips { display: flex; flex-wrap: wrap; gap: 8px; }\n.pf-fdchip {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  padding: 5px 12px;\n  border: 1px solid #ddd6c2;\n  border-radius: 999px;\n  background: #fffdf8;\n  color: var(--pf-ink-2);\n  font: 500 12px/1.3 var(--pf-sans);\n  cursor: pointer;\n}\n.pf-fdchip:hover { border-color: var(--pf-accent); color: var(--pf-accent-strong); }\n.pf-fdchip-dot {\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: #8aa894;\n}\n.pf-fdchildren { display: flex; flex-direction: column; gap: 6px; }\n.pf-fdchild {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 8px 10px;\n  border: 1px solid #e5dfcd;\n  border-radius: 8px;\n  background: #fffdf8;\n  text-align: left;\n  cursor: pointer;\n}\n.pf-fdchild:hover { border-color: #c9bfa4; background: #f6f1e3; }\n.pf-fdchild-main { flex: 1; font: 500 12.5px/1.4 var(--pf-sans); color: var(--pf-ink); }\n.pf-fdchild-tag { font-size: 10.5px; color: var(--pf-faint); }\n.pf-fdchild-arrow { color: #b3ab93; font-size: 14px; }\n.pf-fdcite { margin-bottom: 10px; }\n.pf-fdcite:last-child { margin-bottom: 0; }\n.pf-fdcite-title { font: 600 12px/1.4 var(--pf-sans); color: var(--pf-accent-strong); }\n.pf-fdcite-quote {\n  margin: 4px 0 0;\n  padding: 6px 10px;\n  border-left: 2px solid #ddd3b8;\n  background: #fffef8;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  font-style: italic;\n  line-height: 1.7;\n}\n.pf-fdmeta {\n  margin-top: 18px;\n  padding-top: 10px;\n  border-top: 1px dashed #e7e3d6;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-fdmeta code {\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  word-break: break-all;\n}\n@media (max-width: 720px) {\n  .pf-fdetail { width: 100%; }\n  .pf-current-actions { flex-wrap: wrap; }\n}\n";
+const __CSS__ = "/* dsh-paper-forest · forest-green, warm paper, native DSH workbench */\n.pf-root {\n  --pf-bg: var(--dsw-alias-bg-base, #f7f5ee);\n  --pf-surface: var(--dsw-alias-bg-elevated, #fffdf8);\n  --pf-surface-2: color-mix(in srgb, var(--pf-surface) 88%, #e8e2d1);\n  --pf-ink: var(--dsw-alias-label-primary, #1c241d);\n  --pf-muted: var(--dsw-alias-label-secondary, #687064);\n  --pf-faint: var(--dsw-alias-label-tertiary, #92998e);\n  --pf-border: var(--dsw-alias-border-l1, rgba(35, 48, 36, 0.1));\n  --pf-border-strong: var(--dsw-alias-border-l2, rgba(35, 48, 36, 0.18));\n  --pf-accent: #2f6b4f;\n  --pf-accent-strong: #24543e;\n  --pf-input-bg: #e9e2ce;\n  --pf-input-border: #d7d0bc;\n  --pf-accent-soft: #e4eee5;\n  --pf-accent-wash: rgba(47, 107, 79, 0.08);\n  --pf-gold: #b08a44;\n  --pf-gold-soft: #f3ead6;\n  --pf-paper: #f8f3e7;\n  --pf-red: #b4553f;\n  --pf-red-soft: #f8e7e1;\n  --pf-shadow: 0 1px 2px rgba(31, 45, 33, 0.04), 0 12px 32px rgba(31, 45, 33, 0.05);\n  --pf-shadow-lift: 0 2px 6px rgba(31, 45, 33, 0.06), 0 20px 48px rgba(31, 45, 33, 0.1);\n  --pf-radius: 16px;\n  --pf-radius-sm: 10px;\n  --pf-serif: \"Iowan Old Style\", \"Palatino Linotype\", \"Songti SC\", \"Noto Serif SC\", Georgia, serif;\n  --pf-sans: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  --pf-mono: \"SFMono-Regular\", \"Cascadia Code\", \"JetBrains Mono\", Consolas, monospace;\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  max-height: none;\n  min-height: 0;\n  overflow: hidden;\n  color: var(--pf-ink);\n  background:\n    radial-gradient(1200px 480px at 85% -10%, rgba(176, 138, 68, 0.12), transparent 60%),\n    radial-gradient(900px 420px at -5% 110%, rgba(47, 107, 79, 0.09), transparent 60%),\n    var(--pf-bg);\n  font-family: var(--pf-sans);\n  font-size: 14px;\n  line-height: 1.55;\n  -webkit-font-smoothing: antialiased;\n}\n.pf-root *,\n.pf-root *::before,\n.pf-root *::after {\n  box-sizing: border-box;\n}\n.pf-root button {\n  font: inherit;\n  color: inherit;\n}\n.pf-shell {\n  display: grid;\n  grid-template-columns: 248px minmax(0, 1fr);\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n}\n.pf-main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n.pf-content {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  background: var(--pf-bg);\n  scrollbar-gutter: stable;\n}\n.pf-content.is-reader {\n  overflow: hidden;\n}\n.pf-content.is-forest {\n  overflow: hidden;\n  scrollbar-gutter: auto;\n}\n.pf-page {\n  width: min(1220px, calc(100% - 64px));\n  margin: 0 auto;\n  padding: 34px 0 64px;\n}\n.pf-muted {\n  color: var(--pf-muted);\n}\n.pf-eyebrow {\n  display: inline-block;\n  color: var(--pf-accent);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n  letter-spacing: 0.16em;\n  text-transform: uppercase;\n}\n.pf-tag {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: var(--pf-surface-2);\n  font-size: 10.5px;\n  letter-spacing: 0.04em;\n}\n.pf-hint {\n  color: var(--pf-faint);\n  font-size: 12.5px;\n}\n\n/* ---------- rail ---------- */\n.pf-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  margin: 12px;\n  padding: 20px 14px 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: 16px;\n  background: #fffdf8;\n  box-shadow:\n    0 18px 36px rgba(31, 45, 33, 0.1),\n    0 2px 6px rgba(31, 45, 33, 0.06);\n  min-height: 0;\n}\n.pf-rail-brand {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 0 6px 8px;\n}\n.pf-brand-mark {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: 13px;\n  color: #f6f2e5;\n  background: linear-gradient(150deg, #3d7a5b, #24543e);\n  box-shadow: 0 6px 16px rgba(36, 84, 62, 0.28);\n}\n.pf-rail-brand div {\n  display: flex;\n  flex-direction: column;\n  line-height: 1.25;\n}\n.pf-rail-brand strong {\n  font-family: var(--pf-serif);\n  font-size: 17px;\n  letter-spacing: 0.03em;\n}\n.pf-rail-brand div span {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  letter-spacing: 0.18em;\n}\n.pf-rail-search {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 9px 10px;\n  border: 1px solid var(--pf-border-strong);\n  border-radius: 11px;\n  color: var(--pf-muted);\n  background: var(--pf-surface-2);\n  box-shadow: inset 0 1px 2px rgba(31, 45, 33, 0.05);\n  cursor: pointer;\n  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;\n}\n.pf-rail-search:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border-strong));\n  background: #fffdf8;\n  box-shadow: 0 1px 3px rgba(31, 45, 33, 0.07);\n}\n.pf-rail-search span {\n  flex: 1;\n  overflow: hidden;\n  text-align: left;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12.5px;\n}\n.pf-rail-search kbd,\n.pf-search-foot kbd {\n  padding: 1px 5px;\n  border: 1px solid var(--pf-border);\n  border-bottom-width: 2px;\n  border-radius: 5px;\n  color: var(--pf-faint);\n  background: var(--pf-surface-2);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n.pf-rail-nav {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-height: 0;\n  overflow-y: auto;\n}\n.pf-rail-item {\n  position: relative;\n  display: grid;\n  grid-template-columns: 20px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 9px 10px;\n  border: 0;\n  border-radius: 10px;\n  color: var(--pf-muted);\n  background: transparent;\n  cursor: pointer;\n  text-align: left;\n  transition: color 0.15s ease, background 0.15s ease;\n}\n.pf-rail-item:hover {\n  color: var(--pf-ink);\n  background: var(--pf-accent-wash);\n}\n.pf-rail-item.is-active {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-rail-item.is-active::before {\n  content: \"\";\n  position: absolute;\n  top: 9px;\n  bottom: 9px;\n  left: -16px;\n  width: 3px;\n  border-radius: 0 3px 3px 0;\n  background: var(--pf-accent);\n}\n.pf-rail-label {\n  font-size: 13px;\n  font-weight: 500;\n}\n.pf-rail-hint {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  white-space: nowrap;\n}\n.pf-rail-current {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  margin-top: 6px;\n  padding: 12px;\n  flex: none;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--pf-paper) 55%, var(--pf-surface));\n}\n.pf-rail-current strong {\n  display: -webkit-box;\n  overflow: hidden;\n  font-family: var(--pf-serif);\n  font-size: 13px;\n  line-height: 1.35;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n.pf-rail-current-meta {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-rail-current.is-empty {\n  flex-direction: row;\n  align-items: center;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n}\n.pf-rail-foot {\n  margin-top: auto;\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding-top: 10px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-rail-root {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-rail-root span:last-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-status-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--pf-faint);\n}\n.pf-status-dot.is-ok {\n  background: #4e9468;\n  box-shadow: 0 0 0 3px rgba(78, 148, 104, 0.16);\n}\n.pf-status-dot.is-warn {\n  background: var(--pf-gold);\n  box-shadow: 0 0 0 3px rgba(176, 138, 68, 0.16);\n}\n\n/* ---------- topbar ---------- */\n.pf-topbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  flex: none;\n  height: 52px;\n  padding: 0 26px;\n  border-bottom: 1px solid var(--pf-border);\n  background: color-mix(in srgb, var(--pf-bg) 72%, transparent);\n  backdrop-filter: blur(10px);\n}\n.pf-crumbs {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n}\n.pf-crumb-link {\n  max-width: 240px;\n  overflow: hidden;\n  padding: 0;\n  border: 0;\n  color: var(--pf-muted);\n  background: none;\n  cursor: pointer;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-crumb-link:hover {\n  color: var(--pf-accent);\n}\n.pf-crumb-sep {\n  flex: none;\n  opacity: 0.6;\n}\n.pf-crumb-current {\n  color: var(--pf-ink);\n  font-weight: 500;\n}\n.pf-topbar-actions {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n\n/* ---------- buttons / fields ---------- */\n.pf-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 7px;\n  border: 1px solid transparent;\n  border-radius: 9px;\n  cursor: pointer;\n  font-weight: 500;\n  white-space: nowrap;\n  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;\n}\n.pf-btn:active:not(:disabled) {\n  transform: translateY(1px);\n}\n.pf-btn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.pf-btn-md {\n  min-height: 34px;\n  padding: 0 13px;\n  font-size: 13px;\n}\n.pf-btn-sm {\n  min-height: 28px;\n  padding: 0 9px;\n  border-radius: 7px;\n  font-size: 12.5px;\n}\n.pf-btn-lg {\n  min-height: 42px;\n  padding: 0 18px;\n  border-radius: 11px;\n  font-size: 14px;\n}\n.pf-btn-primary {\n  color: #f7f3e8;\n  background: linear-gradient(160deg, #3a7557, #24543e);\n  box-shadow: 0 6px 16px rgba(36, 84, 62, 0.2);\n}\n.pf-btn-primary:hover:not(:disabled) {\n  background: linear-gradient(160deg, #41805f, #2b6047);\n}\n.pf-btn-secondary {\n  border-color: var(--pf-border);\n  background: var(--pf-surface);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.04);\n}\n.pf-btn-secondary:hover:not(:disabled) {\n  border-color: var(--pf-border-strong);\n  background: var(--pf-surface-2);\n}\n.pf-btn-ghost {\n  color: var(--pf-muted);\n  background: transparent;\n}\n.pf-btn-ghost:hover:not(:disabled) {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-icon-btn {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: 30px;\n  height: 30px;\n  padding: 0;\n  border: 1px solid transparent;\n  border-radius: 8px;\n  color: var(--pf-muted);\n  background: transparent;\n  cursor: pointer;\n  transition: background 0.15s ease, color 0.15s ease;\n}\n.pf-icon-btn:hover:not(:disabled) {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-icon-btn:disabled {\n  opacity: 0.4;\n  cursor: not-allowed;\n}\n.pf-icon-btn-sm {\n  width: 24px;\n  height: 24px;\n  border-radius: 6px;\n}\n.pf-search-field {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 0 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  color: var(--pf-faint);\n  background: var(--pf-surface);\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n.pf-search-field:focus-within {\n  border-color: color-mix(in srgb, var(--pf-accent) 55%, var(--pf-border));\n  box-shadow: 0 0 0 3px var(--pf-accent-wash);\n}\n.pf-search-field-md {\n  min-height: 38px;\n}\n.pf-search-field-sm {\n  min-height: 30px;\n  max-width: 230px;\n}\n.pf-search-field input {\n  flex: 1;\n  min-width: 0;\n  border: 0;\n  outline: 0;\n  color: var(--pf-ink);\n  background: transparent;\n  font-size: 13px;\n}\n.pf-search-field-sm input {\n  font-size: 12.5px;\n}\n.pf-search-field input::placeholder {\n  color: var(--pf-faint);\n}\n.pf-segmented {\n  display: inline-flex;\n  gap: 2px;\n  padding: 3px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  background: var(--pf-surface-2);\n}\n.pf-segmented button {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 5px 11px;\n  border: 0;\n  border-radius: 7px;\n  white-space: nowrap;\n  color: var(--pf-muted);\n  background: transparent;\n  cursor: pointer;\n  font-size: 12.5px;\n}\n.pf-segmented button.is-active {\n  color: var(--pf-accent-strong);\n  background: var(--pf-surface);\n  box-shadow: 0 1px 3px rgba(31, 45, 33, 0.1);\n  font-weight: 600;\n}\n.pf-segmented-sm button {\n  padding: 3px 8px;\n  font-size: 11.5px;\n}\n.pf-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 3px 9px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  font-size: 11.5px;\n}\n.pf-pill-green {\n  border-color: rgba(47, 107, 79, 0.18);\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-pill-gold {\n  border-color: rgba(176, 138, 68, 0.22);\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-pill-is-clickable {\n  cursor: pointer;\n}\n.pf-kind {\n  display: inline-flex;\n  padding: 1px 6px;\n  border-radius: 5px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  letter-spacing: 0.05em;\n}\n.pf-kind-survey {\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-kind-concept {\n  color: #6e5a86;\n  background: #eee8f4;\n}\n.pf-kind-tree {\n  color: #5c6470;\n  background: #e9edf0;\n}\n\n/* ---------- spinner / empty / stat ---------- */\n.pf-spinner {\n  display: inline-block;\n  flex: none;\n}\n.pf-spinner-ring {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border: 2px solid color-mix(in srgb, var(--pf-accent) 22%, transparent);\n  border-top-color: var(--pf-accent);\n  border-radius: 50%;\n  animation: pf-spin 0.8s linear infinite;\n}\n@keyframes pf-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.pf-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 64px 24px;\n  text-align: center;\n}\n.pf-empty-icon {\n  display: grid;\n  place-items: center;\n  width: 56px;\n  height: 56px;\n  border: 1px solid var(--pf-border);\n  border-radius: 50%;\n  color: var(--pf-accent);\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-empty-glyph {\n  font-family: var(--pf-serif);\n  font-size: 26px;\n  font-style: italic;\n}\n.pf-empty h3 {\n  margin: 8px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 19px;\n  font-weight: 500;\n}\n.pf-empty p {\n  max-width: 460px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 13px;\n}\n.pf-empty-action {\n  margin-top: 8px;\n}\n.pf-empty.is-compact {\n  padding: 28px 16px;\n}\n.pf-error {\n  padding: 40px;\n  border: 1px solid rgba(180, 85, 63, 0.25);\n  border-radius: var(--pf-radius);\n  color: var(--pf-red);\n  background: var(--pf-red-soft);\n}\n.pf-loading-page {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  min-height: 320px;\n  color: var(--pf-muted);\n  font-size: 13px;\n}\n.pf-stats {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 12px;\n  margin: 22px 0 26px;\n}\n.pf-stat {\n  position: relative;\n  overflow: hidden;\n  padding: 14px 16px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--pf-surface) 88%, transparent);\n}\n.pf-stat::after {\n  content: \"\";\n  position: absolute;\n  right: -20px;\n  bottom: -28px;\n  width: 74px;\n  height: 74px;\n  border-radius: 50%;\n  background: var(--pf-accent-wash);\n}\n.pf-stat-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  color: var(--pf-faint);\n}\n.pf-stat-label {\n  font-size: 11.5px;\n  letter-spacing: 0.03em;\n}\n.pf-stat-value {\n  display: flex;\n  align-items: baseline;\n  gap: 5px;\n  margin-top: 6px;\n}\n.pf-stat-value strong {\n  font-family: var(--pf-serif);\n  font-size: 30px;\n  font-weight: 500;\n  line-height: 1;\n  letter-spacing: -0.02em;\n}\n.pf-stat-value span {\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-stat-hint {\n  margin: 6px 0 0;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-stat-gold::after {\n  background: rgba(176, 138, 68, 0.12);\n}\n.pf-stat-gold .pf-stat-value strong {\n  color: #8b6426;\n}\n.pf-stat-slate::after {\n  background: rgba(92, 100, 112, 0.1);\n}\n.pf-section-title {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  margin-bottom: 14px;\n}\n.pf-section-title h2 {\n  margin: 3px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 23px;\n  font-weight: 500;\n  letter-spacing: -0.015em;\n}\n.pf-section-title p {\n  margin: 5px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-section-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n/* ---------- overview ---------- */\n.pf-hero {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);\n  gap: 24px;\n  overflow: hidden;\n  margin-bottom: 8px;\n  padding: 36px 38px;\n  border: 1px solid var(--pf-border);\n  border-radius: 22px;\n  background:\n    linear-gradient(120deg, rgba(255, 253, 246, 0.94), rgba(244, 240, 226, 0.7)),\n    var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-hero::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background-image: radial-gradient(rgba(47, 107, 79, 0.1) 0.6px, transparent 0.6px);\n  background-size: 18px 18px;\n  opacity: 0.5;\n  pointer-events: none;\n  -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 100%);\n  mask-image: linear-gradient(100deg, transparent 30%, #000 100%);\n}\n.pf-hero-copy {\n  position: relative;\n  z-index: 1;\n}\n.pf-hero-copy h1 {\n  margin: 10px 0 12px;\n  font-family: var(--pf-serif);\n  font-size: clamp(30px, 3vw, 42px);\n  font-weight: 500;\n  line-height: 1.12;\n  letter-spacing: -0.025em;\n}\n.pf-hero-copy h1 em {\n  color: var(--pf-accent);\n  font-style: normal;\n}\n.pf-hero-copy > p {\n  max-width: 560px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 14px;\n  line-height: 1.7;\n}\n.pf-hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 9px;\n  margin-top: 20px;\n}\n.pf-hero-visual {\n  position: relative;\n  min-height: 210px;\n}\n.pf-hero-orbit {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 230px;\n  height: 230px;\n  margin: -115px 0 0 -115px;\n  border: 1px dashed rgba(47, 107, 79, 0.28);\n  border-radius: 50%;\n}\n.pf-hero-orbit::before,\n.pf-hero-orbit::after {\n  content: \"\";\n  position: absolute;\n  border-radius: 50%;\n  border: 1px solid rgba(47, 107, 79, 0.14);\n}\n.pf-hero-orbit::before {\n  inset: 28px;\n}\n.pf-hero-orbit::after {\n  inset: 64px;\n  border-style: dashed;\n}\n.pf-hero-paper {\n  position: absolute;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  background: #fffdf7;\n  box-shadow: 0 8px 20px rgba(31, 45, 33, 0.1);\n}\n.pf-hero-paper.p1 {\n  top: 18%;\n  left: 12%;\n  width: 52px;\n  height: 66px;\n  transform: rotate(-12deg);\n}\n.pf-hero-paper.p2 {\n  top: 46%;\n  right: 10%;\n  width: 58px;\n  height: 72px;\n  transform: rotate(9deg);\n  background: #f4edda;\n}\n.pf-hero-paper.p3 {\n  bottom: 6%;\n  left: 34%;\n  width: 46px;\n  height: 58px;\n  transform: rotate(-4deg);\n}\n.pf-hero-art {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 120px;\n  height: 120px;\n  margin: -60px 0 0 -60px;\n  color: var(--pf-accent-strong);\n  filter: drop-shadow(0 12px 22px rgba(36, 84, 62, 0.2));\n}\n.pf-hero-stat {\n  position: absolute;\n  right: 0;\n  bottom: 4px;\n  padding: 10px 13px;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: rgba(255, 253, 246, 0.92);\n  box-shadow: var(--pf-shadow);\n  backdrop-filter: blur(6px);\n}\n.pf-hero-stat span {\n  display: block;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  letter-spacing: 0.1em;\n}\n.pf-hero-stat strong {\n  font-family: var(--pf-serif);\n  font-size: 20px;\n  font-weight: 500;\n}\n.pf-overview-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);\n  gap: 18px;\n  margin-top: 18px;\n}\n.pf-panel {\n  padding: 18px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 90%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.03);\n}\n.pf-panel-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  margin-bottom: 12px;\n}\n.pf-panel-head h3 {\n  margin: 0;\n  font-family: var(--pf-serif);\n  font-size: 16px;\n  font-weight: 500;\n}\n.pf-panel-head p {\n  margin: 2px 0 0;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-mini-actions {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n.pf-paper-list {\n  display: flex;\n  flex-direction: column;\n}\n.pf-paper-row {\n  display: grid;\n  grid-template-columns: 28px minmax(0, 1fr) auto;\n  gap: 12px;\n  align-items: start;\n  padding: 14px 8px;\n  border-top: 1px solid var(--pf-border);\n  cursor: pointer;\n  text-align: left;\n}\n.pf-paper-row:first-child {\n  border-top: 0;\n}\n.pf-paper-row:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-paper-index {\n  padding-top: 2px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-paper-body {\n  min-width: 0;\n}\n.pf-paper-body strong {\n  display: block;\n  overflow: hidden;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-paper-body p {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 3px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 1;\n}\n.pf-paper-meta {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 7px;\n  margin-top: 6px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-paper-counts {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 2px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-paper-counts strong {\n  color: var(--pf-accent-strong);\n  font-size: 13px;\n  font-weight: 600;\n}\n.pf-quick-actions {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n  margin-bottom: 14px;\n}\n.pf-quick {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 11px 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 11px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  text-align: left;\n  transition: border-color 0.15s ease, transform 0.15s ease;\n}\n.pf-quick:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 40%, var(--pf-border));\n  transform: translateY(-1px);\n}\n.pf-quick-icon {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 30px;\n  height: 30px;\n  border-radius: 9px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-quick strong {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 600;\n}\n.pf-quick span {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-health-list {\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n  margin: 0;\n}\n.pf-health-list > div {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.pf-health-list dt {\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-health-list dd {\n  margin: 0;\n  font-family: var(--pf-mono);\n  font-size: 11.5px;\n}\n.pf-health-note {\n  display: flex;\n  gap: 8px;\n  margin-top: 14px;\n  padding: 10px 11px;\n  border-radius: 10px;\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n  font-size: 11.5px;\n}\n.pf-health-note.is-ok {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-concept-cloud {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.pf-concept-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 4px 9px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  cursor: pointer;\n  font-size: 11.5px;\n  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;\n}\n.pf-concept-chip:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border));\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-concept-chip em {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  font-style: normal;\n}\n.pf-concept-chip.is-small {\n  padding: 2px 7px;\n  font-size: 10.5px;\n}\n.pf-tag-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.pf-counts {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-counts strong {\n  color: var(--pf-ink);\n}\n\n/* ---------- forest ---------- */\n.pf-forest-page {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-height: 0;\n}\n.pf-page.pf-forest-page {\n  display: flex;\n  flex-direction: column;\n  height: calc(100vh - 52px);\n  padding-bottom: 20px;\n}\n.pf-forest-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 20px;\n  flex: none;\n}\n.pf-forest-head h1 {\n  margin: 4px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 27px;\n  font-weight: 500;\n  line-height: 1.2;\n}\n.pf-forest-head p {\n  margin: 5px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-forest-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex: none;\n}\n.pf-forest-layout {\n  display: grid;\n  grid-template-columns: 300px minmax(0, 1fr);\n  gap: 14px;\n  flex: 1;\n  min-height: 0;\n}\n.pf-outline-panel {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-height: 0;\n  overflow: hidden;\n  padding: 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 88%, transparent);\n}\n.pf-outline-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.pf-outline-head strong {\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n}\n.pf-tree-select {\n  width: 100%;\n  padding: 7px 9px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  outline: 0;\n  color: var(--pf-ink);\n  background: var(--pf-surface);\n  font-size: 12.5px;\n}\n.pf-outline-tree {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  margin: 0 -4px;\n  padding: 2px 4px;\n}\n.pf-outline-tree-title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin: 4px 0;\n  padding: 5px 6px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-outline-empty {\n  padding: 30px 12px;\n  color: var(--pf-muted);\n  text-align: center;\n  font-size: 12.5px;\n}\n.pf-tree-list {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.pf-tree-list > .children {\n  padding-left: 14px;\n  border-left: 1px solid var(--pf-border);\n  margin-left: 9px;\n}\n.pf-outline-row {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n  width: 100%;\n  padding: 5px 6px;\n  border: 0;\n  border-radius: 7px;\n  color: var(--pf-muted);\n  background: transparent;\n  cursor: pointer;\n  text-align: left;\n}\n.pf-outline-row:hover {\n  color: var(--pf-ink);\n  background: var(--pf-accent-wash);\n}\n.pf-outline-row.is-active {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-outline-row.is-missing {\n  color: var(--pf-red);\n}\n.pf-outline-caret {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 16px;\n  height: 18px;\n  color: var(--pf-faint);\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.pf-outline-caret.is-empty {\n  opacity: 0.35;\n}\n.pf-outline-text {\n  min-width: 0;\n  font-size: 12.5px;\n  line-height: 1.45;\n}\n.pf-tree-summary {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.pf-tree-summary p {\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-node-detail {\n  min-height: 0;\n  overflow: auto;\n  padding: 24px 28px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n}\n.pf-detail-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.pf-detail-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n.pf-node-kind {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border-radius: 6px;\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n.pf-node-kind.is-paper,\n.pf-node-kind.is-research {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-node-kind.is-survey {\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-node-kind.is-concept {\n  color: #6e5a86;\n  background: #eee8f4;\n}\n.pf-node-kind.is-skeleton {\n  color: #5c6470;\n  background: #e9edf0;\n}\n.pf-detail-address {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-detail-tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin: 10px 0 0;\n}\n.pf-node-detail h1 {\n  margin: 14px 0 8px;\n  font-family: var(--pf-serif);\n  font-size: 28px;\n  font-weight: 500;\n  line-height: 1.25;\n  letter-spacing: -0.02em;\n}\n.pf-detail-body {\n  max-width: 820px;\n}\n.pf-detail-body > p {\n  margin: 0 0 12px;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.75;\n}\n.pf-detail-body ul,\n.pf-detail-body ol {\n  margin: 0 0 14px;\n  padding-left: 20px;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.75;\n}\n.pf-breadcrumb {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  margin-bottom: 10px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-breadcrumb-item {\n  max-width: 220px;\n  overflow: hidden;\n  padding: 0;\n  border: 0;\n  color: var(--pf-muted);\n  background: none;\n  cursor: pointer;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-breadcrumb-item:hover {\n  color: var(--pf-accent);\n}\n.pf-related {\n  margin-top: 26px;\n  padding-top: 18px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-related h3 {\n  margin: 0 0 10px;\n  font-family: var(--pf-serif);\n  font-size: 16px;\n  font-weight: 500;\n}\n.pf-related-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));\n  gap: 8px;\n}\n.pf-related-item {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  padding: 10px 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  text-align: left;\n}\n.pf-related-item:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 40%, var(--pf-border));\n  background: var(--pf-accent-wash);\n}\n.pf-related-item strong {\n  overflow: hidden;\n  font-size: 12.5px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-related-item span {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n\n/* ---------- graph ---------- */\n.pf-graph-page {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  height: 100%;\n  padding-bottom: 24px;\n}\n.pf-graph-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  flex: none;\n}\n.pf-graph-head h1 {\n  margin: 4px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 27px;\n  font-weight: 500;\n}\n.pf-graph-head p {\n  max-width: 640px;\n  margin: 5px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-graph-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n}\n.pf-graph-layout {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  flex: 1;\n  min-height: 0;\n  overflow: hidden;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background:\n    radial-gradient(600px 300px at 30% 10%, rgba(47, 107, 79, 0.06), transparent 70%),\n    radial-gradient(500px 300px at 90% 90%, rgba(176, 138, 68, 0.08), transparent 70%),\n    color-mix(in srgb, var(--pf-surface) 85%, transparent);\n}\n.pf-graph-layout.has-panel {\n  grid-template-columns: minmax(0, 1fr) 330px;\n}\n.pf-graph-stage {\n  position: relative;\n  min-width: 0;\n  min-height: 0;\n}\n.pf-graph-canvas {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  cursor: grab;\n  touch-action: none;\n}\n.pf-graph-canvas:active {\n  cursor: grabbing;\n}\n.pf-graph-edge {\n  stroke: rgba(47, 107, 79, 0.16);\n  stroke-width: 1;\n  transition: stroke 0.15s ease, opacity 0.15s ease;\n}\n.pf-graph-edge.is-concept {\n  stroke: rgba(176, 138, 68, 0.34);\n  stroke-dasharray: 3 4;\n}\n.pf-graph-edge.is-tree {\n  stroke: rgba(92, 100, 112, 0.22);\n}\n.pf-graph-edge.is-active {\n  stroke: var(--pf-accent);\n  stroke-width: 1.8;\n}\n.pf-graph-edge.is-dim {\n  opacity: 0.25;\n}\n.pf-graph-node {\n  cursor: pointer;\n  transition: opacity 0.15s ease;\n}\n.pf-graph-node.is-dim {\n  opacity: 0.22;\n}\n\n/* 节点本体：实色纸面配色 + 纸白描边，保证在浅色画布上彼此分开 */\n.pf-graph-node > circle,\n.pf-graph-node > rect {\n  stroke: #fffdf8;\n  stroke-width: 1.4;\n}\n.pf-graph-node.is-paper > rect {\n  fill: #24543e;\n}\n.pf-graph-node.is-concept > circle {\n  fill: #b08a44;\n  opacity: 0.94;\n}\n.pf-graph-node.is-skeleton > circle {\n  fill: #8a9389;\n}\n.pf-graph-node.is-hover > circle,\n.pf-graph-node.is-hover > rect {\n  stroke: #1c241d;\n  stroke-width: 2.2;\n}\n.pf-graph-node.is-selected > circle,\n.pf-graph-node.is-selected > rect {\n  stroke: var(--pf-accent-strong);\n  stroke-width: 2.5;\n}\n.pf-graph-node circle,\n.pf-graph-node rect {\n  transition: fill 0.15s ease;\n}\n.pf-graph-labels {\n  pointer-events: none;\n}\n.pf-graph-label.is-hover {\n  fill: #24543e;\n  font-weight: 600;\n}\n.pf-graph-label {\n  fill: var(--pf-ink);\n  font-family: var(--pf-sans);\n  font-size: 10.5px;\n  paint-order: stroke;\n  stroke: #fffdf8;\n  stroke-width: 3.4px;\n  stroke-linejoin: round;\n}\n.pf-graph-node.is-concept .pf-graph-label {\n  fill: #7d5a22;\n}\n.pf-graph-node.is-skeleton .pf-graph-label {\n  fill: var(--pf-muted);\n  font-size: 10px;\n}\n.pf-map-controls {\n  position: absolute;\n  right: 12px;\n  bottom: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  padding: 3px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n  box-shadow: var(--pf-shadow);\n}\n.pf-graph-legend {\n  position: absolute;\n  top: 12px;\n  left: 14px;\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 6px 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  color: var(--pf-muted);\n  background: color-mix(in srgb, var(--pf-surface) 90%, transparent);\n  font-size: 10.5px;\n  backdrop-filter: blur(6px);\n}\n.pf-graph-legend span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.pf-graph-legend i {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: var(--pf-slate, #6c7568);\n}\n.pf-graph-legend i.is-paper {\n  background: var(--pf-accent-strong);\n  border-radius: 2px;\n}\n.pf-graph-legend i.is-concept {\n  background: var(--pf-gold);\n}\n.pf-graph-count {\n  padding-left: 10px;\n  border-left: 1px solid var(--pf-border);\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-graph-tooltip {\n  position: absolute;\n  right: 18px;\n  top: 18px;\n  max-width: 260px;\n  padding: 9px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow-lift);\n  pointer-events: none;\n}\n.pf-graph-tooltip strong {\n  display: block;\n  font-size: 12.5px;\n}\n.pf-graph-tooltip span {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-graph-tooltip p {\n  margin: 3px 0 0;\n  color: var(--pf-muted);\n  font-size: 10.5px;\n}\n.pf-graph-panel {\n  overflow: auto;\n  padding: 18px;\n  border-left: 1px solid var(--pf-border);\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n}\n.pf-graph-panel header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.pf-graph-panel h2 {\n  margin: 12px 0 6px;\n  font-family: var(--pf-serif);\n  font-size: 22px;\n  font-weight: 500;\n  line-height: 1.25;\n}\n.pf-graph-panel-summary {\n  margin: 0 0 16px;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.65;\n}\n.pf-graph-panel-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n  margin-top: 18px;\n  padding-top: 14px;\n  border-top: 1px solid var(--pf-border);\n}\n\n/* ---------- reader ---------- */\n.pf-reader-page {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  padding: 0;\n}\n.pf-reader-toolbar {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  flex: none;\n  padding: 12px 26px;\n  border-bottom: 1px solid var(--pf-border);\n  background: color-mix(in srgb, var(--pf-surface) 60%, transparent);\n}\n.pf-reader-picker {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  max-width: 420px;\n  flex: 1 1 auto;\n  min-width: 0;\n  color: var(--pf-muted);\n}\n.pf-reader-picker select {\n  width: 100%;\n  max-width: 380px;\n  padding: 6px 26px 6px 2px;\n  border: 0;\n  outline: 0;\n  color: var(--pf-ink);\n  background: transparent;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  appearance: none;\n  cursor: pointer;\n}\n.pf-select-caret {\n  position: absolute;\n  right: 4px;\n  pointer-events: none;\n  opacity: 0.6;\n}\n.pf-reader-controls {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex: none;\n}\n.pf-font-controls {\n  display: flex;\n  align-items: center;\n  gap: 1px;\n  padding: 2px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n}\n.pf-fs {\n  font-family: var(--pf-serif);\n  font-size: 11.5px;\n  line-height: 1;\n}\n.pf-fs.is-large {\n  font-size: 13px;\n}\n.pf-reader-progress {\n  position: absolute;\n  right: 0;\n  bottom: -1px;\n  left: 0;\n  height: 2px;\n  background: linear-gradient(90deg, var(--pf-accent) var(--progress, 0%), transparent var(--progress, 0%));\n}\n.pf-reader-layout {\n  display: grid;\n  grid-template-columns: 230px minmax(0, 1fr);\n  flex: 1;\n  min-height: 0;\n}\n.pf-reader-toc {\n  overflow: auto;\n  padding: 22px 16px 40px 26px;\n  border-right: 1px solid var(--pf-border);\n}\n.pf-reader-toc nav {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin-top: 10px;\n}\n.pf-toc-item {\n  width: 100%;\n  padding: 4px 7px;\n  border: 0;\n  border-left: 2px solid transparent;\n  color: var(--pf-muted);\n  background: none;\n  cursor: pointer;\n  text-align: left;\n  font-size: 11.5px;\n  line-height: 1.4;\n}\n.pf-toc-item:hover {\n  color: var(--pf-ink);\n}\n.pf-toc-item.is-h2 {\n  padding-left: 14px;\n}\n.pf-toc-item.is-h3 {\n  padding-left: 22px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-toc-item.is-active {\n  border-left-color: var(--pf-accent);\n  color: var(--pf-accent-strong);\n  font-weight: 500;\n}\n.pf-reader-scroll {\n  position: relative;\n  overflow: auto;\n  min-width: 0;\n}\n.pf-reader-article {\n  max-width: 760px;\n  margin: 0 auto;\n  padding: 38px 40px 100px;\n  font-size: calc(14.5px * var(--font-scale, 1));\n}\n.pf-reader-article-head {\n  margin-bottom: 28px;\n  padding-bottom: 22px;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-reader-article-head h1 {\n  margin: 8px 0 10px;\n  font-family: var(--pf-serif);\n  font-size: calc(32px * var(--font-scale, 1));\n  font-weight: 500;\n  line-height: 1.2;\n  letter-spacing: -0.02em;\n}\n.pf-reader-article-head p {\n  margin: 0;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-reader-md {\n  font-size: 1em;\n}\n.pf-reader-empty {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  justify-content: center;\n}\n\n/* ---------- markdown ---------- */\n.pf-markdown {\n  color: var(--pf-ink);\n  font-size: 1em;\n  line-height: 1.78;\n  word-break: break-word;\n}\n.pf-md-fallback {\n  margin: 0;\n  padding: 12px 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  background: var(--pf-surface);\n  color: var(--pf-text);\n  font: 400 12.5px/1.65 var(--pf-mono);\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n.pf-markdown > *:first-child {\n  margin-top: 0;\n}\n.pf-markdown h1,\n.pf-markdown h2,\n.pf-markdown h3,\n.pf-markdown h4,\n.pf-markdown h5,\n.pf-markdown h6 {\n  margin: 1.55em 0 0.6em;\n  font-family: var(--pf-serif);\n  font-weight: 500;\n  line-height: 1.3;\n  letter-spacing: -0.015em;\n  scroll-margin-top: 24px;\n}\n.pf-markdown h1 {\n  font-size: 1.9em;\n}\n.pf-markdown h2 {\n  font-size: 1.42em;\n  padding-bottom: 0.28em;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-markdown h3 {\n  font-size: 1.15em;\n}\n.pf-markdown h4 {\n  font-size: 1em;\n  font-family: var(--pf-sans);\n  font-weight: 600;\n}\n.pf-markdown p {\n  margin: 0 0 1em;\n}\n.pf-markdown ul,\n.pf-markdown ol {\n  margin: 0 0 1em;\n  padding-left: 1.4em;\n}\n.pf-markdown li {\n  margin: 0.28em 0;\n}\n.pf-markdown li > p {\n  margin: 0.2em 0;\n}\n.pf-markdown blockquote {\n  margin: 1em 0;\n  padding: 0.7em 1em;\n  border-left: 3px solid var(--pf-gold);\n  border-radius: 0 8px 8px 0;\n  color: var(--pf-muted);\n  background: var(--pf-gold-soft);\n}\n.pf-markdown blockquote p:last-child {\n  margin-bottom: 0;\n}\n.pf-markdown code {\n  padding: 0.12em 0.35em;\n  border: 1px solid var(--pf-border);\n  border-radius: 4px;\n  color: #7a4a2f;\n  background: var(--pf-surface-2);\n  font-family: var(--pf-mono);\n  font-size: 0.86em;\n}\n.pf-markdown pre {\n  overflow: auto;\n  margin: 1em 0;\n  padding: 13px 15px;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n  background: #f4f1e7;\n}\n.pf-markdown pre code {\n  padding: 0;\n  border: 0;\n  color: #2c332c;\n  background: transparent;\n  font-size: 0.84em;\n  line-height: 1.65;\n}\n.pf-markdown a {\n  color: var(--pf-accent-strong);\n  text-decoration-color: rgba(47, 107, 79, 0.35);\n  text-underline-offset: 2px;\n}\n.pf-markdown a:hover {\n  text-decoration-color: var(--pf-accent);\n}\n.pf-markdown img {\n  max-width: 100%;\n  border-radius: 10px;\n  box-shadow: var(--pf-shadow);\n}\n.pf-markdown table {\n  width: 100%;\n  margin: 1em 0;\n  border-collapse: collapse;\n  font-size: 0.92em;\n}\n.pf-markdown th,\n.pf-markdown td {\n  padding: 7px 10px;\n  border: 1px solid var(--pf-border);\n  text-align: left;\n}\n.pf-markdown th {\n  background: var(--pf-surface-2);\n  font-weight: 600;\n}\n.pf-markdown hr {\n  margin: 1.6em 0;\n  border: 0;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-markdown .pf-img-fallback {\n  display: block;\n  padding: 8px 10px;\n  border: 1px dashed var(--pf-border-strong);\n  border-radius: 8px;\n  color: var(--pf-faint);\n  font-size: 0.8em;\n}\n.pf-markdown .pf-img-fallback code {\n  font-size: 1em;\n}\n.pf-markdown input[type=\"checkbox\"] {\n  margin-right: 0.4em;\n}\n\n/* ---------- overlays: modal / drawer / search / toasts ---------- */\n.pf-overlay {\n  --pf-surface: #fffdf8;\n  --pf-surface-2: #f4f1e6;\n  --pf-bg: #f7f5ee;\n  --pf-paper: #f8f3e7;\n  position: fixed;\n  inset: 0;\n  z-index: 1000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: rgba(22, 30, 23, 0.34);\n  backdrop-filter: blur(3px);\n  animation: pf-fade 0.16s ease;\n}\n.pf-overlay-drawer {\n  justify-content: flex-end;\n  padding: 0;\n}\n@keyframes pf-fade {\n  from {\n    opacity: 0;\n  }\n}\n.pf-modal {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  max-height: calc(100vh - 56px);\n  overflow: hidden;\n  border: 1px solid var(--pf-border);\n  border-radius: 16px;\n  background: var(--pf-surface, #fffdf8);\n  box-shadow: 0 30px 90px rgba(20, 30, 22, 0.24);\n  animation: pf-rise 0.18s ease;\n}\n@keyframes pf-rise {\n  from {\n    opacity: 0;\n    transform: translateY(8px) scale(0.995);\n  }\n}\n.pf-modal.is-bare {\n  border-radius: 18px;\n}\n.pf-modal-head,\n.pf-drawer-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 16px;\n  flex: none;\n  padding: 18px 20px 14px;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-modal-head h2,\n.pf-drawer-head h2 {\n  margin: 0;\n  font-family: var(--pf-serif);\n  font-size: 19px;\n  font-weight: 500;\n}\n.pf-modal-head p,\n.pf-drawer-head p {\n  margin: 3px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-modal-body {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding: 18px 20px;\n}\n.pf-modal.is-flush .pf-modal-body {\n  padding: 0;\n}\n.pf-modal-foot,\n.pf-drawer-foot {\n  flex: none;\n  padding: 12px 20px;\n  border-top: 1px solid var(--pf-border);\n  text-align: right;\n}\n.pf-drawer {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  max-width: 96vw;\n  border-left: 1px solid var(--pf-border);\n  background: var(--pf-surface, #fffdf8);\n  box-shadow: -20px 0 60px rgba(20, 30, 22, 0.18);\n  animation: pf-slide 0.2s ease;\n}\n@keyframes pf-slide {\n  from {\n    transform: translateX(24px);\n    opacity: 0.6;\n  }\n}\n.pf-drawer-body {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding: 18px 20px 30px;\n}\n.pf-search-modal {\n  display: flex;\n  flex-direction: column;\n  max-height: min(680px, calc(100vh - 80px));\n}\n.pf-search-head {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 12px 14px;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-search-head .pf-search-field {\n  border: 1px solid var(--pf-border-strong);\n  border-radius: 12px;\n  background: var(--pf-surface-2);\n  box-shadow: inset 0 1px 2px rgba(31, 45, 33, 0.05);\n}\n.pf-search-head .pf-search-field input {\n  font-size: 15.5px;\n}\n.pf-search-body {\n  flex: 1;\n  min-height: 120px;\n  overflow: auto;\n  padding: 12px 10px 16px;\n}\n.pf-search-idle {\n  padding: 10px 8px 16px;\n}\n.pf-search-quick {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  margin-top: 8px;\n}\n.pf-search-quick button {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 8px 10px;\n  border: 0;\n  border-radius: 8px;\n  background: none;\n  cursor: pointer;\n  text-align: left;\n}\n.pf-search-quick button:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-search-quick span {\n  flex: 1;\n  overflow: hidden;\n  font-size: 12.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-search-quick em {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-search-tip {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin: 14px 0 0;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-search-loading {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 18px 10px;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-search-empty {\n  padding: 34px 20px;\n  text-align: center;\n}\n.pf-search-empty strong {\n  font-family: var(--pf-serif);\n  font-size: 17px;\n  font-weight: 500;\n}\n.pf-search-empty p {\n  margin: 6px 0 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-search-group {\n  padding: 4px 0 8px;\n}\n.pf-search-group-title {\n  display: block;\n  padding: 6px 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n}\n.pf-search-result {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 9px 10px;\n  border: 0;\n  border-radius: 8px;\n  background: none;\n  cursor: pointer;\n  text-align: left;\n}\n.pf-search-result.is-active {\n  background: var(--pf-accent-soft);\n}\n.pf-search-result-icon {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 28px;\n  height: 28px;\n  border-radius: 8px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-surface-2);\n}\n.pf-search-result-icon.is-concept {\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-search-result-icon.is-tree,\n.pf-search-result-icon.is-node {\n  color: #5c6470;\n  background: #edf0f1;\n}\n.pf-search-result-text {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 0;\n  flex: 1;\n}\n.pf-search-result-text strong {\n  overflow: hidden;\n  font-size: 12.5px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-search-result-text span {\n  overflow: hidden;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-search-result-text mark {\n  padding: 0 1px;\n  border-radius: 2px;\n  color: inherit;\n  background: rgba(176, 138, 68, 0.26);\n}\n.pf-search-result-arrow {\n  flex: none;\n  color: var(--pf-faint);\n}\n.pf-search-foot {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  flex: none;\n  padding: 9px 16px;\n  border-top: 1px solid var(--pf-border);\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-search-foot span {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.pf-search-count {\n  margin-left: auto;\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-toasts {\n  position: fixed;\n  right: 20px;\n  bottom: 20px;\n  z-index: 1100;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 380px;\n}\n.pf-toast {\n  display: flex;\n  align-items: flex-start;\n  gap: 9px;\n  padding: 10px 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 11px;\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow-lift);\n  animation: pf-rise 0.2s ease;\n}\n.pf-toast-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  margin-top: 6px;\n  border-radius: 50%;\n  background: var(--pf-accent);\n}\n.pf-toast-error .pf-toast-dot {\n  background: var(--pf-red);\n}\n.pf-toast-success .pf-toast-dot {\n  background: #4e9468;\n}\n.pf-toast-text {\n  flex: 1;\n  font-size: 12.5px;\n  line-height: 1.5;\n}\n\n/* ---------- setup / settings / concept ---------- */\n.pf-splash {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  width: 100%;\n  height: 100%;\n  color: var(--pf-muted);\n  background: var(--pf-bg, #f7f5ee);\n}\n.pf-splash-mark {\n  color: #2f6b4f;\n}\n.pf-splash h1 {\n  margin: 8px 0 0;\n  color: var(--pf-ink, #1c241d);\n  font-family: var(--pf-serif, Georgia, serif);\n  font-size: 22px;\n  font-weight: 500;\n}\n.pf-splash p {\n  margin: 0;\n  font-size: 12.5px;\n}\n.pf-setup {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  min-height: 520px;\n  padding: 32px;\n  background:\n    radial-gradient(900px 400px at 15% 0%, rgba(47, 107, 79, 0.1), transparent 60%),\n    radial-gradient(700px 380px at 95% 100%, rgba(176, 138, 68, 0.12), transparent 60%),\n    var(--pf-bg, #f7f5ee);\n}\n.pf-setup-card {\n  width: min(560px, 100%);\n  padding: 34px;\n  border: 1px solid var(--pf-border, rgba(35, 48, 36, 0.1));\n  border-radius: 20px;\n  background: var(--pf-surface, #fffdf8);\n  box-shadow: 0 24px 70px rgba(31, 45, 33, 0.12);\n}\n.pf-setup-brand {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--pf-accent, #2f6b4f);\n  font-family: var(--pf-mono, monospace);\n  font-size: 10.5px;\n  letter-spacing: 0.18em;\n  text-transform: uppercase;\n}\n.pf-setup-card h1 {\n  margin: 16px 0 8px;\n  font-family: var(--pf-serif, Georgia, serif);\n  font-size: 28px;\n  font-weight: 500;\n  letter-spacing: -0.02em;\n}\n.pf-setup-card > p {\n  margin: 0 0 18px;\n  color: var(--pf-muted, #687064);\n  font-size: 13px;\n  line-height: 1.7;\n}\n.pf-setup-field {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.pf-setup-field label {\n  color: var(--pf-muted, #687064);\n  font-size: 11.5px;\n}\n.pf-setup-field input {\n  width: 100%;\n  padding: 10px 12px;\n  border: 1px solid var(--pf-border, rgba(35, 48, 36, 0.1));\n  border-radius: 9px;\n  outline: 0;\n  color: var(--pf-ink, #1c241d);\n  background: var(--pf-surface-2, #f5f1e6);\n  font-family: var(--pf-mono, monospace);\n  font-size: 12.5px;\n}\n.pf-setup-field input:focus {\n  border-color: var(--pf-accent, #2f6b4f);\n  box-shadow: 0 0 0 3px var(--pf-accent-wash, rgba(47, 107, 79, 0.08));\n}\n.pf-setup-candidates,\n.pf-candidate-list {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  margin: 14px 0 4px;\n}\n.pf-candidate {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 8px 10px;\n  border: 1px solid var(--pf-border, rgba(35, 48, 36, 0.1));\n  border-radius: 8px;\n  background: var(--pf-surface, #fffdf8);\n  cursor: pointer;\n  text-align: left;\n}\n.pf-candidate span {\n  flex: 1;\n  overflow: hidden;\n  color: var(--pf-muted, #687064);\n  font-family: var(--pf-mono, monospace);\n  font-size: 10.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-candidate em {\n  flex: none;\n  color: var(--pf-accent, #2f6b4f);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-candidate em.is-warn {\n  color: var(--pf-gold, #b08a44);\n}\n.pf-candidate em.is-missing {\n  color: var(--pf-red, #b4553f);\n}\n.pf-candidate.is-active {\n  border-color: color-mix(in srgb, var(--pf-accent, #2f6b4f) 50%, transparent);\n  background: var(--pf-accent-soft, #e4eee5);\n}\n.pf-candidate.is-missing {\n  opacity: 0.65;\n}\n.pf-setup-actions {\n  display: flex;\n  gap: 8px;\n  margin-top: 18px;\n}\n.pf-setup-hint {\n  display: flex;\n  align-items: flex-start;\n  gap: 9px;\n  margin-top: 22px;\n  padding-top: 18px;\n  border-top: 1px solid var(--pf-border, rgba(35, 48, 36, 0.1));\n  color: var(--pf-faint, #92998e);\n}\n.pf-setup-hint div {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.pf-setup-hint strong {\n  color: var(--pf-muted, #687064);\n  font-size: 11.5px;\n  font-weight: 500;\n}\n.pf-setup-hint code {\n  font-family: var(--pf-mono, monospace);\n  font-size: 10.5px;\n}\n.pf-inline-error {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 8px 10px;\n  border: 1px solid rgba(180, 85, 63, 0.28);\n  border-radius: 8px;\n  color: var(--pf-red, #b4553f);\n  background: var(--pf-red-soft, #f8e7e1);\n  font-size: 11.5px;\n}\n.pf-settings-section {\n  padding: 16px 0;\n  border-bottom: 1px solid var(--pf-border);\n}\n.pf-settings-section:first-child {\n  padding-top: 0;\n}\n.pf-settings-section:last-child {\n  border-bottom: 0;\n}\n.pf-settings-section h3 {\n  margin: 0 0 10px;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n}\n.pf-settings-section > p {\n  margin: 0 0 8px;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n}\n.pf-settings-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n  margin-top: 10px;\n}\n.pf-settings-status {\n  margin-top: 12px;\n  padding: 10px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: var(--pf-surface-2);\n}\n.pf-settings-status p {\n  margin: 4px 0 0;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n}\n.pf-status-line {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 11.5px;\n  font-weight: 500;\n}\n.pf-status-line.is-ok {\n  color: var(--pf-accent-strong);\n}\n.pf-status-line.is-warn {\n  color: #8b6426;\n}\n.pf-warning-list {\n  margin: 8px 0 0;\n  padding-left: 16px;\n  color: #8b6426;\n  font-size: 10.5px;\n}\n.pf-validation {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  margin-top: 12px;\n}\n.pf-validation-item {\n  padding: 8px 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  background: var(--pf-surface-2);\n}\n.pf-validation-item strong {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n}\n.pf-validation-item.is-ok strong {\n  color: var(--pf-accent-strong);\n}\n.pf-validation-item.is-warn strong {\n  color: #8b6426;\n}\n.pf-validation-item pre {\n  overflow: auto;\n  max-height: 160px;\n  margin: 6px 0 0;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  line-height: 1.5;\n  white-space: pre-wrap;\n}\n.pf-dropzone {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 5px;\n  padding: 24px 18px;\n  border: 1.5px dashed var(--pf-border-strong);\n  border-radius: 11px;\n  color: var(--pf-muted);\n  background: var(--pf-surface-2);\n  cursor: pointer;\n  text-align: center;\n  transition: border-color 0.15s ease, background 0.15s ease;\n}\n.pf-dropzone:hover,\n.pf-dropzone.is-dragging {\n  border-color: var(--pf-accent);\n  background: var(--pf-accent-wash);\n}\n.pf-dropzone strong {\n  font-size: 12.5px;\n  font-weight: 500;\n}\n.pf-dropzone span {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-settings-about p {\n  margin: 0 0 6px;\n}\n.pf-concept-detail h2 {\n  margin: 10px 0 8px;\n  font-family: var(--pf-serif);\n  font-size: 24px;\n  font-weight: 500;\n  line-height: 1.25;\n}\n.pf-concept-detail-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.pf-concept-summary {\n  margin: 0 0 10px;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.7;\n}\n.pf-concept-file {\n  margin-bottom: 14px;\n}\n.pf-concept-section {\n  margin-top: 22px;\n  padding-top: 16px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-concept-section h3 {\n  margin: 0 0 10px;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n}\n.pf-concept-inline {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n}\n.pf-concept-appearance-group {\n  margin-bottom: 12px;\n}\n.pf-concept-appearance-paper {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  padding: 4px 0;\n  border: 0;\n  color: var(--pf-accent-strong);\n  background: none;\n  cursor: pointer;\n  text-align: left;\n  font-family: var(--pf-serif);\n  font-size: 13px;\n}\n.pf-concept-appearance {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  width: 100%;\n  padding: 5px 8px 5px 20px;\n  border: 0;\n  border-radius: 6px;\n  background: none;\n  cursor: pointer;\n  text-align: left;\n}\n.pf-concept-appearance:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-concept-appearance span {\n  overflow: hidden;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-concept-appearance em {\n  flex: none;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-concept-source {\n  margin: 0 0 8px;\n  padding: 8px 11px;\n  border-left: 2px solid var(--pf-gold);\n  background: var(--pf-gold-soft);\n  font-size: 11.5px;\n}\n.pf-concept-source p {\n  margin: 0 0 4px;\n  color: var(--pf-muted);\n  line-height: 1.6;\n}\n.pf-concept-source footer {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n\n/* ---------- responsive ---------- */\n@media (max-width: 1080px) {\n  .pf-shell {\n    grid-template-columns: 220px minmax(0, 1fr);\n  }\n  .pf-page {\n    width: calc(100% - 40px);\n  }\n  .pf-hero {\n    grid-template-columns: 1fr;\n  }\n  .pf-hero-visual {\n    display: none;\n  }\n  .pf-overview-grid {\n    grid-template-columns: 1fr;\n  }\n  .pf-stats {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n@media (max-width: 860px) {\n  .pf-shell {\n    grid-template-columns: 66px minmax(0, 1fr);\n  }\n  .pf-rail {\n    align-items: center;\n    margin: 8px;\n    padding: 14px 8px;\n    border-radius: 14px;\n  }\n  .pf-rail-brand {\n    padding: 0;\n  }\n  .pf-rail-brand div,\n  .pf-rail-search span,\n  .pf-rail-search kbd,\n  .pf-rail-label,\n  .pf-rail-hint,\n  .pf-rail-current,\n  .pf-rail-root {\n    display: none;\n  }\n  .pf-rail nav {\n    width: 100%;\n  }\n  .pf-rail-item {\n    grid-template-columns: 1fr;\n    justify-items: center;\n    padding: 10px;\n  }\n  .pf-rail-item.is-active::before {\n    left: -8px;\n  }\n  .pf-rail-foot {\n    justify-content: center;\n  }\n  .pf-forest-layout {\n    grid-template-columns: 1fr;\n  }\n  .pf-outline-panel {\n    max-height: 280px;\n  }\n  .pf-reader-layout {\n    grid-template-columns: 1fr;\n  }\n  .pf-reader-toc {\n    display: none;\n  }\n  .pf-reader-article {\n    padding: 26px 22px 80px;\n  }\n  .pf-graph-layout.has-panel {\n    grid-template-columns: 1fr;\n  }\n  .pf-graph-panel {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    left: 0;\n    max-height: 46%;\n    border-top: 1px solid var(--pf-border);\n    border-left: 0;\n  }\n  .pf-graph-head {\n    flex-direction: column;\n    align-items: stretch;\n  }\n  .pf-graph-head-actions {\n    justify-content: space-between;\n  }\n  .pf-search-field-sm {\n    max-width: none;\n  }\n}\n@media (max-width: 640px) {\n  .pf-page {\n    width: calc(100% - 24px);\n    padding-top: 20px;\n  }\n  .pf-topbar {\n    padding: 0 12px;\n  }\n  .pf-hero {\n    padding: 24px 20px;\n  }\n  .pf-stats {\n    gap: 8px;\n  }\n  .pf-reader-toolbar {\n    flex-wrap: wrap;\n    padding: 10px 14px;\n  }\n  .pf-reader-controls {\n    flex-wrap: wrap;\n    gap: 6px;\n  }\n  .pf-setup-card {\n    padding: 24px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .pf-root *,\n  .pf-root *::before,\n  .pf-root *::after {\n    animation-duration: 0.001ms !important;\n    transition-duration: 0.001ms !important;\n  }\n}\n/* ============================================================\n   Additions: rail-current button, dashboard, library, papers,\n   forest workspace / outline / map / node detail.\n   (These classes are rendered by the client but were missing styles.)\n   ============================================================ */\n\n/* ---------- rail current as a button ---------- */\nbutton.pf-rail-current {\n  appearance: none;\n  width: 100%;\n  text-align: left;\n  font: inherit;\n  color: inherit;\n  cursor: pointer;\n  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;\n}\nbutton.pf-rail-current:hover {\n  border-color: var(--pf-border-strong);\n  background: color-mix(in srgb, var(--pf-paper) 70%, var(--pf-surface));\n  transform: translateY(-1px);\n}\n.pf-rail-current-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  width: 100%;\n}\n.pf-rail-current-head svg {\n  color: var(--pf-faint);\n}\nbutton.pf-rail-current:hover .pf-rail-current-head svg {\n  color: var(--pf-accent);\n}\n.pf-rail-current-link {\n  margin-top: 1px;\n  color: var(--pf-accent);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.04em;\n}\nbutton.pf-rail-current.is-empty {\n  justify-content: flex-start;\n}\n\n/* ---------- dashboard (overview) ---------- */\n.pf-overview {\n  display: flex;\n  flex-direction: column;\n}\n.pf-dash-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 22px;\n  flex-wrap: wrap;\n}\n.pf-dash-head-copy {\n  min-width: 0;\n}\n.pf-dash-head-copy h1 {\n  margin: 6px 0 6px;\n  font-family: var(--pf-serif);\n  font-size: clamp(26px, 2.6vw, 34px);\n  font-weight: 500;\n  line-height: 1.15;\n  letter-spacing: -0.02em;\n}\n.pf-dash-head-copy h1 em {\n  color: var(--pf-accent);\n  font-style: normal;\n}\n.pf-dash-head-copy p {\n  max-width: 640px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.65;\n}\n.pf-dash-root {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n  margin-top: 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-dash-root em {\n  padding: 1px 7px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  font-style: normal;\n}\n.pf-dash-root-time {\n  color: var(--pf-faint);\n}\n.pf-dash-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.pf-dash-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);\n  gap: 16px;\n  align-items: start;\n  margin-top: 18px;\n}\n.pf-dash-main,\n.pf-dash-aside {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.pf-dash-panel {\n  padding: 16px 18px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.03);\n}\n.pf-dash-list {\n  display: flex;\n  flex-direction: column;\n}\n.pf-dash-row {\n  appearance: none;\n  display: grid;\n  grid-template-columns: 26px minmax(0, 1fr) auto auto 16px;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  padding: 11px 6px;\n  border: 0;\n  border-top: 1px solid var(--pf-border);\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n  font: inherit;\n}\n.pf-dash-row:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-dash-row:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: -2px;\n}\n.pf-dash-row-index {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-dash-row-main {\n  min-width: 0;\n}\n.pf-dash-row-title {\n  display: block;\n  overflow: hidden;\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 15px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-dash-row-sub {\n  display: block;\n  overflow: hidden;\n  margin-top: 2px;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-dash-row-metrics {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-dash-row-metrics span {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n}\n.pf-dash-row-updated {\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-dash-row-arrow {\n  color: var(--pf-faint);\n}\n.pf-dash-row:hover .pf-dash-row-arrow {\n  color: var(--pf-accent);\n}\n.pf-dash-more {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  width: 100%;\n  margin-top: 8px;\n  padding: 8px;\n  border: 1px dashed var(--pf-border);\n  border-radius: 9px;\n  color: var(--pf-muted);\n  background: transparent;\n  font-size: 11.5px;\n  cursor: pointer;\n}\n.pf-dash-more:hover {\n  border-color: var(--pf-accent);\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-dash-recent {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.pf-dash-recent-item {\n  appearance: none;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  width: 100%;\n  padding: 8px 7px;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  font: inherit;\n  cursor: pointer;\n}\n.pf-dash-recent-item:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-dash-recent-title {\n  max-width: 100%;\n  overflow: hidden;\n  font-size: 12.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-dash-recent-meta {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-dash-empty {\n  margin: 0;\n  padding: 14px 8px;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n  text-align: center;\n}\n.pf-dash-current {\n  display: flex;\n  flex-direction: column;\n}\n.pf-dash-current-empty {\n  padding: 16px;\n  border: 1px dashed var(--pf-border);\n  border-radius: 10px;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n  text-align: center;\n}\n.pf-panel-empty {\n  margin: 0;\n  padding: 12px 4px;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n}\n.pf-panel-actions {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.pf-mini-paper {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  padding: 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--pf-paper) 45%, var(--pf-surface));\n}\n.pf-mini-paper-status {\n  color: var(--pf-accent);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n.pf-mini-paper-title {\n  font-family: var(--pf-serif);\n  font-size: 15px;\n  line-height: 1.4;\n}\n.pf-mini-paper-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-mini-paper-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-top: 4px;\n}\n\n/* ---------- library page ---------- */\n.pf-page.pf-library-page {\n  width: min(1260px, calc(100% - 80px));\n}\n.pf-lib-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  flex-wrap: wrap;\n}\n.pf-lib-head-copy {\n  min-width: 0;\n}\n.pf-lib-head-copy h1 {\n  margin: 5px 0 6px;\n  font-family: var(--pf-serif);\n  font-size: clamp(26px, 2.4vw, 32px);\n  font-weight: 500;\n  line-height: 1.15;\n  letter-spacing: -0.02em;\n}\n.pf-lib-head-copy p {\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-lib-root {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-top: 8px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-lib-root em {\n  padding: 1px 7px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  font-style: normal;\n}\n.pf-lib-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex-wrap: wrap;\n}\n.pf-lib-toolbar {\n  position: sticky;\n  top: 10px;\n  z-index: 6;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  flex-wrap: wrap;\n  margin: 20px 0 18px;\n  padding: 11px 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--pf-surface) 94%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.04), 0 10px 24px -18px rgba(31, 45, 33, 0.28);\n  backdrop-filter: blur(10px);\n}\n.pf-lib-search {\n  flex: 1 1 240px;\n  max-width: 340px;\n}\n.pf-lib-search .pf-search-field-sm {\n  max-width: none;\n}\n.pf-lib-filters {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  flex-wrap: wrap;\n  padding: 3px;\n  border: 1px solid var(--pf-input-border, #d7d0bc);\n  border-radius: 999px;\n  background: var(--pf-input-bg, #e9e2ce);\n}\n.pf-lib-toolbar .pf-filter-chip {\n  gap: 5px;\n  padding: 5px 11px;\n  border: 0;\n  background: transparent;\n}\n.pf-lib-toolbar .pf-filter-chip:hover {\n  background: color-mix(in srgb, var(--pf-surface) 70%, transparent);\n}\n.pf-lib-toolbar .pf-filter-chip.is-active {\n  color: #fffdf8;\n  background: var(--pf-accent-strong);\n}\n.pf-lib-toolbar .pf-filter-chip.is-active em {\n  color: rgba(255, 253, 248, 0.66);\n}\n.pf-lib-toolbar .pf-filter-chip em {\n  margin-left: 1px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-sort {\n  position: relative;\n  margin-left: auto;\n}\n.pf-sort-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  height: 33px;\n  padding: 0 11px 0 13px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  font-family: var(--pf-sans);\n  font-size: 12.5px;\n  cursor: pointer;\n  transition: border-color 0.15s ease, background 0.15s ease;\n}\n.pf-sort-btn:hover,\n.pf-sort.is-open .pf-sort-btn {\n  border-color: var(--pf-border-strong);\n  background: #fffdf8;\n}\n.pf-sort-label {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n}\n.pf-sort-btn strong {\n  color: var(--pf-ink);\n  font-weight: 500;\n}\n.pf-sort-caret {\n  color: var(--pf-faint);\n  transition: transform 0.15s ease;\n}\n.pf-sort.is-open .pf-sort-caret {\n  transform: rotate(180deg);\n}\n.pf-sort-menu {\n  position: absolute;\n  top: calc(100% + 7px);\n  right: 0;\n  z-index: 30;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  width: 168px;\n  padding: 6px;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: #fffdf8;\n  box-shadow: 0 18px 34px -14px rgba(31, 45, 33, 0.32), 0 2px 6px rgba(31, 45, 33, 0.06);\n  animation: pf-rise 0.14s ease both;\n}\n.pf-sort-option {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 7px 10px;\n  border: 0;\n  border-radius: 7px;\n  color: var(--pf-ink-soft);\n  background: transparent;\n  font-family: var(--pf-sans);\n  font-size: 12.5px;\n  text-align: left;\n  cursor: pointer;\n}\n.pf-sort-option:hover {\n  background: var(--pf-surface-2);\n}\n.pf-sort-option.is-active {\n  color: var(--pf-accent-strong);\n  font-weight: 600;\n}\n.pf-filter-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  font-size: 12.5px;\n  cursor: pointer;\n  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;\n}\n.pf-filter-chip em {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-filter-chip:hover {\n  border-color: var(--pf-border-strong);\n  color: var(--pf-ink);\n}\n.pf-filter-chip.is-active {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border));\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n  font-weight: 600;\n}\n.pf-filter-chip.is-active em {\n  color: var(--pf-accent-strong);\n}\n.pf-select {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n.pf-select select {\n  appearance: none;\n  padding: 6px 28px 6px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  outline: 0;\n  color: var(--pf-ink);\n  background: var(--pf-surface);\n  font-family: var(--pf-sans);\n  font-size: 12.5px;\n  cursor: pointer;\n}\n.pf-select select:focus-visible {\n  border-color: var(--pf-accent);\n  box-shadow: 0 0 0 3px var(--pf-accent-wash);\n}\n.pf-select-caret {\n  position: absolute;\n  right: 9px;\n  color: var(--pf-faint);\n  pointer-events: none;\n}\n.pf-lib-count {\n  margin-left: auto;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-lib-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  padding: 56px 24px;\n  border: 1px dashed var(--pf-border);\n  border-radius: var(--pf-radius);\n  color: var(--pf-faint);\n  text-align: center;\n}\n.pf-lib-empty strong {\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 17px;\n  font-weight: 500;\n}\n.pf-lib-empty p {\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-lib-empty button {\n  margin-top: 4px;\n}\n\n/* library ·card view */\n.pf-lib-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));\n  gap: 14px;\n}\n.pf-lib-card {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 16px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  text-align: left;\n  font: inherit;\n  color: inherit;\n  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;\n}\n.pf-lib-card:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 38%, var(--pf-border));\n  box-shadow: var(--pf-shadow);\n  transform: translateY(-2px);\n}\n.pf-lib-card:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: 2px;\n}\n.pf-lib-card.is-survey {\n  background: linear-gradient(160deg, color-mix(in srgb, var(--pf-gold-soft) 42%, var(--pf-surface)), var(--pf-surface) 62%);\n}\n.pf-lib-card-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding-right: 30px;\n}\n.pf-lib-card-status {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  overflow: hidden;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.03em;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-lib-card-status::before {\n  content: \"\";\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--pf-accent);\n  opacity: 0.7;\n}\n.pf-lib-card.is-survey .pf-lib-card-status::before {\n  background: var(--pf-gold);\n}\n.pf-lib-card-title {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 2px 0 0;\n  font-family: var(--pf-serif);\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 1.42;\n  letter-spacing: -0.01em;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n.pf-lib-card-summary {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.6;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n}\n.pf-lib-card-authors {\n  overflow: hidden;\n  margin: 0;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-lib-card-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin-top: auto;\n  padding-top: 10px;\n  border-top: 1px dashed var(--pf-border);\n}\n.pf-lib-card-open {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  color: var(--pf-accent);\n  font-size: 11.5px;\n  font-weight: 500;\n}\n.pf-lib-card:hover .pf-lib-card-open {\n  color: var(--pf-accent-strong);\n}\n.pf-lib-card .pf-lib-card-reader {\n  position: absolute;\n  top: 10px;\n  right: 10px;\n  background: var(--pf-surface);\n}\n.pf-lib-card .pf-lib-card-top {\n  padding-right: 30px;\n}\n.pf-lib-metrics {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-metric {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n\n/* library ·list view */\n.pf-lib-table-wrap {\n  overflow: hidden;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: var(--pf-surface);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.03);\n}\n.pf-lib-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 12.5px;\n}\n.pf-lib-table th {\n  padding: 9px 14px;\n  border-bottom: 1px solid var(--pf-border);\n  color: var(--pf-faint);\n  background: color-mix(in srgb, var(--pf-surface) 70%, transparent);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  text-align: left;\n  text-transform: uppercase;\n}\n.pf-lib-table td {\n  padding: 11px 14px;\n  border-bottom: 1px solid var(--pf-border);\n  vertical-align: middle;\n}\n.pf-lib-row {\n  cursor: pointer;\n  transition: background 0.12s ease;\n}\n.pf-lib-row:last-child td {\n  border-bottom: 0;\n}\n.pf-lib-row:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-lib-row:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: -2px;\n}\n.pf-lib-table .pf-lib-cell-kind {\n  width: 74px;\n}\n.pf-lib-table .pf-lib-cell-year {\n  width: 58px;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 11.5px;\n}\n.pf-lib-table .pf-lib-cell-metrics {\n  width: 128px;\n}\n.pf-lib-table .pf-lib-cell-updated {\n  width: 88px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-lib-table .pf-lib-cell-actions {\n  width: 78px;\n  text-align: right;\n  white-space: nowrap;\n}\n.pf-lib-table .pf-lib-cell-actions .pf-icon-btn {\n  display: inline-grid;\n  vertical-align: middle;\n}\n.pf-lib-row-title {\n  display: block;\n  overflow: hidden;\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 15px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-lib-row-sub {\n  display: block;\n  max-width: 560px;\n  overflow: hidden;\n  margin-top: 2px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-lib-row-arrow {\n  margin-left: 4px;\n  color: var(--pf-faint);\n  vertical-align: middle;\n}\n.pf-lib-row:hover .pf-lib-row-arrow {\n  color: var(--pf-accent);\n}\n\n/* library ·board view */\n.pf-board {\n  display: grid;\n  grid-auto-flow: column;\n  grid-auto-columns: minmax(252px, 1fr);\n  gap: 14px;\n  align-items: start;\n  overflow-x: auto;\n  padding-bottom: 10px;\n}\n.pf-board-col {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-height: 220px;\n  padding: 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--pf-surface) 68%, transparent);\n}\n.pf-board-col.is-survey {\n  background: color-mix(in srgb, var(--pf-gold-soft) 32%, var(--pf-surface));\n}\n.pf-board-col-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 2px 4px 4px;\n}\n.pf-board-col-title {\n  font-family: var(--pf-serif);\n  font-size: 15px;\n  font-weight: 500;\n}\n.pf-board-col-count {\n  display: inline-grid;\n  place-items: center;\n  min-width: 22px;\n  height: 20px;\n  padding: 0 6px;\n  border-radius: 999px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-board-col.is-survey .pf-board-col-count {\n  color: #7d5a22;\n  background: var(--pf-gold-soft);\n}\n.pf-board-col-body {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.pf-board-card {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  padding: 11px 12px;\n  border: 1px solid var(--pf-border);\n  border-radius: 11px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  text-align: left;\n  font: inherit;\n  color: inherit;\n  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;\n}\n.pf-board-card:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 40%, var(--pf-border));\n  box-shadow: 0 4px 14px rgba(31, 45, 33, 0.08);\n  transform: translateY(-1px);\n}\n.pf-board-card:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: 2px;\n}\n.pf-board-card-top {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n.pf-board-card-status {\n  color: var(--pf-accent);\n}\n.pf-board-card-time {\n  white-space: nowrap;\n}\n.pf-board-card-title {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 0;\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  font-weight: 500;\n  line-height: 1.42;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n.pf-board-card-meta {\n  overflow: hidden;\n  margin: 0;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-board-card-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin-top: 2px;\n}\n.pf-board-card-foot .pf-lib-metrics {\n  font-size: 10.5px;\n}\n.pf-board-empty {\n  margin: 0;\n  padding: 14px;\n  border: 1px dashed var(--pf-border);\n  border-radius: 9px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n  text-align: center;\n}\n\n/* ---------- papers / current records ---------- */\n.pf-papers-page {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n}\n.pf-papers-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  flex-wrap: wrap;\n}\n.pf-papers-head h1 {\n  margin: 5px 0 6px;\n  font-family: var(--pf-serif);\n  font-size: clamp(26px, 2.4vw, 32px);\n  font-weight: 500;\n  line-height: 1.15;\n  letter-spacing: -0.02em;\n}\n.pf-papers-head p {\n  max-width: 600px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.6;\n}\n.pf-papers-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.pf-current-card {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 210px;\n  gap: 22px;\n  overflow: hidden;\n  padding: 24px 26px;\n  border: 1px solid var(--pf-border);\n  border-radius: 20px;\n  background: linear-gradient(\n    130deg,\n    color-mix(in srgb, var(--pf-accent-soft) 55%, var(--pf-surface)),\n    var(--pf-surface) 62%\n  );\n  box-shadow: var(--pf-shadow);\n}\n.pf-current-card::after {\n  content: \"\";\n  position: absolute;\n  top: -46px;\n  right: -46px;\n  width: 190px;\n  height: 190px;\n  border: 1px dashed rgba(47, 107, 79, 0.18);\n  border-radius: 50%;\n  pointer-events: none;\n}\n.pf-current-main {\n  position: relative;\n  z-index: 1;\n  min-width: 0;\n}\n.pf-current-kicker {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.08em;\n}\n.pf-live-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: #4e9468;\n  box-shadow: 0 0 0 3px rgba(78, 148, 104, 0.16);\n}\n.pf-current-title {\n  margin: 10px 0 8px;\n  font-family: var(--pf-serif);\n  font-size: clamp(21px, 2.2vw, 27px);\n  font-weight: 500;\n  line-height: 1.26;\n  letter-spacing: -0.015em;\n}\n.pf-current-summary {\n  display: -webkit-box;\n  overflow: hidden;\n  max-width: 780px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.68;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n}\n.pf-current-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n  margin-top: 12px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-current-meta span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.pf-current-actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 16px;\n}\n.pf-current-side {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 5px;\n  padding-left: 20px;\n  border-left: 1px dashed var(--pf-border);\n  color: var(--pf-muted);\n  font-size: 11.5px;\n}\n.pf-current-side-mark {\n  display: grid;\n  place-items: center;\n  width: 54px;\n  height: 54px;\n  margin-bottom: 6px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  color: var(--pf-accent-strong);\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-current-side strong {\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  font-weight: 500;\n}\n.pf-current-side-updated {\n  margin-top: 4px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-papers-hint {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 20px;\n  border: 1px dashed var(--pf-border-strong);\n  border-radius: 14px;\n  color: var(--pf-muted);\n}\n.pf-papers-hint strong {\n  color: var(--pf-ink);\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  font-weight: 500;\n}\n.pf-papers-hint p {\n  margin: 3px 0 0;\n  font-size: 12.5px;\n}\n.pf-papers-hint > button {\n  margin-left: auto;\n}\n.pf-recent-section {\n  display: flex;\n  flex-direction: column;\n}\n.pf-recent-list {\n  overflow: hidden;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: var(--pf-surface);\n}\n.pf-recent-row {\n  display: grid;\n  grid-template-columns: 34px minmax(0, 1fr) auto auto;\n  gap: 12px;\n  align-items: center;\n  padding: 10px 14px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-recent-row:first-child {\n  border-top: 0;\n}\n.pf-recent-row:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-recent-index {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-recent-main {\n  appearance: none;\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n  font: inherit;\n}\n.pf-recent-main:focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: 2px;\n  border-radius: 4px;\n}\n.pf-recent-title {\n  overflow: hidden;\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-recent-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-recent-time {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  white-space: nowrap;\n}\n.pf-recent-actions {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.pf-recent-arrow {\n  color: var(--pf-faint);\n}\n.pf-recent-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  padding: 30px;\n  border: 1px dashed var(--pf-border);\n  border-radius: 14px;\n  color: var(--pf-faint);\n}\n.pf-recent-empty p {\n  margin: 0;\n  font-size: 12.5px;\n}\n.pf-papers-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding-top: 2px;\n  font-size: 10.5px;\n}\n.pf-inline-actions {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n/* ---------- forest page ---------- */\n.pf-paper-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 22px;\n  flex-wrap: wrap;\n  flex: none;\n  padding: 20px 22px;\n  border: 1px solid var(--pf-border);\n  border-radius: 18px;\n  background: color-mix(in srgb, var(--pf-surface) 94%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.04);\n}\n.pf-paper-back {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin: 0 0 10px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--pf-muted);\n  font-size: 11.5px;\n  cursor: pointer;\n}\n.pf-paper-back:hover {\n  color: var(--pf-accent-strong);\n}\n.pf-paper-head-main {\n  flex: 1 1 460px;\n  min-width: 0;\n}\n.pf-paper-kicker {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 9px;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.05em;\n}\n.pf-status-text {\n  padding: 1px 7px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  font-size: 10.5px;\n}\n.pf-paper-head h1 {\n  margin: 8px 0;\n  font-family: var(--pf-serif);\n  font-size: clamp(22px, 2.3vw, 28px);\n  font-weight: 500;\n  line-height: 1.26;\n  letter-spacing: -0.015em;\n}\n.pf-paper-summary {\n  display: -webkit-box;\n  overflow: hidden;\n  max-width: 840px;\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  line-height: 1.65;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n}\n.pf-paper-meta-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n  margin-top: 10px;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-paper-meta-row span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.pf-paper-head-side {\n  display: flex;\n  flex: none;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 10px;\n  max-width: 460px;\n}\n.pf-paper-actions {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n}\n\n/* paper switcher */\n.pf-paper-switch {\n  position: relative;\n}\n.pf-paper-switch-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 34px;\n  padding: 0 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  font-size: 12.5px;\n  cursor: pointer;\n  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;\n}\n.pf-paper-switch-btn:hover,\n.pf-paper-switch-btn.is-open {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border));\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n.pf-paper-switch-caret {\n  transition: transform 0.15s ease;\n}\n.pf-paper-switch-btn.is-open .pf-paper-switch-caret {\n  transform: rotate(180deg);\n}\n.pf-paper-switch-menu {\n  position: absolute;\n  top: calc(100% + 8px);\n  right: 0;\n  z-index: 60;\n  width: 400px;\n  max-width: min(400px, calc(100vw - 48px));\n  padding: 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 14px;\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow-lift);\n}\n.pf-paper-switch-search {\n  margin-bottom: 8px;\n}\n.pf-paper-switch-search .pf-search-field-sm {\n  max-width: none;\n}\n.pf-paper-switch-list {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  max-height: 340px;\n  overflow: auto;\n}\n.pf-paper-switch-item {\n  appearance: none;\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 9px;\n  padding: 8px 9px;\n  border: 0;\n  border-radius: 9px;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n  font: inherit;\n}\n.pf-paper-switch-item:hover {\n  background: var(--pf-accent-wash);\n}\n.pf-paper-switch-item.is-active {\n  background: var(--pf-accent-soft);\n}\n.pf-paper-switch-item-text {\n  min-width: 0;\n}\n.pf-paper-switch-item-text strong {\n  display: block;\n  overflow: hidden;\n  font-family: var(--pf-serif);\n  font-size: 13px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-paper-switch-item-text em {\n  display: block;\n  margin-top: 2px;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-paper-switch-check {\n  color: var(--pf-accent-strong);\n}\n.pf-paper-switch-empty {\n  margin: 0;\n  padding: 16px;\n  color: var(--pf-faint);\n  font-size: 12.5px;\n  text-align: center;\n}\n\n/* forest workspace */\n.pf-forest-workspace {\n  display: grid;\n  grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);\n  gap: 14px;\n  flex: 1;\n  height: auto;\n  min-height: 0;\n}\n.pf-tree-panel {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-height: 0;\n  overflow: hidden;\n  padding: 14px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 88%, transparent);\n}\n.pf-tree-panel-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 10px;\n  flex: none;\n}\n.pf-tree-panel-title {\n  min-width: 0;\n}\n.pf-tree-panel-title h2 {\n  overflow: hidden;\n  margin: 3px 0 1px;\n  font-family: var(--pf-serif);\n  font-size: 17px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-tree-panel-title .pf-muted {\n  font-size: 10.5px;\n}\n.pf-tree-tabs {\n  display: flex;\n  gap: 6px;\n  flex: none;\n  overflow-x: auto;\n  padding-bottom: 2px;\n}\n.pf-tree-tab {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex: none;\n  padding: 5px 10px;\n  border: 1px solid var(--pf-border);\n  border-radius: 8px;\n  color: var(--pf-muted);\n  background: var(--pf-surface);\n  font-size: 11.5px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.pf-tree-tab span {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-tree-tab:hover {\n  border-color: var(--pf-border-strong);\n}\n.pf-tree-tab.is-active {\n  border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border));\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-tree-filter {\n  flex: none;\n}\n.pf-tree-filter .pf-search-field-sm {\n  max-width: none;\n}\n.pf-tree-body {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding: 4px 2px 6px;\n}\n.pf-tree-body.is-map {\n  overflow: hidden;\n  padding: 0;\n  border: 1px solid var(--pf-border);\n  border-radius: 10px;\n}\n.pf-outline {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.pf-outline-row {\n  align-items: flex-start;\n}\n.pf-outline-row.is-match {\n  box-shadow: inset 2px 0 0 var(--pf-gold);\n}\n.pf-outline-children {\n  margin-left: 9px;\n  padding-left: 12px;\n  border-left: 1px solid var(--pf-border);\n}\n.pf-outline-dot {\n  flex: none;\n  width: 5px;\n  height: 5px;\n  margin-top: 7px;\n  border-radius: 50%;\n  background: var(--pf-border-strong);\n}\n.pf-outline-dot.is-concept {\n  background: var(--pf-gold);\n}\n.pf-outline-title {\n  display: block;\n  overflow: hidden;\n  color: inherit;\n  font-weight: 500;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.pf-outline-tag {\n  display: inline-block;\n  margin-top: 2px;\n  padding: 0 5px;\n  border: 1px solid var(--pf-border);\n  border-radius: 999px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n.pf-outline-count {\n  flex: none;\n  margin-left: auto;\n  padding-left: 4px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n}\n.pf-tree-summary {\n  height: 100%;\n  overflow: auto;\n  padding: 26px 30px;\n  border: 1px solid var(--pf-border);\n  border-radius: var(--pf-radius);\n  background: color-mix(in srgb, var(--pf-surface) 92%, transparent);\n}\n.pf-tree-summary-head h2 {\n  margin: 4px 0 5px;\n  font-family: var(--pf-serif);\n  font-size: 24px;\n  font-weight: 500;\n  line-height: 1.25;\n}\n.pf-tree-summary-head p {\n  margin: 0;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n.pf-tree-root-summary {\n  margin: 16px 0;\n  padding: 12px 16px;\n  border-left: 3px solid var(--pf-accent);\n  border-radius: 0 10px 10px 0;\n  color: var(--pf-muted);\n  background: var(--pf-accent-wash);\n  font-size: 12.5px;\n  line-height: 1.7;\n}\n.pf-tree-top-level {\n  display: flex;\n  flex-direction: column;\n  margin-top: 8px;\n}\n.pf-tree-top-item {\n  display: grid;\n  grid-template-columns: 32px minmax(0, 1fr);\n  gap: 10px;\n  padding: 9px 4px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-tree-top-item strong {\n  display: block;\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  font-weight: 500;\n}\n.pf-tree-top-item p {\n  margin: 2px 0 0;\n  color: var(--pf-faint);\n  font-size: 11.5px;\n}\n.pf-tree-top-index {\n  padding-top: 3px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-tree-summary-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 18px;\n}\n.pf-node-panel {\n  display: flex;\n  min-height: 0;\n  overflow: hidden;\n}\n.pf-node-panel > * {\n  flex: 1;\n  min-width: 0;\n}\n.pf-node-detail {\n  height: 100%;\n  overflow: auto;\n  padding: 22px 26px;\n}\n.pf-node-detail-top {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n.pf-node-address {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-node-address span + span::before {\n  content: \"›\";\n  margin-right: 4px;\n  color: var(--pf-border-strong);\n}\n.pf-node-badges {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 11.5px;\n}\n.pf-node-title {\n  margin: 12px 0 8px;\n  font-family: var(--pf-serif);\n  font-size: 24px;\n  font-weight: 500;\n  line-height: 1.3;\n  letter-spacing: -0.01em;\n}\n.pf-node-summary {\n  margin: 0 0 14px;\n  color: var(--pf-muted);\n  font-size: 13px;\n  line-height: 1.7;\n}\n.pf-detail-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 10px;\n  margin: 0 0 18px;\n}\n.pf-detail-grid > div {\n  padding: 9px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--pf-surface) 60%, transparent);\n}\n.pf-detail-grid dt {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n.pf-detail-grid dd {\n  margin: 4px 0 0;\n  color: var(--pf-ink);\n  font-size: 12.5px;\n  line-height: 1.55;\n}\n.pf-node-content {\n  color: var(--pf-ink);\n  font-size: 13px;\n  line-height: 1.75;\n}\n.pf-node-children,\n.pf-node-related {\n  margin-top: 20px;\n  padding-top: 16px;\n  border-top: 1px solid var(--pf-border);\n}\n.pf-node-children h3,\n.pf-node-related h3 {\n  margin: 0 0 10px;\n  font-family: var(--pf-serif);\n  font-size: 15.5px;\n  font-weight: 500;\n}\n.pf-node-child-list {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));\n  gap: 8px;\n}\n.pf-node-child {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  padding: 9px 11px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  color: inherit;\n  background: var(--pf-surface);\n  text-align: left;\n  font: inherit;\n  cursor: pointer;\n}\n.pf-node-child:hover {\n  border-color: color-mix(in srgb, var(--pf-accent) 40%, var(--pf-border));\n  background: var(--pf-accent-wash);\n}\n.pf-node-child-title {\n  font-size: 12.5px;\n  font-weight: 500;\n}\n.pf-node-child-tag {\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n}\n.pf-node-actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 22px;\n  padding-top: 14px;\n  border-top: 1px dashed var(--pf-border);\n}\n.pf-node-file {\n  margin-left: auto;\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  word-break: break-all;\n}\n.pf-detail-loading {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  height: 100%;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n}\n\n/* structure map */\n.pf-tree-map {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  min-height: 340px;\n  overflow: hidden;\n  cursor: grab;\n  background-color: #fbf8ef;\n  background-image: radial-gradient(rgba(47, 107, 79, 0.13) 0.7px, transparent 0.7px);\n  background-size: 20px 20px;\n}\n.pf-tree-map:active {\n  cursor: grabbing;\n}\n.pf-map-edge {\n  fill: none;\n  stroke: rgba(47, 107, 79, 0.28);\n  stroke-width: 1.4;\n}\n.pf-map-node {\n  cursor: pointer;\n}\n.pf-map-node-box {\n  fill: #fffdf8;\n  stroke: rgba(35, 48, 36, 0.16);\n  stroke-width: 1;\n  transition: fill 0.12s ease, stroke 0.12s ease;\n}\n.pf-map-node:hover .pf-map-node-box {\n  stroke: var(--pf-accent);\n}\n.pf-map-node.is-active .pf-map-node-box {\n  fill: var(--pf-accent-soft);\n  stroke: var(--pf-accent);\n}\n.pf-map-node-dot {\n  fill: var(--pf-accent);\n}\n.pf-map-node.is-concept .pf-map-node-dot {\n  fill: var(--pf-gold);\n}\n.pf-map-node-title {\n  fill: var(--pf-ink);\n  font-family: var(--pf-sans);\n  font-size: 11.5px;\n  font-weight: 600;\n  pointer-events: none;\n}\n.pf-map-node-sub {\n  fill: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10px;\n  pointer-events: none;\n}\n.pf-map-controls {\n  position: absolute;\n  right: 10px;\n  bottom: 10px;\n  display: flex;\n  gap: 2px;\n  padding: 3px;\n  border: 1px solid var(--pf-border);\n  border-radius: 9px;\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-map-hint {\n  position: absolute;\n  left: 10px;\n  bottom: 12px;\n  padding: 3px 8px;\n  border-radius: 999px;\n  color: var(--pf-faint);\n  background: color-mix(in srgb, var(--pf-surface) 80%, transparent);\n  font-size: 10.5px;\n  pointer-events: none;\n}\n\n/* btn label */\n.pf-btn-label {\n  display: inline-block;\n}\n\n/* ---------- responsive ---------- */\n@media (max-width: 1180px) {\n  .pf-dash-grid {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .pf-forest-workspace {\n    grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);\n  }\n  .pf-paper-head-side {\n    align-items: flex-start;\n    max-width: 100%;\n  }\n  .pf-paper-actions,\n  .pf-concept-inline {\n    justify-content: flex-start;\n  }\n}\n@media (max-width: 980px) {\n  .pf-page.pf-forest-page {\n    height: auto;\n    padding-bottom: 56px;\n  }\n  .pf-forest-workspace {\n    grid-template-columns: minmax(0, 1fr);\n    flex: none;\n    height: auto;\n  }\n  .pf-tree-panel {\n    max-height: 520px;\n  }\n  .pf-node-detail,\n  .pf-tree-summary {\n    height: auto;\n    max-height: none;\n  }\n  .pf-node-panel {\n    min-height: 420px;\n  }\n  .pf-page.pf-library-page {\n    width: calc(100% - 40px);\n  }\n  .pf-paper-switch-menu {\n    right: auto;\n    left: 0;\n  }\n  .pf-lib-table .pf-lib-cell-year,\n  .pf-lib-table .pf-lib-cell-updated {\n    display: none;\n  }\n}\n@media (max-width: 760px) {\n  .pf-lib-head,\n  .pf-papers-head,\n  .pf-dash-head {\n    align-items: flex-start;\n  }\n  .pf-lib-grid {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .pf-current-card {\n    grid-template-columns: minmax(0, 1fr);\n    padding: 20px;\n  }\n  .pf-current-side {\n    align-items: center;\n    flex-direction: row;\n    gap: 10px;\n    padding-left: 0;\n    padding-top: 14px;\n    border-top: 1px dashed var(--pf-border);\n    border-left: 0;\n  }\n  .pf-current-side-mark {\n    width: 40px;\n    height: 40px;\n    margin-bottom: 0;\n  }\n  .pf-current-side-updated {\n    margin-top: 0;\n  }\n  .pf-recent-row {\n    grid-template-columns: 28px minmax(0, 1fr) auto;\n  }\n  .pf-recent-time {\n    display: none;\n  }\n  .pf-paper-head {\n    padding: 16px;\n  }\n  .pf-paper-head-side {\n    width: 100%;\n  }\n  .pf-paper-actions {\n    justify-content: flex-start;\n  }\n  .pf-paper-switch-menu {\n    width: min(360px, calc(100vw - 40px));\n  }\n  .pf-lib-toolbar {\n    position: static;\n  }\n  .pf-lib-count {\n    margin-left: 0;\n  }\n  .pf-dash-row {\n    grid-template-columns: 22px minmax(0, 1fr) auto 14px;\n  }\n  .pf-dash-row-metrics {\n    display: none;\n  }\n}\n@media (max-width: 560px) {\n  .pf-page.pf-library-page {\n    width: calc(100% - 24px);\n  }\n  .pf-lib-table .pf-lib-cell-metrics {\n    display: none;\n  }\n  .pf-dash-head-actions .pf-btn,\n  .pf-lib-head-actions .pf-btn {\n    flex: 1;\n  }\n  .pf-lib-card .pf-lib-card-reader {\n    display: none;\n  }\n}\n\n/* leftover structural classes */\n.pf-outline-node {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n.pf-lib-cell-main {\n  min-width: 0;\n}\n.pf-paper-identity {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n  color: var(--pf-muted);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  letter-spacing: 0.03em;\n}\n\n/* review pass 2: contrast, tables, focus, theme tokens */\n.pf-status-text.is-warn {\n  border-color: #e3c3ae;\n  background: #fbeee6;\n  color: #a4542c;\n}\n.pf-lib-table-wrap {\n  overflow-x: auto;\n}\n.pf-lib-table {\n  table-layout: fixed;\n}\n.pf-lib-cell-main {\n  max-width: 0;\n}\n.pf-markdown .pf-table-wrap {\n  overflow-x: auto;\n  margin: 1em 0;\n}\n.pf-markdown .pf-table-wrap table {\n  margin: 0;\n}\n.pf-dash-row:first-child {\n  border-top: 0;\n}\n.pf-btn.is-loading {\n  opacity: 0.7;\n  cursor: progress;\n}\n.pf-modal.is-bare .pf-modal-body {\n  overflow: hidden;\n}\n.pf-root :is(button, a, [tabindex]):focus-visible {\n  outline: 2px solid var(--pf-accent);\n  outline-offset: 2px;\n}\n.pf-tree-map {\n  min-height: 220px;\n  background-color: var(--pf-paper);\n  background-image: radial-gradient(color-mix(in srgb, var(--pf-accent) 14%, transparent) 0.7px, transparent 0.7px);\n}\n.pf-map-node-box {\n  fill: var(--pf-surface);\n  stroke: var(--pf-border-strong);\n}\n.pf-map-edge {\n  stroke: color-mix(in srgb, var(--pf-border-strong) 70%, transparent);\n}\n.pf-node-kind.is-research,\n.pf-kind-research {\n  border-color: var(--pf-accent-soft);\n  background: var(--pf-accent-soft);\n  color: var(--pf-accent-strong);\n}\n.pf-stat-moss {\n  background: color-mix(in srgb, var(--pf-accent-soft) 62%, var(--pf-surface));\n}\n.pf-stat-sand {\n  background: color-mix(in srgb, var(--pf-gold-soft) 55%, var(--pf-surface));\n}\n.pf-stat-amber {\n  background: color-mix(in srgb, var(--pf-gold-soft) 40%, var(--pf-surface));\n}\n\n/* review pass 3：搜索论文结果配色、Rail 当前项、弹层遮罩 */\n.pf-search-result-icon.is-paper {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-rail-item[aria-current=\"page\"] {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-soft);\n}\n.pf-overlay {\n  background: color-mix(in srgb, #0d1510 46%, transparent);\n}\n\n/* review pass 4：图形节点键盘焦点 */\n.pf-graph-node:focus-visible {\n  outline: none;\n}\n.pf-graph-node:focus-visible circle,\n.pf-graph-node:focus-visible rect {\n  stroke: var(--pf-accent);\n  stroke-width: 2.5;\n}\n\n/* ========== F1 森林页（原网站树视图移植） ========== */\n.pf-fshell {\n  height: 100%;\n  min-height: 0;\n  display: flex;\n  padding: 14px 22px 16px;\n  box-sizing: border-box;\n  flex-direction: column;\n  background: var(--pf-bg);\n}\n.pf-fbar {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 16px;\n  border-bottom: 1px solid #e3e0d3;\n  background: #fffdf8;\n  backdrop-filter: blur(10px);\n  flex-shrink: 0;\n}\n.pf-fback {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 26px;\n  padding: 0 10px;\n  border-radius: 999px;\n  border: 1px solid var(--pf-border);\n  background: var(--pf-surface);\n  color: var(--pf-muted);\n  font: 500 12px/1 var(--pf-sans);\n  cursor: pointer;\n}\n.pf-fback:hover { color: var(--pf-ink); border-color: var(--pf-border-strong); }\n.pf-ftitle { display: flex; align-items: center; gap: 8px; min-width: 0; }\n.pf-fname {\n  font: 600 14px/1.3 var(--pf-serif);\n  color: var(--pf-ink);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  max-width: 46ch;\n}\n.pf-factions { margin-left: auto; display: flex; align-items: center; gap: 6px; }\n.pf-ftabs {\n  display: flex;\n  align-items: center;\n  gap: 3px;\n  flex-wrap: nowrap;\n  margin: 8px 16px;\n  padding: 4px 6px;\n  border: 1px solid #d7d0bc;\n  border-radius: 999px;\n  background: #e9e2ce;\n  overflow-x: auto;\n  flex-shrink: 0;\n}\n.pf-ftabs .pf-ftab {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  flex: 1 1 0;\n  min-width: max-content;\n  padding: 6px 15px;\n  border-radius: 999px;\n  border: 0;\n  background: transparent;\n  color: var(--pf-muted);\n  font: 500 13px/1.55 var(--pf-sans);\n  letter-spacing: 0.05em;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: color 0.15s ease, background 0.15s ease;\n}\n.pf-ftabs .pf-ftab:hover {\n  color: var(--pf-ink);\n  background: #fffdf8;\n}\n.pf-ftabs .pf-ftab.is-active,\n.pf-ftabs .pf-ftab.is-active:hover {\n  color: #fffdf8;\n  background: #24543e;\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.18);\n}\n.pf-ftabs .pf-ftab-count {\n  margin-left: 1px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 9.5px;\n  font-style: normal;\n  line-height: 1;\n}\n.pf-ftabs .pf-ftab.is-active .pf-ftab-count {\n  color: rgba(255, 253, 248, 0.68);\n}\n.pf-fbody { flex: 1; min-height: 0; display: flex; position: relative; overflow: hidden; }\n.pf-fstage {\n  position: relative;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  background:\n    radial-gradient(circle at 1px 1px, rgba(35, 48, 36, 0.08) 1px, transparent 0) 0 0 / 22px 22px,\n    var(--pf-bg);\n}\n.pf-fstage:focus-visible { outline: 2px solid #2f6b4f; outline-offset: -2px; }\n.pf-fcanvas { position: absolute; inset: 0; }\n.pf-fcanvas svg { transform-origin: 0 0; cursor: grab; }\n.pf-fcanvas svg.panning { cursor: grabbing; }\n.pf-fcanvas .tree-svg-edge {\n  fill: none;\n  stroke: #cfd4c6;\n  stroke-width: 1.4;\n}\n.pf-fcanvas .tree-svg-edge.concept { stroke: rgba(61, 107, 79, 0.55); }\n.pf-fcanvas .tree-svg-edge.rel { stroke: #b08a44; stroke-dasharray: 5 4; opacity: 0.8; }\n.pf-fcanvas .tree-svg-node { cursor: pointer; }\n.pf-fcanvas .tree-svg-node .node-bg {\n  fill: #fffdf8;\n  stroke: #cfd4c6;\n  stroke-width: 1.2;\n  transition: stroke 120ms ease, filter 120ms ease;\n}\n.pf-fcanvas .tree-svg-node:hover .node-bg { stroke: #2f6b4f; fill: #f6faf3; }\n.pf-fcanvas .tree-svg-node.root:hover .node-bg { fill: #f4ecd9; }\n.pf-fcanvas .tree-svg-node.concept:hover .node-bg { fill: #e6f0e1; }\n.pf-fcanvas .tree-svg-node.active .node-bg {\n  stroke: #2f6b4f;\n  stroke-width: 2;\n  filter: drop-shadow(0 4px 10px rgba(31, 45, 33, 0.18));\n}\n.pf-fcanvas .tree-svg-node.root .node-bg { fill: #f8f3e7; stroke: #b08a44; }\n.pf-fcanvas .tree-svg-node.concept .node-bg { fill: #eef4ea; stroke: #9db89f; }\n.pf-fcanvas .tree-svg-node.concept-index .node-bg { fill: #f3ead6; stroke: #c9a86a; }\n.pf-fcanvas .node-html {\n  padding: 7px 10px;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  font-family: var(--pf-sans);\n  pointer-events: none;\n}\n.pf-fcanvas .node-label-text {\n  color: #1c241d;\n  font-size: 12.5px;\n  font-weight: 600;\n  line-height: 1.25;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  word-break: break-word;\n}\n.pf-fcanvas .node-label-text.root { font-family: var(--pf-serif); font-size: 13px; }\n.pf-fcanvas .node-type-tag { font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; }\n.pf-fcanvas .concept-index-box {\n  fill: rgba(176, 138, 68, 0.05);\n  stroke: #c9a86a;\n  stroke-dasharray: 4 4;\n  stroke-width: 1;\n}\n.pf-fcanvas .concept-index-link {\n  fill: none;\n  stroke: #c9a86a;\n  stroke-dasharray: 4 4;\n  stroke-width: 1;\n  opacity: 0.75;\n}\n.pf-fzoom {\n  position: absolute;\n  right: 14px;\n  bottom: 14px;\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 5px 8px;\n  border-radius: 999px;\n  border: 1px solid var(--pf-border);\n  background: var(--pf-surface);\n  box-shadow: var(--pf-shadow);\n}\n.pf-fzoom-btn {\n  width: 24px;\n  height: 24px;\n  border: none;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--pf-muted);\n  font: 600 14px/1 var(--pf-sans);\n  cursor: pointer;\n}\n.pf-fzoom-btn:hover { background: var(--pf-accent-wash); color: var(--pf-accent); }\n.pf-fzoom-val { min-width: 44px; text-align: center; font: 500 11.5px/1 var(--pf-mono); color: var(--pf-muted); }\n.pf-fhint {\n  position: absolute;\n  left: 18px;\n  bottom: 16px;\n  margin: 0;\n  font: 400 11px/1.4 var(--pf-sans);\n  color: var(--pf-faint);\n  pointer-events: none;\n}\n.pf-floading,\n.pf-fempty {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  z-index: 2;\n  background: rgba(247, 245, 238, 0.72);\n}\n.pf-fstage-fallback {\n  position: absolute;\n  inset: 0;\n  z-index: 3;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: var(--pf-bg, #f7f5ee);\n}\n.pf-fstage-fallback .pf-empty {\n  max-width: 420px;\n}\n.pf-crash {\n  box-sizing: border-box;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  min-height: 320px;\n  height: 100%;\n  padding: 32px;\n  background: var(--pf-bg, #f7f5ee);\n  color: var(--pf-ink, #2b2a26);\n  font-family: var(--pf-sans, \"Segoe UI\", system-ui, sans-serif);\n}\n.pf-crash-card {\n  max-width: 440px;\n  text-align: center;\n}\n.pf-crash-mark {\n  display: inline-grid;\n  place-items: center;\n  width: 42px;\n  height: 42px;\n  margin-bottom: 14px;\n  border-radius: 50%;\n  background: var(--pf-accent-wash, #f3ead8);\n  color: var(--pf-accent, #a25b2a);\n  font: 700 22px/1 var(--pf-sans, \"Segoe UI\", system-ui, sans-serif);\n}\n.pf-crash-card h2 {\n  margin: 0 0 8px;\n  font-size: 18px;\n}\n.pf-crash-card p {\n  margin: 0 0 10px;\n  color: var(--pf-muted, #6f6a5f);\n  font-size: 13px;\n  line-height: 1.6;\n}\n.pf-crash-detail {\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: var(--pf-surface, #fff);\n  border: 1px solid var(--pf-border, #e6e0d3);\n  font-family: var(--pf-mono, ui-monospace, monospace);\n  font-size: 11.5px;\n  word-break: break-word;\n}\n.pf-fdetail {\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  display: flex;\n  flex-direction: column;\n  width: min(380px, 92%);\n  border-left: 1px solid #e3e0d3;\n  background: #fffdf8;\n  box-shadow: -18px 0 40px rgba(31, 45, 33, 0.12);\n  transform: translateX(103%);\n  transition: transform 180ms ease;\n  z-index: 6;\n  overflow-y: auto;\n  padding: 18px 18px 28px;\n  pointer-events: none;\n}\n.pf-fdetail.is-open {\n  transform: none;\n  pointer-events: auto;\n}\n.pf-fdetail-close {\n  position: absolute;\n  top: 10px;\n  right: 12px;\n  width: 26px;\n  height: 26px;\n  border: none;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--pf-faint);\n  font: 400 18px/1 var(--pf-sans);\n  cursor: pointer;\n}\n.pf-fdetail-close:hover { background: var(--pf-accent-wash); color: var(--pf-ink); }\n.pf-fdetail-loading { display: flex; align-items: center; gap: 8px; padding: 18px 0; color: var(--pf-muted); font-size: 12.5px; }\n.pf-fdetail-head h2 { margin: 0 26px 8px 0; font: 600 17px/1.35 var(--pf-serif); color: var(--pf-ink); }\n.pf-fdetail-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }\n.pf-fdetail-summary { margin: 0 0 12px; font-size: 12.5px; line-height: 1.65; color: var(--pf-muted); }\n.pf-fdetail-body { font-size: 13px; line-height: 1.7; color: var(--pf-ink); }\n.pf-fdetail-body h2,\n.pf-fdetail-body h3 { font-family: var(--pf-serif); }\n.pf-frelated,\n.pf-fchildren { margin-top: 18px; border-top: 1px solid var(--pf-border); padding-top: 12px; }\n.pf-frelated h3,\n.pf-fchildren h3 { margin: 0 0 8px; font: 600 12px/1.4 var(--pf-sans); color: var(--pf-faint); letter-spacing: 0.04em; }\n.pf-frelated-grid { display: flex; flex-wrap: wrap; gap: 6px; }\n.pf-fchip {\n  border: 1px solid var(--pf-border);\n  background: var(--pf-surface-2);\n  border-radius: 999px;\n  padding: 4px 10px;\n  font: 500 11.5px/1.3 var(--pf-sans);\n  color: var(--pf-accent);\n  cursor: pointer;\n}\n.pf-fchip:hover { border-color: var(--pf-accent); background: var(--pf-accent-wash); }\n.pf-fchildren ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }\n.pf-fchildren button {\n  border: none;\n  background: transparent;\n  color: var(--pf-ink);\n  font: 400 12.5px/1.5 var(--pf-sans);\n  padding: 2px 0;\n  text-align: left;\n  cursor: pointer;\n}\n.pf-fchildren button:hover { color: var(--pf-accent); text-decoration: underline; }\n.pf-ferror { padding: 40px 24px; }\n\n@media (max-width: 860px) {\n  \n  .pf-fbody { position: relative; }\n}\n\n/* ---------- 原版网站入口 ---------- */\n.pf-site-entry {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  padding: 22px 26px 40px;\n  display: flex;\n  flex-direction: column;\n  gap: 22px;\n}\n.pf-site-hero {\n  display: flex;\n  gap: 26px;\n  align-items: stretch;\n  border: 1px solid var(--pf-border);\n  border-radius: 16px;\n  background: linear-gradient(140deg, var(--pf-surface), #fbf7ec 62%, #f4efe1);\n  padding: 26px 30px;\n}\n.pf-site-hero-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }\n.pf-site-kicker { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); }\n.pf-site-title { margin: 0; font-family: var(--pf-serif); font-size: 26px; font-weight: 600; color: var(--pf-ink); }\n.pf-site-desc { margin: 0; max-width: 640px; font-size: 13px; line-height: 1.8; color: var(--pf-muted-strong); }\n.pf-site-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }\n.pf-site-status { font-size: 12.5px; color: var(--pf-muted); }\n.pf-site-status.is-error { color: var(--pf-danger, #a34636); }\n.pf-site-status code {\n  font-family: var(--pf-mono);\n  font-size: 11.5px;\n  padding: 1px 6px;\n  border-radius: 5px;\n  background: rgba(35, 48, 36, .06);\n}\n.pf-site-hero-side {\n  width: 240px;\n  flex-shrink: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  justify-content: center;\n  border-left: 1px dashed var(--pf-border-strong);\n  padding-left: 24px;\n}\n.pf-site-stat { display: flex; align-items: baseline; gap: 8px; }\n.pf-site-stat strong { font-family: var(--pf-serif); font-size: 34px; color: var(--pf-ink); line-height: 1; }\n.pf-site-stat span { font-size: 12.5px; color: var(--pf-muted); }\n.pf-site-stat-note { font-size: 11.5px; line-height: 1.7; color: var(--pf-muted); }\n.pf-site-list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }\n.pf-site-list-head h2 { margin: 0; font-family: var(--pf-serif); font-size: 16px; font-weight: 600; color: var(--pf-ink); }\n.pf-site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }\n.pf-site-card {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  text-align: left;\n  padding: 14px 16px 30px;\n  border: 1px solid var(--pf-border);\n  border-radius: 12px;\n  background: var(--pf-surface);\n  cursor: pointer;\n  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;\n}\n.pf-site-card:hover:not(:disabled) {\n  transform: translateY(-1px);\n  border-color: var(--pf-border-strong);\n  box-shadow: 0 8px 20px rgba(35, 48, 36, .08);\n}\n.pf-site-card:disabled { opacity: .55; cursor: default; }\n.pf-site-card.is-survey { background: #fbf8f0; }\n.pf-site-card-top { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--pf-muted); }\n.pf-lib-card-status { font-size: 10.5px; }\n.pf-lib-kind { font-size: 10.5px; color: var(--pf-muted); }\n.pf-site-card-title {\n  font-family: var(--pf-serif);\n  font-size: 14px;\n  line-height: 1.45;\n  color: var(--pf-ink);\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.pf-site-card-meta { font-size: 11.5px; color: var(--pf-muted); }\n.pf-site-card-open {\n  position: absolute;\n  right: 12px;\n  bottom: 10px;\n  display: inline-flex;\n  color: var(--pf-muted);\n  opacity: 0;\n  transform: translateX(-4px);\n  transition: opacity .14s ease, transform .14s ease;\n}\n.pf-site-card:hover .pf-site-card-open { opacity: 1; transform: none; }\n@media (max-width: 860px) {\n  .pf-site-hero { flex-direction: column; }\n  .pf-site-hero-side { width: auto; border-left: 0; padding-left: 0; border-top: 1px dashed var(--pf-border-strong); padding-top: 16px; }\n}\n\n/* —— 森林页（web 树移植）剩余细节 —— */\n.pf-fkicker { font-size: 10.5px; letter-spacing: 0.08em; color: var(--pf-muted); text-transform: uppercase; }\n.pf-fbadge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 10.5px; color: var(--pf-accent-ink); background: var(--pf-accent-soft); }\n.pf-fchild { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 6px 0; border: 0; border-bottom: 1px dashed var(--pf-border); background: transparent; color: var(--pf-ink); font-size: 12.5px; text-align: left; cursor: pointer; }\n.pf-fchild:hover { color: var(--pf-accent); }\n.pf-fchild span { font-size: 10.5px; color: var(--pf-muted); }\n.pf-zoom-val { min-width: 40px; text-align: center; font-size: 11.5px; color: var(--pf-muted); font-variant-numeric: tabular-nums; }\n.pf-hidden { display: none; }\n\n.pf-fdetail-head h3 { margin: 0 26px 8px 0; font: 600 17px/1.35 var(--pf-serif); color: var(--pf-ink); }\n.pf-frelated-title { margin: 0 0 8px; font: 600 12px/1.4 var(--pf-sans); color: var(--pf-faint); letter-spacing: 0.04em; }\n\n/* ── Library toolbar refinements v2 ───────────────────────────── */\n.pf-search-field,\n.pf-search-head .pf-search-field,\n.pf-rail-search {\n  border-color: var(--pf-input-border, #d7d0bc);\n  background: var(--pf-input-bg, #e9e2ce);\n}\n.pf-search-field:focus-within,\n.pf-search-head .pf-search-field:focus-within {\n  border-color: var(--pf-accent);\n  box-shadow: 0 0 0 3px var(--pf-accent-wash), inset 0 1px 2px rgba(31, 45, 33, 0.05);\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  padding: 5px 12px;\n  border: 0;\n  border-radius: 999px;\n  color: var(--pf-muted);\n  background: transparent;\n  font-size: 12.5px;\n  cursor: pointer;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip:hover {\n  color: var(--pf-ink);\n  background: #fffdf8;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip.is-active,\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip.is-active:hover {\n  color: #fffdf8;\n  background: #24543e;\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.18);\n  font-weight: 500;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip em {\n  margin-left: 1px;\n  color: var(--pf-faint);\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  font-style: normal;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip.is-active em {\n  color: rgba(255, 253, 248, 0.68);\n}\n.pf-sort-btn {\n  font-size: 12.5px;\n}\n.pf-sort-label {\n  font-size: 11.5px;\n  letter-spacing: 0.06em;\n}\n.pf-sort-btn strong {\n  font-size: 12.5px;\n}\n.pf-sort-option {\n  padding: 7px 9px;\n  font-size: 11.5px;\n}\n.pf-sort-menu {\n  width: 152px;\n}\n.pf-lib-count {\n  font-size: 11.5px;\n  letter-spacing: 0.01em;\n}\n\n/* ── 字体与形状规则 v3（分档见文件顶部注释） ─────────────────── */\n:root {\n  --pf-fs-micro: 10.5px;   /* 等宽标签、计数角标、kbd */\n  --pf-fs-meta: 11.5px;    /* 次级元信息、作者、状态 */\n  --pf-fs-ui: 12.5px;      /* 控件、选项、chip、表格 */\n  --pf-fs-body: 13px;      /* 正文小号、导航、列表 */\n  --pf-fs-body-lg: 14px;   /* 正文 */\n  --pf-fs-title: 15.5px;   /* 卡片/面板标题 */\n  --pf-fs-paper: 17px;     /* 论文标题 */\n}\n.pf-rail-item {\n  border: 1px solid transparent;\n}\n.pf-rail-item.is-active,\n.pf-rail-item[aria-current=\"page\"] {\n  color: var(--pf-accent-strong);\n  background: #eaf0e8;\n  border-color: color-mix(in srgb, var(--pf-accent) 42%, transparent);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.08);\n}\n.pf-rail-item.is-active::before {\n  display: none;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  padding: 6px 15px;\n  font-size: var(--pf-fs-ui);\n}\n.pf-lib-toolbar .pf-lib-filters {\n  padding: 4px 5px;\n  gap: 3px;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip em {\n  font-size: var(--pf-fs-micro);\n}\n.pf-sort {\n  margin-left: auto;\n  margin-right: 2px;\n}\n.pf-lib-toolbar .pf-lib-count {\n  margin-left: 0;\n  padding-left: 2px;\n  font-size: var(--pf-fs-meta);\n  letter-spacing: 0.01em;\n}\n.pf-sort-label {\n  font-size: var(--pf-fs-meta);\n  letter-spacing: 0.04em;\n}\n.pf-sort-btn,\n.pf-sort-btn strong,\n.pf-sort-option {\n  font-size: var(--pf-fs-ui);\n}\n.pf-sort-option {\n  padding: 7px 10px;\n}\n.pf-lib-card-title {\n  font-size: var(--pf-fs-paper);\n}\n.pf-lib-card-summary,\n.pf-lib-row-sub,\n.pf-dash-row-sub {\n  font-size: var(--pf-fs-body);\n}\n.pf-lib-table {\n  font-size: var(--pf-fs-ui);\n}\n.pf-lib-table th {\n  font-size: var(--pf-fs-micro);\n}\n.pf-eyebrow,\n.pf-rail-hint,\n.pf-rail-brand div span,\n.pf-current-kicker,\n.pf-paper-kicker {\n  font-size: var(--pf-fs-micro);\n}\n\n/* ── 工具栏 v4：筛选组拉满、底色与投影 ───────────────────────── */\n.pf-lib-toolbar {\n  gap: 16px;\n  border-color: #e3ddcb;\n  background: #f2efe6;\n  box-shadow:\n    0 2px 4px rgba(31, 45, 33, 0.07),\n    0 22px 44px -16px rgba(31, 45, 33, 0.36);\n}\n.pf-lib-search {\n  margin-right: 4px;\n}\n.pf-lib-toolbar .pf-lib-filters {\n  flex: 1 1 auto;\n  min-width: 0;\n  justify-content: flex-start;\n}\n\n/* ── 工具栏 v5：灰底减淡、筛选均分 ──────────────────────────── */\n.pf-lib-toolbar {\n  background: #f6f3ea;\n  border-color: #e6e0cf;\n}\n.pf-lib-toolbar .pf-lib-filters {\n  justify-content: space-between;\n  padding: 4px 6px;\n  margin-right: 10px;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  flex: 1 1 0;\n  justify-content: center;\n  padding: 6px 12px;\n  font-size: 13px;\n}\n\n/* ── 工具栏 v6：右侧留白、字距与字号 ─────────────────────────── */\n.pf-lib-toolbar .pf-lib-filters {\n  margin-right: 22px;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  font-size: 14px;\n  letter-spacing: 0.03em;\n}\n\n/* ── 工具栏 v7：字距、排序字体统一 ───────────────────────────── */\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  font-size: 14px;\n  letter-spacing: 0.05em;\n}\n.pf-sort-btn,\n.pf-sort-btn strong,\n.pf-sort .pf-sort-menu .pf-sort-option {\n  font-size: 13px;\n}\n.pf-sort-label {\n  font-size: 12px;\n  letter-spacing: 0.04em;\n}\n\n/* ── 工具栏 v8：精确间距与字号 ──────────────────────────────── */\n.pf-lib-toolbar .pf-lib-filters {\n  margin-right: 29px;\n}\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  font-size: 15.5px;\n}\n\n/* ── 工具栏 v9：15px 筛选字号 + 自适应换行 ───────────────────── */\n.pf-lib-toolbar .pf-lib-filters .pf-filter-chip {\n  font-size: 15px;\n}\n.pf-lib-toolbar.is-stacked {\n  gap: 10px 14px;\n}\n.pf-lib-toolbar.is-stacked .pf-lib-search {\n  order: 1;\n  flex: 1 1 240px;\n  max-width: none;\n  margin-right: 0;\n}\n.pf-lib-toolbar.is-stacked .pf-sort {\n  order: 2;\n  margin-left: auto;\n  margin-right: 0;\n}\n.pf-lib-toolbar.is-stacked .pf-lib-count {\n  order: 3;\n  margin-left: 0;\n}\n.pf-lib-toolbar.is-stacked .pf-lib-filters {\n  order: 4;\n  flex: 1 1 100%;\n  margin: 2px 0 0;\n  justify-content: center;\n}\n\n/* ── 工具栏 v10：换行后筛选组按内容居中 ─────────────────────── */\n.pf-lib-toolbar.is-stacked .pf-lib-filters {\n  flex: 0 0 auto;\n  width: max-content;\n  max-width: 100%;\n  margin: 2px auto 0;\n  justify-content: center;\n}\n.pf-lib-toolbar.is-stacked .pf-lib-filters .pf-filter-chip {\n  flex: 0 0 auto;\n  padding: 6px 22px;\n}\n\n/* ── 主按钮文字强制白色（宿主全局 button 颜色会覆盖） ───────── */\n.pf-btn.pf-btn-primary,\n.pf-btn.pf-btn-primary .pf-btn-label,\n.pf-btn.pf-btn-primary svg {\n  color: #fffdf8 !important;\n}\n.pf-btn.pf-btn-primary:hover:not(:disabled) {\n  color: #fffdf8 !important;\n}\n.pf-btn.pf-btn-primary:disabled {\n  color: #fffdf8 !important;\n}\n\n/* ── 概览小卡片按钮：15px、加大内边距、灰色描边 ─────────────── */\n.pf-mini-paper-actions {\n  gap: 10px;\n  margin-top: 12px;\n}\n.pf-mini-paper-actions .pf-btn {\n  min-height: 38px;\n  padding: 0 18px;\n  border-radius: 10px;\n  gap: 8px;\n  font-size: 15px;\n}\n.pf-mini-paper-actions .pf-btn-secondary {\n  border-color: #d5cdb8;\n  background: #fffdf8;\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.05);\n}\n.pf-mini-paper-actions .pf-btn-secondary:hover:not(:disabled) {\n  border-color: #c4baa0;\n  background: #f4f0e4;\n}\n\n/* ── 左栏选中项：黑色描边改灰 ──────────────────────────────── */\n.pf-rail-item.is-active,\n.pf-rail-item[aria-current=\"page\"] {\n  border-color: #d6d1c3;\n  background: #eef3ec;\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.06);\n}\n.pf-rail-item.is-active:hover,\n.pf-rail-item[aria-current=\"page\"]:hover {\n  border-color: #c9c3b2;\n}\n\n/* ── 搜索弹层：提示行移到搜索框下方 ─────────────────────────── */\n.pf-search-head {\n  display: block;\n}\n.pf-search-head-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.pf-search-head .pf-search-tip {\n  margin: 9px 2px 0 6px;\n}\n.pf-search-idle {\n  padding: 16px 8px 16px;\n}\n\n/* ── LaTeX 公式排版（tex.js 输出）───────────────────────────── */\n.pf-math-block {\n  margin: 18px 0;\n  padding: 6px 2px 10px;\n  overflow-x: auto;\n  text-align: center;\n}\n.pf-math-inline {\n  display: inline-block;\n  max-width: 100%;\n  vertical-align: -0.12em;\n}\n.tex {\n  font-family: \"Cambria Math\", \"STIX Two Math\", \"Latin Modern Math\", \"Times New Roman\", serif;\n  font-size: 1.02em;\n  line-height: 1.35;\n  color: var(--pf-ink, #1f2d21);\n  font-variant-ligatures: none;\n}\n.tex-display {\n  display: inline-block;\n  white-space: nowrap;\n}\n.tex-inline {\n  display: inline-block;\n  white-space: nowrap;\n}\n.tex-mi {\n  font-style: italic;\n  padding-right: 0.02em;\n}\n.tex-mn {\n  font-style: normal;\n}\n.tex-func {\n  font-style: normal;\n  margin: 0 0.08em 0 0.12em;\n}\n.tex-text,\n.tex-upright,\n.tex-bb {\n  font-style: normal;\n}\n.tex-upright .tex-mi,\n.tex-bb .tex-mi,\n.tex-text .tex-mi {\n  font-style: normal;\n}\n.tex-bold {\n  font-weight: 700;\n}\n.tex-bold .tex-mi {\n  font-style: italic;\n  font-weight: 700;\n}\n.tex-cal {\n  font-style: italic;\n  font-family: \"STIX Two Math\", \"Cambria Math\", \"Segoe Script\", serif;\n}\n.tex-space {\n  display: inline-block;\n  vertical-align: middle;\n}\n.tex-scripts {\n  display: inline-grid;\n  grid-template-columns: auto auto;\n  grid-template-rows: auto auto;\n  align-items: center;\n  justify-items: start;\n  vertical-align: middle;\n  margin-right: 0.04em;\n}\n.tex-scripts > .tex-base {\n  grid-row: 1 / span 2;\n  grid-column: 1;\n}\n.tex-sup {\n  grid-row: 1;\n  grid-column: 2;\n  align-self: end;\n  font-size: 0.72em;\n  line-height: 1;\n  padding-left: 1px;\n}\n.tex-sub {\n  grid-row: 2;\n  grid-column: 2;\n  align-self: start;\n  font-size: 0.72em;\n  line-height: 1;\n  padding-left: 1px;\n}\n.tex-frac {\n  display: inline-flex;\n  flex-direction: column;\n  align-items: stretch;\n  text-align: center;\n  vertical-align: middle;\n  margin: 0 0.18em;\n  font-size: 0.96em;\n}\n.tex-frac > .tex-num {\n  padding: 0 0.35em 0.08em;\n  border-bottom: 1px solid currentColor;\n  line-height: 1.2;\n}\n.tex-frac > .tex-den {\n  padding: 0.08em 0.35em 0;\n  line-height: 1.2;\n}\n.tex-binoms {\n  display: inline-flex;\n  align-items: center;\n}\n.tex-sqrt {\n  display: inline-flex;\n  align-items: flex-start;\n  vertical-align: middle;\n  white-space: nowrap;\n}\n.tex-radical {\n  font-size: 1.28em;\n  line-height: 1;\n  transform: scaleY(1.2);\n  transform-origin: bottom left;\n}\n.tex-radicand {\n  border-top: 1px solid currentColor;\n  padding: 2px 5px 1px 3px;\n  margin-top: 0.14em;\n}\n.tex-root-index {\n  font-size: 0.62em;\n  line-height: 1;\n  margin-right: -0.5em;\n  align-self: flex-start;\n  padding-top: 0.1em;\n}\n.tex-bigop {\n  display: inline-flex;\n  flex-direction: column;\n  align-items: center;\n  vertical-align: middle;\n  margin: 0 0.16em;\n  line-height: 1;\n}\n.tex-bigop > .tex-op-glyph {\n  font-size: 1.5em;\n  line-height: 1;\n}\n.tex-bigop > .tex-lim-sup,\n.tex-bigop > .tex-lim-sub {\n  font-size: 0.62em;\n  line-height: 1.05;\n}\n.tex-bigop-inline .tex-sub,\n.tex-bigop-inline .tex-sup {\n  font-size: 0.7em;\n  vertical-align: baseline;\n  position: relative;\n}\n.tex-bigop-inline .tex-sub {\n  top: 0.35em;\n}\n.tex-bigop-inline .tex-sup {\n  top: -0.45em;\n}\n.tex-delim {\n  font-size: 1.08em;\n  line-height: 1;\n}\n.tex-delim.is-big {\n  font-size: 1.6em;\n}\n.tex-array {\n  border-collapse: collapse;\n  display: inline-table;\n  vertical-align: middle;\n  margin: 0 0.1em;\n}\n.tex-array td {\n  padding: 1px 5px;\n  vertical-align: middle;\n  line-height: 1.35;\n}\n.tex-cases {\n  display: inline-flex;\n  align-items: center;\n  vertical-align: middle;\n}\n.tex-cases > .tex-lbrace {\n  font-size: 2.3em;\n  line-height: 0.9;\n  font-weight: 200;\n  margin-right: 2px;\n}\n.tex-paren {\n  font-size: 1.5em;\n  line-height: 1;\n  align-self: stretch;\n  display: inline-flex;\n  align-items: center;\n}\n.tex-accent {\n  position: relative;\n  display: inline-block;\n  padding-top: 0.35em;\n}\n.tex-accent > .tex-accent-mark {\n  position: absolute;\n  top: -0.02em;\n  left: 50%;\n  transform: translateX(-50%);\n  font-size: 0.86em;\n  line-height: 1;\n}\n.tex-accent.is-vec > .tex-accent-mark {\n  top: -0.1em;\n  font-size: 0.7em;\n}\n.tex-accent.is-underline > .tex-accent-mark {\n  display: none;\n}\n.tex-accent.is-underline > .tex-accent-body {\n  border-bottom: 1px solid currentColor;\n}\n.tex-fallback {\n  font-family: var(--pf-mono, monospace);\n  font-size: 0.9em;\n}\n\n.pf-math-block .tex-display {\n  font-size: 1.06em;\n}\n.tex-radical {\n  font-size: 1.4em;\n  transform: scaleY(1.32);\n}\n.tex-cases > .tex-array td {\n  padding: 2px 8px;\n}\n\n.tex-underbrace {\n  display: inline-flex;\n  flex-direction: column;\n  align-items: center;\n  vertical-align: middle;\n  line-height: 1;\n}\n.tex-underbrace > .tex-brace-body {\n  line-height: 1.35;\n}\n.tex-underbrace > .tex-brace-mark {\n  font-size: 0.9em;\n  line-height: 0.8;\n  color: currentColor;\n}\n.tex-underbrace > .tex-brace-label {\n  font-size: 0.7em;\n  line-height: 1.1;\n  margin-top: 1px;\n}\n.tex-underbrace.is-over > .tex-brace-label {\n  margin: 0 0 1px;\n}\n.pf-math-block {\n  position: relative;\n}\n.pf-math-block > .tex > .tex-tag {\n  position: absolute;\n  right: 4px;\n  top: 50%;\n  transform: translateY(-50%);\n  font-size: 0.85em;\n  color: var(--pf-muted, #6c7a6d);\n}\n\n/* ── 论文记录页当前卡片按钮：15px、大内边距、灰描边 ─────────── */\n.pf-current-actions {\n  gap: 12px;\n  margin-top: 16px;\n}\n.pf-current-actions .pf-btn {\n  min-height: 40px;\n  padding: 0 20px;\n  border-radius: 11px;\n  gap: 8px;\n  font-size: 15px;\n}\n.pf-current-actions .pf-btn-secondary {\n  border-color: #d5cdb8;\n  background: #fffdf8;\n  color: var(--pf-ink);\n  box-shadow: 0 1px 2px rgba(31, 45, 33, 0.05);\n}\n.pf-current-actions .pf-btn-secondary:hover:not(:disabled) {\n  border-color: #c4baa0;\n  background: #f4f0e4;\n}\n.pf-current-actions .pf-btn-ghost {\n  color: var(--pf-ink-2);\n}\n.pf-current-actions .pf-btn-ghost:hover:not(:disabled) {\n  color: var(--pf-accent-strong);\n  background: var(--pf-accent-wash);\n}\n\n/* ── 节点详情面板（参考原 web 版）────────────────────────────── */\n.pf-fdetail {\n  width: min(440px, 94%);\n  padding: 0;\n  overflow: hidden;\n  background: #fffdf8;\n}\n.pf-fdwrap {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n}\n.pf-fdhead {\n  flex: none;\n  padding: 20px 20px 14px;\n  border-bottom: 1px solid #e7e3d6;\n  background: linear-gradient(180deg, #fffdf8, #fdfbf4);\n}\n.pf-fdkicker {\n  margin: 0 26px 6px 0;\n  font: 500 10px/1.4 var(--pf-sans);\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--pf-faint);\n}\n.pf-fdtitle {\n  margin: 0 26px 10px 0;\n  font: 600 20px/1.32 var(--pf-serif);\n  color: var(--pf-ink);\n}\n.pf-fdbadges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-bottom: 12px;\n}\n.pf-fdbadge {\n  display: inline-flex;\n  align-items: center;\n  height: 22px;\n  padding: 0 9px;\n  border-radius: 999px;\n  border: 1px solid #e2ddcd;\n  background: #fbf8ef;\n  color: var(--pf-muted);\n  font: 500 11px/1 var(--pf-sans);\n}\n.pf-fdbadge.is-concept,\n.pf-fdbadge.is-ok {\n  color: #2f6b46;\n  border-color: #bfdcc9;\n  background: #f0f8f2;\n}\n.pf-fdbadge.is-skeleton {\n  color: #8a6d33;\n  border-color: #e4d7b4;\n  background: #fbf5e6;\n}\n.pf-fdbadge.is-warn {\n  color: #8a6d33;\n  border-color: #e6d3a4;\n  background: #fdf7e7;\n}\n.pf-fdsummary {\n  margin: 0;\n  padding: 10px 12px;\n  border: 1px solid #eae4d3;\n  border-left: 3px solid var(--pf-accent);\n  border-radius: 0 8px 8px 0;\n  background: #f7f4ea;\n  color: var(--pf-ink-2);\n  font: 600 13px/1.7 var(--pf-sans);\n}\n.pf-fdbody {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  padding: 16px 20px 26px;\n}\n.pf-fdsec { margin-bottom: 20px; }\n.pf-fdsec-title {\n  margin: 0 0 8px;\n  padding-bottom: 6px;\n  border-bottom: 1px solid #e7e3d6;\n  font: 600 13.5px/1.4 var(--pf-sans);\n  color: var(--pf-ink);\n}\n.pf-fdsec-body { font-size: 13px; line-height: 1.8; color: var(--pf-ink-2); }\n.pf-fdsec-body p { margin: 8px 0; }\n.pf-fdsec-body h1,\n.pf-fdsec-body h2,\n.pf-fdsec-body h3,\n.pf-fdsec-body h4 {\n  margin: 12px 0 6px;\n  font: 600 13px/1.5 var(--pf-sans);\n  color: var(--pf-ink);\n}\n.pf-fdsec-body ul,\n.pf-fdsec-body ol { margin: 8px 0 8px 20px; }\n.pf-fdsec-body li { margin: 4px 0; }\n.pf-fdsec-body .pf-math-block { margin: 10px 0; padding: 2px 0 6px; }\n.pf-fdsec-body blockquote {\n  margin: 8px 0;\n  padding: 8px 12px;\n  border-left: 3px solid #e2dcc9;\n  border-radius: 0 6px 6px 0;\n  background: #faf8f0;\n  color: var(--pf-muted);\n}\n.pf-fdpanel {\n  margin-top: 18px;\n  padding: 14px 14px 12px;\n  border: 1px solid #e7e3d6;\n  border-radius: 10px;\n  background: #fbf9f1;\n}\n.pf-fdpanel-title {\n  margin: 0 0 10px;\n  font: 600 11.5px/1.4 var(--pf-sans);\n  letter-spacing: 0.05em;\n  color: var(--pf-faint);\n}\n.pf-fdchips { display: flex; flex-wrap: wrap; gap: 8px; }\n.pf-fdchip {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  padding: 5px 12px;\n  border: 1px solid #ddd6c2;\n  border-radius: 999px;\n  background: #fffdf8;\n  color: var(--pf-ink-2);\n  font: 500 12px/1.3 var(--pf-sans);\n  cursor: pointer;\n}\n.pf-fdchip:hover { border-color: var(--pf-accent); color: var(--pf-accent-strong); }\n.pf-fdchip-dot {\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: #8aa894;\n}\n.pf-fdchildren { display: flex; flex-direction: column; gap: 6px; }\n.pf-fdchild {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 8px 10px;\n  border: 1px solid #e5dfcd;\n  border-radius: 8px;\n  background: #fffdf8;\n  text-align: left;\n  cursor: pointer;\n}\n.pf-fdchild:hover { border-color: #c9bfa4; background: #f6f1e3; }\n.pf-fdchild-main { flex: 1; font: 500 12.5px/1.4 var(--pf-sans); color: var(--pf-ink); }\n.pf-fdchild-tag { font-size: 10.5px; color: var(--pf-faint); }\n.pf-fdchild-arrow { color: #b3ab93; font-size: 14px; }\n.pf-fdcite { margin-bottom: 10px; }\n.pf-fdcite:last-child { margin-bottom: 0; }\n.pf-fdcite-title { font: 600 12px/1.4 var(--pf-sans); color: var(--pf-accent-strong); }\n.pf-fdcite-quote {\n  margin: 4px 0 0;\n  padding: 6px 10px;\n  border-left: 2px solid #ddd3b8;\n  background: #fffef8;\n  color: var(--pf-muted);\n  font-size: 12.5px;\n  font-style: italic;\n  line-height: 1.7;\n}\n.pf-fdmeta {\n  margin-top: 18px;\n  padding-top: 10px;\n  border-top: 1px dashed #e7e3d6;\n  color: var(--pf-faint);\n  font-size: 10.5px;\n}\n.pf-fdmeta code {\n  font-family: var(--pf-mono);\n  font-size: 10.5px;\n  word-break: break-all;\n}\n@media (max-width: 720px) {\n  .pf-fdetail { width: 100%; }\n  .pf-current-actions { flex-wrap: wrap; }\n}\n\n/* ---------- plugin settings section ---------- */\n.pf-settings-page {\n  width: 100%;\n  max-width: 960px;\n  box-sizing: border-box;\n}\n.pf-settings-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 20px;\n  padding: 2px 0 16px;\n  border-bottom: 1px solid var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.24));\n}\n.pf-settings-head-copy {\n  min-width: 0;\n}\n.pf-settings-title {\n  margin: 0;\n  font-size: 18px;\n  line-height: 1.35;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n  color: var(--dsw-alias-label-primary, inherit);\n}\n.pf-settings-lede {\n  margin: 3px 0 0;\n  font-size: 12px;\n  line-height: 1.5;\n  color: var(--dsw-alias-label-secondary, inherit);\n}\n.pf-settings-emblem {\n  flex: 0 0 auto;\n  display: block;\n  width: 46px;\n  height: 46px;\n  border-radius: 50%;\n  overflow: hidden;\n  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));\n  user-select: none;\n}\n.pf-settings-emblem > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n.pf-settings-card {\n  margin-top: 18px;\n  padding: 18px 20px;\n  border: 1px solid var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.24));\n  border-radius: 14px;\n  background: var(--dsw-alias-fill-subtle, rgba(127, 127, 127, 0.055));\n  box-sizing: border-box;\n}\n.pf-settings-card-title {\n  margin: 0;\n  font-size: 14px;\n  line-height: 1.4;\n  font-weight: 600;\n  color: var(--dsw-alias-label-primary, inherit);\n}\n.pf-settings-card-intro {\n  margin: 6px 0 0;\n  font-size: 12px;\n  line-height: 1.6;\n  color: var(--dsw-alias-label-secondary, inherit);\n}\n.pf-settings-steps {\n  list-style: none;\n  margin: 14px 0 0;\n  padding: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.pf-settings-step {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n}\n.pf-settings-step-num {\n  flex: 0 0 auto;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 20px;\n  height: 20px;\n  margin-top: 1px;\n  border-radius: 50%;\n  background: var(--dsw-alias-fill-tsp-secondary, rgba(127, 127, 127, 0.12));\n  color: var(--dsw-alias-label-primary, inherit);\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1;\n}\n.pf-settings-step-copy {\n  min-width: 0;\n}\n.pf-settings-step-title {\n  display: block;\n  font-size: 12px;\n  line-height: 1.5;\n  font-weight: 600;\n  color: var(--dsw-alias-label-primary, inherit);\n}\n.pf-settings-step-text {\n  margin: 2px 0 0;\n  font-size: 12px;\n  line-height: 1.6;\n  color: var(--dsw-alias-label-secondary, inherit);\n}\n.pf-settings-note {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  margin: 12px 0 0;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.24));\n  border-radius: 10px;\n  background: var(--dsw-alias-fill-subtle, rgba(127, 127, 127, 0.055));\n  box-sizing: border-box;\n  font-size: 11px;\n  line-height: 1.55;\n  color: var(--dsw-alias-label-secondary, inherit);\n}\n.pf-settings-note-mark {\n  flex: 0 0 auto;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 14px;\n  height: 14px;\n  margin-top: 1px;\n  border-radius: 50%;\n  background: var(--dsw-alias-fill-tsp-secondary, rgba(127, 127, 127, 0.12));\n  color: var(--dsw-alias-label-secondary, inherit);\n  font-size: 9px;\n  font-weight: 700;\n  line-height: 1;\n}\n.pf-settings-note-text {\n  margin: 0;\n}\n@media (max-width: 720px) {\n  .pf-settings-header { gap: 14px; }\n  .pf-settings-title { font-size: 17px; }\n  .pf-settings-emblem { width: 40px; height: 40px; }\n  .pf-settings-card { padding: 14px 16px; }\n}\n";
 
 const __default_React = __interop(__require("react"));
 const React = __default_React.default ?? __default_React;
@@ -17,6 +17,8 @@ const { ForestPage } = __require("src/client/forest.js");
 const { GraphPage } = __require("src/client/graph-page.js");
 const { ReaderPage } = __require("src/client/reader.js");
 const { ConceptDrawer, Rail, SearchOverlay, SettingsDrawer, SetupView, Splash, Topbar } = __require("src/client/chrome.js");
+const { resolveRailTarget } = __require("src/client/nav.js");
+const { ErrorBoundary } = __require("src/client/error-boundary.js");
 
 const h = React.createElement;
 const { useCallback, useEffect, useRef, useState } = React;
@@ -25,6 +27,7 @@ const PANEL_ID = "paper-forest";
 const PREFS_KEY = "dsh-paper-forest:prefs";
 const RECENT_KEY = "dsh-paper-forest:recent";
 const RECENT_LIMIT = 12;
+const EMBLEM_URL = "/paper-forest/api/asset/emblem";
 
 function readPrefs() {
   try {
@@ -92,12 +95,14 @@ function sanitizeLibraryFilters(value) {
   };
 }
 
-function PaperForestPanel() {
+function PaperForestPanelInner() {
   const prefs = useRef(readPrefs());
-  const [boot, setBoot] = useState({ loading: true, settings: null, overview: null, error: "" });
+  const [boot, setBoot] = useState({ loading: true, settings: null, overview: null, writingOverview: null, writingError: "", error: "" });
   const [bootError, setBootError] = useState("");
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState("overview");
+  const [area, setArea] = useState("library");
+  const [conceptArea, setConceptArea] = useState("library");
   const [forestId, setForestId] = useState("");
   const [treeId, setTreeId] = useState("");
   const [nodeId, setNodeId] = useState("");
@@ -123,17 +128,34 @@ function PaperForestPanel() {
     try {
       const settings = await api("/settings");
       if (!settings.configured) {
-        setBoot({ loading: false, settings, overview: null, error: "" });
+        setBoot({ loading: false, settings, overview: null, writingOverview: null, writingError: "", error: "" });
         setBootError("");
         return;
       }
-      const overview = await api("/overview", { allowNotOk: true });
+      const [overview, writingOverview] = await Promise.all([
+        api("/overview", { allowNotOk: true }),
+        api("/overview", { area: "writing", allowNotOk: true }).catch(() => null),
+      ]);
       if (overview?.ok === false) {
-        setBoot({ loading: false, settings, overview: null, error: overview.reason || "论文库索引失败" });
+        setBoot({
+          loading: false,
+          settings,
+          overview: null,
+          writingOverview: writingOverview?.ok === false ? null : writingOverview ?? null,
+          writingError: writingOverview?.ok === false ? writingOverview.reason || "" : "",
+          error: overview.reason || "论文库索引失败",
+        });
         setBootError(overview.reason || "");
         return;
       }
-      setBoot({ loading: false, settings, overview, error: "" });
+      setBoot({
+        loading: false,
+        settings,
+        overview,
+        writingOverview: writingOverview?.ok === false ? null : writingOverview ?? null,
+        writingError: writingOverview?.ok === false ? writingOverview.reason || "" : "",
+        error: "",
+      });
       setBootError("");
       const forests = overview?.forests ?? [];
       const savedForest = prefs.current.forestId;
@@ -182,8 +204,18 @@ function PaperForestPanel() {
 
   const settings = boot.settings;
   const overview = boot.overview;
-  const papers = overview?.forests ?? [];
+  const writingOverview = boot.writingOverview;
+  const libraryPapers = overview?.forests ?? [];
+  const writingPapers = writingOverview?.forests ?? [];
+  const activeOverview = area === "writing" ? writingOverview : overview;
+  const papers = area === "writing" ? writingPapers : libraryPapers;
   const currentPaper = papers.find((paper) => paper.id === forestId);
+
+  const pickForestFor = (areaName, currentId) => {
+    const list = areaName === "writing" ? writingPapers : libraryPapers;
+    if (list.some((paper) => paper.id === currentId)) return currentId;
+    return list[0]?.id || "";
+  };
 
   const recordRecent = useCallback((id) => {
     if (!id) return;
@@ -207,9 +239,18 @@ function PaperForestPanel() {
   const refresh = async () => {
     setBusy(true);
     try {
-      const next = await api("/refresh", { method: "POST", timeout: 120000 });
-      setBoot((current) => ({ ...current, overview: next, error: "" }));
-      const forests = next?.forests ?? [];
+      const [next, nextWriting] = await Promise.all([
+        api("/refresh", { method: "POST", timeout: 120000 }),
+        api("/refresh", { method: "POST", timeout: 120000, area: "writing" }).catch(() => null),
+      ]);
+      setBoot((current) => ({
+        ...current,
+        overview: next,
+        writingOverview: nextWriting?.ok === false ? null : nextWriting ?? current.writingOverview,
+        writingError: nextWriting?.ok === false ? nextWriting.reason || "" : current.writingError,
+        error: "",
+      }));
+      const forests = area === "writing" ? nextWriting?.forests ?? [] : next?.forests ?? [];
       setForestId((current) => (forests.some((paper) => paper.id === current) ? current : forests[0]?.id || ""));
       push("索引已刷新", "success");
     } catch (error) {
@@ -223,8 +264,19 @@ function PaperForestPanel() {
     setBusy(true);
     try {
       await api("/settings", { json: { libraryRoot: path } });
-      const [nextSettings, nextOverview] = await Promise.all([api("/settings"), api("/overview")]);
-      setBoot({ loading: false, settings: nextSettings, overview: nextOverview, error: "" });
+      const [nextSettings, nextOverview, nextWriting] = await Promise.all([
+        api("/settings"),
+        api("/overview"),
+        api("/overview", { area: "writing", allowNotOk: true }).catch(() => null),
+      ]);
+      setBoot({
+        loading: false,
+        settings: nextSettings,
+        overview: nextOverview,
+        writingOverview: nextWriting?.ok === false ? null : nextWriting ?? null,
+        writingError: nextWriting?.ok === false ? nextWriting.reason || "" : "",
+        error: "",
+      });
       const forests = nextOverview?.forests ?? [];
       if (!forests.some((paper) => paper.id === forestId)) setForestId(forests[0]?.id || "");
       push("论文库已更新", "success");
@@ -238,7 +290,7 @@ function PaperForestPanel() {
   const validate = async (fix) => {
     setBusy(true);
     try {
-      const result = await api("/validate", { json: { fix } });
+      const result = await api("/validate", { json: { fix, area: area === "writing" ? "writing" : "library" } });
       setValidation(result);
       setSettingsOpen(true);
       push(result.ok ? "校验通过" : "校验发现需要处理的问题", result.ok ? "success" : "error");
@@ -281,8 +333,31 @@ function PaperForestPanel() {
     setView("reader");
   };
 
-  const openLibrary = () => setView("library");
-  const openPapers = () => setView("papers");
+  const openLibrary = () => {
+    setArea("library");
+    setForestId((current) => pickForestFor("library", current));
+    setView("library");
+  };
+  const openWriting = () => {
+    setArea("writing");
+    setForestId((current) => pickForestFor("writing", current));
+    setView("writing");
+  };
+  const openPapers = () => {
+    setArea("library");
+    setForestId((current) => pickForestFor("library", current));
+    setView("papers");
+  };
+  const openHome = () => {
+    setArea("library");
+    setForestId((current) => pickForestFor("library", current));
+    setView("overview");
+  };
+  const openConcept = (id, areaName = area) => {
+    if (!id) return;
+    setConceptId(id);
+    setConceptArea(areaName === "writing" ? "writing" : "library");
+  };
 
   const changeLibraryView = (next) => {
     if (!LIBRARY_VIEWS.includes(next)) return;
@@ -297,24 +372,25 @@ function PaperForestPanel() {
   };
 
   const navigate = (id) => {
-    if (id === "papers") openPapers();
-    else if (id === "library" || id === "forest") openLibrary();
-    else if (id === "graph") openGraph("");
-    else if (id === "reader") {
-      if (papers.length) openReader(forestId || papers[0]?.id);
-      else {
-        push("论文库里还没有论文", "info");
-        openLibrary();
-      }
-    }
-    else setView("overview");
+    const target = resolveRailTarget(id, { papers, forestId, area });
+    if (target.notice) push(target.notice, "info");
+    if (target.view === "forest" && target.paperId) {
+      if (view === "forest" && forestId === target.paperId) return;
+      openForest(target.paperId);
+    } else if (target.view === "reader" && target.paperId) {
+      openReader(target.paperId);
+    } else if (target.view === "library") openLibrary();
+    else if (target.view === "writing") openWriting();
+    else if (target.view === "papers") openPapers();
+    else if (target.view === "graph") openGraph("");
+    else openHome();
   };
 
   const navigateSearch = (result) => {
     if (result.type === "paper") openForest(result.forestId || result.id);
     else if (result.type === "tree") openForest(result.forestId, result.treeId);
     else if (result.type === "node") openForest(result.forestId, result.treeId, result.nodeId);
-    else if (result.type === "concept") setConceptId(result.conceptId || result.id);
+    else if (result.type === "concept") openConcept(result.conceptId || result.id);
   };
 
   const rootRef = useRef(null);
@@ -383,44 +459,50 @@ function PaperForestPanel() {
   }
 
   const readerPaper = papers.find((paper) => paper.id === forestId) || papers[0];
+  const fallbackView = area === "writing" ? "writing" : "overview";
+  const resolvedView = view === "forest" && !forestId ? fallbackView : view === "reader" && !readerPaper ? fallbackView : view;
+  const backToArea = () => setView(area === "writing" ? "writing" : "library");
   let page = null;
-  if (view === "forest" && forestId) {
+  if (resolvedView === "forest") {
     page = h(ForestPage, {
       key: forestId,
       forestId,
       papers,
-      onOpenLibrary: () => setView("library"),
+      area,
+      onOpenLibrary: backToArea,
       initialTreeId: treeId,
       initialNodeId: nodeId,
       onSwitchPaper: (id) => openForest(id),
       onOpenReader: openReader,
       onOpenGraph: openGraph,
-      onConcept: setConceptId,
-      onBack: openLibrary,
+      onConcept: (id) => openConcept(id, area),
+      onBack: backToArea,
     });
-  } else if (view === "library") {
+  } else if (resolvedView === "library" || resolvedView === "writing") {
+    const isWriting = resolvedView === "writing";
     page = h(LibraryPage, {
-      overview,
-      papers,
+      mode: resolvedView,
+      overview: isWriting ? writingOverview : overview,
+      papers: isWriting ? writingPapers : libraryPapers,
       loading: boot.loading,
-      error: boot.error,
+      error: isWriting ? boot.writingError : boot.error,
       busy,
       viewMode: libraryView,
       onViewMode: changeLibraryView,
       filters: libraryFilters,
       onFilters: changeLibraryFilters,
       onOpenForest: (id) => openForest(id),
-      onOpenReader: openReader,
+      onOpenReader: isWriting ? undefined : openReader,
       onOpenSettings: () => setSettingsOpen(true),
       onRefresh: refresh,
-      onUpload: () => {
+      onUpload: isWriting ? undefined : () => {
         setSettingsFocus("upload");
         setSettingsOpen(true);
       },
     });
-  } else if (view === "papers") {
+  } else if (resolvedView === "papers") {
     page = h(PapersPage, {
-      papers,
+      papers: libraryPapers,
       root: overview?.root || "",
       currentId: forestId,
       recent,
@@ -435,21 +517,23 @@ function PaperForestPanel() {
         setSettingsOpen(true);
       },
     });
-  } else if (view === "graph") {
+  } else if (resolvedView === "graph") {
     page = h(GraphPage, {
       key: `${graphForest}:${graphScope}`,
       forestId: graphForest,
       forests: papers,
       initialScope: graphScope,
+      area,
       onOpenForest: (id) => openForest(id),
-      onOpenConcept: setConceptId,
+      onOpenConcept: (id) => openConcept(id, area),
       onOpenNode: openForest,
     });
-  } else if (view === "reader" && readerPaper) {
+  } else if (resolvedView === "reader" && readerPaper) {
     page = h(ReaderPage, {
       papers,
       paperId: readerPaper.id,
       lang,
+      area,
       onSelectPaper: (id) => {
         const nextPaper = papers.find((paper) => paper.id === id);
         const nextLang = nextPaper?.sources?.[lang] ? lang : nextPaper?.sources?.zh ? "zh" : nextPaper?.sources?.en ? "en" : lang;
@@ -467,7 +551,7 @@ function PaperForestPanel() {
   } else {
     page = h(OverviewPage, {
       overview,
-      papers,
+      papers: libraryPapers,
       loading: boot.loading,
       error: boot.error,
       busy,
@@ -478,7 +562,7 @@ function PaperForestPanel() {
       onOpenLibrary: openLibrary,
       onOpenPapers: openPapers,
       onOpenGraph: () => openGraph(""),
-      onOpenConcept: setConceptId,
+      onOpenConcept: (id) => openConcept(id, "library"),
       onOpenSettings: () => setSettingsOpen(true),
       onValidate: () => validate(false),
       onUpload: () => {
@@ -489,8 +573,8 @@ function PaperForestPanel() {
     });
   }
 
-  const railView = view === "forest" ? "library" : view;
-  const topbarPaper = view === "forest" || view === "reader" ? currentPaper || readerPaper : null;
+  const topbarPaper = resolvedView === "forest" || resolvedView === "reader" ? currentPaper || readerPaper : null;
+  const pageBoundaryKey = [resolvedView, area, forestId, graphForest, graphScope, conceptId].join(":");
   return h(
     "div",
     { className: "pf-root", ref: attachRoot },
@@ -498,9 +582,11 @@ function PaperForestPanel() {
       "div",
       { className: "pf-shell" },
       h(Rail, {
-        view: railView,
+        view: resolvedView,
         forestId,
         overview,
+        writingOverview,
+        area,
         onNavigate: navigate,
         onSearch: () => setSearchOpen(true),
         onSettings: () => {
@@ -513,10 +599,10 @@ function PaperForestPanel() {
         "main",
         { className: "pf-main" },
         h(Topbar, {
-          view,
+          view: resolvedView,
           paper: topbarPaper,
           busy,
-          onHome: () => setView("overview"),
+          onHome: openHome,
           onPaper: topbarPaper ? () => openForest(topbarPaper.id) : null,
           onSearch: () => setSearchOpen(true),
           onRefresh: refresh,
@@ -525,10 +611,22 @@ function PaperForestPanel() {
           setSettingsOpen(true);
         },
         }),
-        h("div", { className: ["pf-content", view === "reader" ? "is-reader" : "", view === "forest" ? "is-forest" : ""].filter(Boolean).join(" "), ref: contentRef }, page),
+        h(
+          "div",
+          { className: ["pf-content", resolvedView === "reader" ? "is-reader" : "", resolvedView === "forest" ? "is-forest" : ""].filter(Boolean).join(" "), ref: contentRef },
+          h(
+            ErrorBoundary,
+            {
+              key: pageBoundaryKey,
+              title: "这个页面暂时无法显示",
+              description: "页面渲染时遇到异常。可以重试，或从左侧切换到其他页面继续查看。",
+            },
+            page,
+          ),
+        ),
       ),
     ),
-    h(SearchOverlay, { open: searchOpen, onClose: () => setSearchOpen(false), papers, onNavigate: navigateSearch }),
+    h(SearchOverlay, { open: searchOpen, onClose: () => setSearchOpen(false), papers, area, onNavigate: navigateSearch }),
     h(SettingsDrawer, {
       open: settingsOpen,
       focus: settingsFocus,
@@ -546,29 +644,142 @@ function PaperForestPanel() {
     }),
     h(ConceptDrawer, {
       conceptId,
+      area: conceptArea,
       onClose: () => setConceptId(""),
       onOpenForest: (id) => {
         setConceptId("");
+        if (conceptArea !== area) setArea(conceptArea);
         openForest(id);
       },
       onOpenNode: (fid, tid, nid) => {
         setConceptId("");
+        if (conceptArea !== area) setArea(conceptArea);
         openForest(fid, tid, nid);
       },
-      onConcept: setConceptId,
+      onConcept: (id) => openConcept(id, conceptArea),
     }),
     h(ToastStack, { toasts, onDismiss: dismiss }),
   );
 }
 
+function PaperForestPanel() {
+  return h(
+    ErrorBoundary,
+    {
+      title: "论文森林界面遇到错误",
+      description: "界面渲染被中断，其他功能不受影响。重新加载即可恢复。",
+      resetLabel: "重新加载界面",
+      onReset: () => {
+        if (typeof window !== "undefined") window.location.reload();
+      },
+    },
+    h(PaperForestPanelInner),
+  );
+}
+
 const inject = ["slots"];
 
+function PaperForestSettingsEmblem() {
+  return h(
+    "span",
+    { className: "pf-settings-emblem", role: "img", "aria-label": "我的徽记" },
+    h("img", { src: EMBLEM_URL, alt: "", draggable: false }),
+  );
+}
+
+function GuideStep(number, title, text) {
+  return h(
+    "li",
+    { className: "pf-settings-step" },
+    h("span", { className: "pf-settings-step-num" }, String(number)),
+    h(
+      "div",
+      { className: "pf-settings-step-copy" },
+      h("strong", { className: "pf-settings-step-title" }, title),
+      h("p", { className: "pf-settings-step-text" }, text),
+    ),
+  );
+}
+
+function PaperForestSettingsPage() {
+  return h(
+    "div",
+    { className: "pf-settings-page" },
+    h(
+      "header",
+      { className: "pf-settings-header" },
+      h(
+        "div",
+        { className: "pf-settings-head-copy" },
+        h("h2", { className: "pf-settings-title" }, "论文森林"),
+        h("p", { className: "pf-settings-lede" }, "把一篇论文，长成一片可以漫游的森林。"),
+      ),
+      PaperForestSettingsEmblem(),
+    ),
+    h(
+      "section",
+      { className: "pf-settings-card" },
+      h("h3", { className: "pf-settings-card-title" }, "从这里开始"),
+      h(
+        "p",
+        { className: "pf-settings-card-intro" },
+        "插件直接接管 paper2forest 的展示层，不需要单独启动服务。",
+      ),
+      h(
+        "ol",
+        { className: "pf-settings-steps" },
+        GuideStep(
+          1,
+          "选择论文库根目录",
+          "打开论文森林界面里的「设置」，选择论文库根目录；目录应包含 dirs.json，或 references/researches、references/surveys。",
+        ),
+        GuideStep(
+          2,
+          "在森林里浏览",
+          "从左侧栏进入「论文森林」，在概览、论文面板、论文库、森林、概念网络和精读之间切换。",
+        ),
+        GuideStep(
+          3,
+          "搜索与校验",
+          "按 Ctrl K 搜索论文、结构树、节点和概念；交付前运行一次校验，把报告里的问题修正。",
+        ),
+      ),
+    ),
+    h(
+      "div",
+      { className: "pf-settings-note" },
+      h("span", { className: "pf-settings-note-mark", "aria-hidden": "true" }, "i"),
+      h(
+        "p",
+        { className: "pf-settings-note-text" },
+        "论文写作区位于 <libraryRoot>/writing/，与论文库在列表、森林、概念网络、搜索和校验中分区隔离，不会混在一起。",
+      ),
+    ),
+  );
+}
+
+function PaperForestBundleSettings(props) {
+  const subject = props && props.subject;
+  if (
+    !subject ||
+    subject.kind !== "bundle" ||
+    !subject.pkg ||
+    subject.pkg.name !== "@kittensleepwalk/dsh-paper-forest"
+  ) {
+    return null;
+  }
+  return PaperForestSettingsPage();
+}
+
 function apply(ctx) {
-  if (typeof document !== "undefined" && !document.querySelector("style[data-dsh-paper-forest]")) {
-    const style = document.createElement("style");
-    style.dataset.dshPaperForest = "true";
-    style.textContent = __CSS__;
-    document.head.appendChild(style);
+  if (typeof document !== "undefined") {
+    let style = document.querySelector("style[data-dsh-paper-forest]");
+    if (!style) {
+      style = document.createElement("style");
+      style.dataset.dshPaperForest = "true";
+      document.head.appendChild(style);
+    }
+    if (style.textContent !== __CSS__) style.textContent = __CSS__;
   }
   const slots = ctx.slots;
   if (!slots) return;
@@ -582,9 +793,20 @@ function apply(ctx) {
     );
     return () => dispose?.();
   });
+  ctx.effect(() => {
+    const dispose = slots.inject("plugins.bundle.settings", () =>
+      slots.register(
+        { name: "plugins.bundle.settings", id: "dsh-paper-forest-settings", order: 144 },
+        PaperForestBundleSettings,
+      ),
+    );
+    return () => dispose?.();
+  });
 }
 
 exports.PaperForestPanel = PaperForestPanel;
+exports.PaperForestSettingsPage = PaperForestSettingsPage;
+exports.PaperForestBundleSettings = PaperForestBundleSettings;
 exports.apply = apply;
 exports.inject = inject;
 
@@ -774,8 +996,8 @@ function SectionTitle({ eyebrow, title, description, actions = null }) {
   );
 }
 
-function Markdown({ content, baseDir = "", className = "" }) {
-  const html = React.useMemo(() => renderMarkdown(content || "", baseDir), [content, baseDir]);
+function Markdown({ content, baseDir = "", className = "", area = "" }) {
+  const html = React.useMemo(() => renderMarkdown(content || "", baseDir, area), [content, baseDir, area]);
   return h("div", { className: cx("pf-markdown", className), dangerouslySetInnerHTML: { __html: html } });
 }
 
@@ -980,6 +1202,7 @@ const IconCheck = make(["m20 6-11 11-5-5"]);
 const IconAlert = make(["M12 9v4M12 17h.01", "M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"]);
 const IconUpload = make(["M12 16V4M7 9l5-5 5 5", "M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"]);
 const IconExternal = make(["M14 3h7v7M21 3l-9 9", "M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"]);
+const IconPen = make(["M12 20h9", "M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"]);
 const IconSpark = make([
   "m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z",
   "M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z",
@@ -1058,6 +1281,7 @@ exports.IconCheck = IconCheck;
 exports.IconAlert = IconAlert;
 exports.IconUpload = IconUpload;
 exports.IconExternal = IconExternal;
+exports.IconPen = IconPen;
 exports.IconSpark = IconSpark;
 exports.IconTree = IconTree;
 exports.IconReader = IconReader;
@@ -1140,15 +1364,15 @@ function safeHref(url) {
   return value;
 }
 
-function resolveAsset(src, baseDir) {
+function resolveAsset(src, baseDir, area = "") {
   const raw = decodeEntities(String(src ?? "").trim());
   if (!raw) return "";
   if (isExternal(raw)) return raw;
-  if (raw.startsWith("/")) return fileUrl(raw.replace(/^\/+/, ""));
-  return fileUrl(posixJoin(baseDir, raw));
+  if (raw.startsWith("/")) return fileUrl(raw.replace(/^\/+/, ""), false, area);
+  return fileUrl(posixJoin(baseDir, raw), false, area);
 }
 
-function inline(text, baseDir) {
+function inline(text, baseDir, area = "") {
   const maths = [];
   let raw = String(text ?? "");
   raw = raw.replace(/\\\(([\s\S]+?)\\\)/g, (_match, tex) => {
@@ -1169,10 +1393,10 @@ function inline(text, baseDir) {
   value = value.replace(
     /!\[([^\]]*)\]\(([^)\s]+)\)/g,
     (_match, alt, src) =>
-      `<img src="${escapeAttr(resolveAsset(src, baseDir))}" alt="${alt}" loading="lazy" decoding="async" />`,
+      `<img src="${escapeAttr(resolveAsset(src, baseDir, area))}" alt="${alt}" loading="lazy" decoding="async" />`,
   );
   value = value.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, label, href) => {
-    const resolved = isExternal(href) || href.startsWith("#") ? href : fileUrl(posixJoin(baseDir, href));
+    const resolved = isExternal(href) || href.startsWith("#") ? href : fileUrl(posixJoin(baseDir, href), false, area);
     const target = isExternal(resolved) ? ' target="_blank" rel="noreferrer"' : "";
     return `<a href="${escapeAttr(safeHref(resolved))}"${target}>${label}</a>`;
   });
@@ -1207,7 +1431,7 @@ function splitRow(line) {
   return text.split("|").map((cell) => cell.trim());
 }
 
-function renderTable(lines, start, baseDir) {
+function renderTable(lines, start, baseDir, area = "") {
   const header = splitRow(lines[start]);
   const aligns = splitRow(lines[start + 1]).map((cell) => {
     const left = cell.startsWith(":");
@@ -1226,7 +1450,7 @@ function renderTable(lines, start, baseDir) {
   const headHtml = header
     .map((cell, index) => {
       const align = aligns[index] ? ` style="text-align:${aligns[index]}"` : "";
-      return `<th${align}>${inline(cell, baseDir)}</th>`;
+      return `<th${align}>${inline(cell, baseDir, area)}</th>`;
     })
     .join("");
   const bodyHtml = rows
@@ -1234,7 +1458,7 @@ function renderTable(lines, start, baseDir) {
       const cells = header
         .map((_cell, index) => {
           const align = aligns[index] ? ` style="text-align:${aligns[index]}"` : "";
-          return `<td${align}>${inline(row[index] ?? "", baseDir)}</td>`;
+          return `<td${align}>${inline(row[index] ?? "", baseDir, area)}</td>`;
         })
         .join("");
       return `<tr>${cells}</tr>`;
@@ -1256,7 +1480,7 @@ function startsBlock(line, nextLine) {
   return false;
 }
 
-function renderMarkdown(markdown, baseDir = "") {
+function renderMarkdownInner(markdown, baseDir = "", area = "") {
   const lines = String(markdown ?? "")
     .replace(/\r\n?/g, "\n")
     .split("\n");
@@ -1310,7 +1534,7 @@ function renderMarkdown(markdown, baseDir = "") {
       const count = headingSeen.get(base) ?? 0;
       headingSeen.set(base, count + 1);
       const id = count === 0 ? base : `${base}-${count}`;
-      out.push(`<h${level} id="${escapeAttr(id)}">${inline(heading[2], baseDir)}</h${level}>`);
+      out.push(`<h${level} id="${escapeAttr(id)}">${inline(heading[2], baseDir, area)}</h${level}>`);
       i += 1;
       continue;
     }
@@ -1325,11 +1549,11 @@ function renderMarkdown(markdown, baseDir = "") {
         buffer.push(lines[i].replace(/^>\s?/, ""));
         i += 1;
       }
-      out.push(`<blockquote>${buffer.map((item) => `<p>${inline(item, baseDir)}</p>`).join("")}</blockquote>`);
+      out.push(`<blockquote>${buffer.map((item) => `<p>${inline(item, baseDir, area)}</p>`).join("")}</blockquote>`);
       continue;
     }
     if (line.includes("|") && isTableSeparator(lines[i + 1] ?? "")) {
-      const table = renderTable(lines, i, baseDir);
+      const table = renderTable(lines, i, baseDir, area);
       out.push(table.html);
       i = table.next;
       continue;
@@ -1341,7 +1565,7 @@ function renderMarkdown(markdown, baseDir = "") {
         items.push(lines[i].replace(/^\s*(?:[-*+]|\d+\.)\s+/, ""));
         i += 1;
       }
-      const body = items.map((item) => `<li>${inline(item, baseDir)}</li>`).join("");
+      const body = items.map((item) => `<li>${inline(item, baseDir, area)}</li>`).join("");
       out.push(ordered ? `<ol>${body}</ol>` : `<ul>${body}</ul>`);
       continue;
     }
@@ -1351,9 +1575,22 @@ function renderMarkdown(markdown, baseDir = "") {
       paragraph.push(lines[i]);
       i += 1;
     }
-    out.push(`<p>${paragraph.map((item) => inline(item, baseDir)).join("<br />")}</p>`);
+    out.push(`<p>${paragraph.map((item) => inline(item, baseDir, area)).join("<br />")}</p>`);
   }
   return out.join("\n");
+}
+
+/**
+ * Markdown 渲染的最后一道兜底：任何异常都退回转义后的纯文本，
+ * 不让一篇格式异常的内容把整个页面渲染打挂。
+ */
+function renderMarkdown(markdown, baseDir = "", area = "") {
+  try {
+    return renderMarkdownInner(markdown, baseDir, area);
+  } catch (error) {
+    const message = error?.message || String(error);
+    return `<pre class="pf-md-fallback" title="${escapeAttr(message)}">${escapeHtml(markdown ?? "")}</pre>`;
+  }
 }
 
 function stripFrontmatter(text) {
@@ -1410,6 +1647,35 @@ function extractHeadings(markdown) {
   return headings;
 }
 
+/**
+ * Split a document's leading H1 title from its body.
+ * Only inspects the title zone: the first 3 non-empty lines, stopping at
+ * any H2+ heading or code fence so section headings are never touched.
+ */
+function splitLeadingTitle(content) {
+  const original = String(content ?? "");
+  const lines = original.replace(/\r\n?/g, "\n").split("\n");
+  let nonEmpty = 0;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (!line.trim()) continue;
+    if (/^\s{0,3}(?:```|~~~)/.test(line)) break;
+    const h1 = line.match(/^\s{0,3}#\s+(.*?)\s*#*\s*$/);
+    if (h1) {
+      const title = h1[1].trim();
+      if (!title) break;
+      const rest = [...lines.slice(0, index), ...lines.slice(index + 1)]
+        .join("\n")
+        .replace(/^\s*\n+/, "");
+      return { title, content: rest };
+    }
+    if (/^\s{0,3}#{2,6}\s+/.test(line)) break;
+    nonEmpty += 1;
+    if (nonEmpty >= 3) break;
+  }
+  return { title: "", content: original };
+}
+
 function plainText(markdown, max = 160) {
   const text = String(markdown ?? "")
     .replace(/```[\s\S]*?```/g, " ")
@@ -1426,16 +1692,24 @@ exports.renderMarkdown = renderMarkdown;
 exports.stripFrontmatter = stripFrontmatter;
 exports.slugify = slugify;
 exports.extractHeadings = extractHeadings;
+exports.splitLeadingTitle = splitLeadingTitle;
 exports.plainText = plainText;
 
 },
 "src/client/http.js": function (module, exports, __require) {
 const API_BASE = "/paper-forest/api";
 
+function withArea(route, area) {
+  if (area !== "writing") return route;
+  const [base, query = ""] = route.split("?");
+  if (/(?:^|&)area=/.test(query)) return route;
+  return `${base}?${query ? `${query}&` : ""}area=writing`;
+}
+
 async function api(path, options = {}) {
   // 调用方有的写 "overview"、有的写 "/overview"，统一补斜杠，
   // 否则会拼成 /paper-forest/api/overview 这种 404。
-  const route = path.startsWith("/") ? path : `/${path}`;
+  const route = withArea(path.startsWith("/") ? path : `/${path}`, options.area);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeout ?? 30000);
   const headers = { accept: "application/json", ...(options.headers ?? {}) };
@@ -1473,11 +1747,12 @@ async function api(path, options = {}) {
   }
 }
 
-function fileUrl(path, download = false) {
+function fileUrl(path, download = false, area = "") {
   if (!path) return "";
   if (/^(?:https?:|data:)/i.test(path)) return path;
   const params = new URLSearchParams({ path: String(path) });
   if (download) params.set("download", "1");
+  if (area === "writing") params.set("area", "writing");
   return `${API_BASE}/file?${params.toString()}`;
 }
 
@@ -1566,6 +1841,10 @@ const DELIMS = {
   "\\lceil": "⌈", "\\rceil": "⌉", "\\lbrace": "{", "\\rbrace": "}",
   "<": "⟨", ">": "⟩",
 };
+
+// 解析必须对任何输入都在有界步数内结束：坏公式宁可退化成源码文本，也不能卡死渲染。
+const MAX_TEX_CHARS = 50000;
+const MAX_PARSE_DEPTH = 64;
 
 function delimChar(raw) {
   if (!raw) return "";
@@ -1658,6 +1937,17 @@ function tokenize(source) {
 function parse(source) {
   const tokens = tokenize(source);
   let pos = 0;
+  let parseDepth = 0;
+  const enterParse = () => {
+    parseDepth += 1;
+    if (parseDepth > MAX_PARSE_DEPTH) {
+      parseDepth -= 1;
+      throw new Error("TeX nesting too deep");
+    }
+  };
+  const leaveParse = () => {
+    parseDepth -= 1;
+  };
   const peek = (offset = 0) => tokens[Math.min(pos + offset, tokens.length - 1)];
   const next = () => tokens[pos++];
   const atEnd = (stoppers) => {
@@ -1715,7 +2005,12 @@ function parse(source) {
     if (peek().type === "char" && peek().value === "[") {
       next();
       const body = [];
-      while (peek().type !== "eof" && !(peek().type === "char" && peek().value === "]")) body.push(readAtom());
+      while (peek().type !== "eof" && !(peek().type === "char" && peek().value === "]")) {
+        const start = pos;
+        const atom = readAtom();
+        if (atom) body.push(atom);
+        if (pos === start) break;
+      }
       if (peek().type === "char" && peek().value === "]") next();
       return body;
     }
@@ -1987,69 +2282,85 @@ function parse(source) {
   }
 
   function parseSequence() {
-    const body = [];
-    while (!atEnd([])) {
-      if (peek().type === "newline") {
-        next();
-        body.push({ type: "space", w: "0.35em" });
-        continue;
+    enterParse();
+    try {
+      const body = [];
+      while (!atEnd([])) {
+        const start = pos;
+        if (peek().type === "newline") {
+          next();
+          body.push({ type: "space", w: "0.35em" });
+          continue;
+        }
+        if (peek().type === "sub" || peek().type === "sup" || peek().type === "prime") {
+          const token = next();
+          const index = lastUnitIndex(body);
+          if (index === -1) continue;
+          const payload = peek().type === "open" ? readGroup() : (() => {
+            const value = readAtom();
+            return value ? [value] : [];
+          })();
+          body[index] = attach(body[index], token, payload);
+          continue;
+        }
+        const unit = parseUnit();
+        if (unit) body.push(unit);
+        if (peek().type === "close") break;
+        // 防御性进展检查：任何无法消费 token 的分支都不能让循环原地打转。
+        if (pos === start) next();
       }
-      if (peek().type === "sub" || peek().type === "sup" || peek().type === "prime") {
-        const token = next();
-        const index = lastUnitIndex(body);
-        if (index === -1) continue;
-        const payload = peek().type === "open" ? readGroup() : (() => {
-          const value = readAtom();
-          return value ? [value] : [];
-        })();
-        body[index] = attach(body[index], token, payload);
-        continue;
-      }
-      const unit = parseUnit();
-      if (unit) body.push(unit);
-      if (peek().type === "close") break;
+      return body;
+    } finally {
+      leaveParse();
     }
-    return body;
   }
 
   function parseEnvironment(name) {
-    const spec = name === "array" || name.startsWith("array") ? readRawGroupText() : "";
-    const alignments = spec.replace(/[^lcr]/g, "").split("");
-    const rows = [];
-    let row = [];
-    let cell = [];
-    const flushCell = () => {
-      if (cell.length) row.push(cell);
-      cell = [];
-    };
-    const flushRow = () => {
-      flushCell();
-      if (row.length) rows.push(row);
-      row = [];
-    };
-    while (pos < tokens.length) {
-      const token = peek();
-      if (token.type === "eof") break;
-      if (token.type === "cmd" && token.name === "end") {
-        next();
-        readRawGroupText();
-        break;
-      }
-      if (token.type === "amp") {
-        next();
+    enterParse();
+    try {
+      const spec = name === "array" || name.startsWith("array") ? readRawGroupText() : "";
+      const alignments = spec.replace(/[^lcr]/g, "").split("");
+      const rows = [];
+      let row = [];
+      let cell = [];
+      const flushCell = () => {
+        if (cell.length) row.push(cell);
+        cell = [];
+      };
+      const flushRow = () => {
         flushCell();
-        continue;
+        if (row.length) rows.push(row);
+        row = [];
+      };
+      while (pos < tokens.length) {
+        const token = peek();
+        if (token.type === "eof" || token.type === "close") break;
+        if (token.type === "cmd" && token.name === "end") {
+          next();
+          readRawGroupText();
+          break;
+        }
+        if (token.type === "amp") {
+          next();
+          flushCell();
+          continue;
+        }
+        if (token.type === "newline") {
+          next();
+          flushRow();
+          continue;
+        }
+        const start = pos;
+        const unit = parseUnit();
+        if (unit) cell.push(unit);
+        // 环境里遇到裸露的 }、_、^ 等不可消费 token 时，跳过而不是死循环。
+        if (pos === start) next();
       }
-      if (token.type === "newline") {
-        next();
-        flushRow();
-        continue;
-      }
-      const unit = parseUnit();
-      if (unit) cell.push(unit);
+      flushRow();
+      return { type: "matrix", rows, alignments, env: name };
+    } finally {
+      leaveParse();
     }
-    flushRow();
-    return { type: "matrix", rows, alignments, env: name };
   }
 
   const body = parseSequence();
@@ -2187,12 +2498,14 @@ function renderNode(node, ctx) {
 
 function renderTex(source, options = {}) {
   const display = Boolean(options.display);
+  const raw = String(source ?? "");
+  if (raw.length > MAX_TEX_CHARS) return `<code class="tex-fallback">${esc(raw)}</code>`;
   try {
-    const body = parse(source);
+    const body = parse(raw);
     const html = renderNodes(body, { display });
     return `<span class="tex ${display ? "tex-display" : "tex-inline"}">${html}</span>`;
   } catch (error) {
-    return `<code class="tex-fallback">${esc(source)}</code>`;
+    return `<code class="tex-fallback">${esc(raw)}</code>`;
   }
 }
 
@@ -2829,6 +3142,7 @@ function EmptyFilter({ onReset }) {
 }
 
 function LibraryPage({
+  mode = "library",
   overview,
   papers,
   loading,
@@ -2844,6 +3158,7 @@ function LibraryPage({
   onRefresh,
   onUpload,
 }) {
+  const isWriting = mode === "writing";
   const query = filters?.query ?? "";
   const kind = filters?.kind ?? "all";
   const sort = filters?.sort ?? "updated";
@@ -2908,7 +3223,7 @@ function LibraryPage({
       key: paper.id,
       paper,
       onOpen: () => onOpenForest(paper.id),
-      onReader: () => onOpenReader(paper.id),
+      onReader: onOpenReader ? () => onOpenReader(paper.id) : undefined,
     });
 
   const renderBoard = () => {
@@ -2946,7 +3261,7 @@ function LibraryPage({
                 key: paper.id,
                 paper,
                 onOpen: () => onOpenForest(paper.id),
-                onReader: () => onOpenReader(paper.id),
+                onReader: onOpenReader ? () => onOpenReader(paper.id) : undefined,
               }),
             ),
             column.papers.length === 0 ? h("p", { className: "pf-board-empty" }, "还没有论文") : null,
@@ -2958,7 +3273,7 @@ function LibraryPage({
 
   const body = () => {
     if (loading && !overview) {
-      return h("div", { className: "pf-loading-page" }, h(Spinner, { size: 22 }), h("p", null, "正在整理论文库…"));
+      return h("div", { className: "pf-loading-page" }, h(Spinner, { size: 22 }), h("p", null, isWriting ? "正在整理论文写作区…" : "正在整理论文库…"));
     }
     if (error) {
       return h(ErrorState, {
@@ -2968,14 +3283,23 @@ function LibraryPage({
     }
     if (!papers.length) {
       return h(EmptyState, {
-        title: "论文库还是空的",
-        description: "把 PDF 或 Markdown 上传后，用 paper2forest 技能解析，论文会出现在这里。",
-        action: h(
-          "div",
-          { className: "pf-inline-actions" },
-          h(Button, { variant: "primary", icon: h(IconUpload, { size: 15 }), onClick: onUpload }, "上传论文"),
-          h(Button, { icon: h(IconFolder, { size: 15 }), onClick: onOpenSettings }, "打开设置"),
-        ),
+        title: isWriting ? "论文写作区还是空的" : "论文库还是空的",
+        description: isWriting
+          ? "用 paper_forest 工具的 write_init / write_tree / write_node / write_concept，把模型生成的论文树（MR）或综述森林（MS）写到这里。"
+          : "把 PDF 或 Markdown 上传后，用 paper2forest 技能解析，论文会出现在这里。",
+        action: isWriting
+          ? h(
+              "div",
+              { className: "pf-inline-actions" },
+              h(Button, { variant: "primary", icon: h(IconRefresh, { size: 15 }), onClick: onRefresh }, "刷新"),
+              h(Button, { icon: h(IconFolder, { size: 15 }), onClick: onOpenSettings }, "打开设置"),
+            )
+          : h(
+              "div",
+              { className: "pf-inline-actions" },
+              h(Button, { variant: "primary", icon: h(IconUpload, { size: 15 }), onClick: onUpload }, "上传论文"),
+              h(Button, { icon: h(IconFolder, { size: 15 }), onClick: onOpenSettings }, "打开设置"),
+            ),
       });
     }
     if (!filtered.length) return h(EmptyFilter, { onReset: reset });
@@ -3008,7 +3332,7 @@ function LibraryPage({
                 key: paper.id,
                 paper,
                 onOpen: () => onOpenForest(paper.id),
-                onReader: () => onOpenReader(paper.id),
+                onReader: onOpenReader ? () => onOpenReader(paper.id) : undefined,
               }),
             ),
           ),
@@ -3028,8 +3352,8 @@ function LibraryPage({
       h(
         "div",
         { className: "pf-lib-head-copy" },
-        h("span", { className: "pf-eyebrow" }, "Library"),
-        h("h1", null, "论文库"),
+        h("span", { className: "pf-eyebrow" }, isWriting ? "Writing" : "Library"),
+        h("h1", null, isWriting ? "论文写作" : "论文库"),
         h(
           "p",
           null,
@@ -3040,15 +3364,15 @@ function LibraryPage({
           { className: "pf-lib-root", title: overview?.root || "" },
           h(IconFolder, { size: 13 }),
           h("span", null, basename(overview?.root) || "未连接论文库"),
-          h("em", null, "插件数据目录"),
+          h("em", null, isWriting ? "模型生成目录" : "插件数据目录"),
         ),
       ),
       h(
         "div",
         { className: "pf-lib-head-actions" },
-        h(Segmented, { size: "sm", value: viewMode, onChange: onViewMode, options: viewOptions(), ariaLabel: "论文库展示方式" }),
+        h(Segmented, { size: "sm", value: viewMode, onChange: onViewMode, options: viewOptions(), ariaLabel: isWriting ? "论文写作展示方式" : "论文库展示方式" }),
         h(IconButton, { label: "重新索引", icon: h(IconRefresh, { size: 17 }), onClick: onRefresh, disabled: busy }),
-        h(IconButton, { label: "上传论文", icon: h(IconUpload, { size: 17 }), onClick: onUpload }),
+        isWriting ? null : h(IconButton, { label: "上传论文", icon: h(IconUpload, { size: 17 }), onClick: onUpload }),
         h(IconButton, { label: "设置", icon: h(IconSettings, { size: 17 }), onClick: onOpenSettings }),
       ),
     ),
@@ -3229,7 +3553,7 @@ function PapersPage({
         "div",
         null,
         h("span", { className: "pf-eyebrow" }, "Current"),
-        h("h1", null, "论文记录"),
+        h("h1", null, "论文面板"),
         h("p", null, "当前在看的论文与最近打开过的记录。从记录里可以直接回到森林或精读页面。"),
       ),
       h(
@@ -3319,22 +3643,103 @@ const { IconBack, IconGraph, IconReader } = __require("src/client/icons.js");
 const { renderTreeGraph, setupCanvasPanZoom } = __require("src/client/tree-canvas.js");
 
 const h = React.createElement;
+const MAX_NODE_DEPTH = 256;
+
+/** 把 pmeta 树摊平成节点 Map；祖先重复、自环与超深结构在这里直接止步。 */
+function buildNodeMap(root) {
+  const map = new Map();
+  if (!root || typeof root !== "object") return map;
+  const stack = [{ item: root, ancestors: new Set(), depth: 0 }];
+  while (stack.length > 0) {
+    const { item, ancestors, depth } = stack.pop();
+    if (!item || typeof item !== "object" || depth > MAX_NODE_DEPTH) continue;
+    const id = String(item.id ?? "").trim();
+    if (!id || ancestors.has(id) || map.has(id)) continue;
+    const nextAncestors = new Set(ancestors);
+    nextAncestors.add(id);
+    const childItems = logicalChildren(item, id, nextAncestors);
+    const childIds = [];
+    for (const child of childItems) {
+      if (!child || typeof child !== "object") continue;
+      const childId = String(child.id ?? "").trim();
+      if (!childId || nextAncestors.has(childId) || childIds.includes(childId)) continue;
+      childIds.push(childId);
+    }
+    map.set(id, {
+      id,
+      title: item.name || id,
+      tag: item.tag || "",
+      summary: item.summary || "",
+      address: item.address || "",
+      type: /概念/.test(item.tag || "") ? "concept" : "skeleton",
+      children: childIds,
+      links: [],
+    });
+    for (let index = childItems.length - 1; index >= 0; index -= 1) {
+      const child = childItems[index];
+      if (!child || typeof child !== "object") continue;
+      stack.push({ item: child, ancestors: nextAncestors, depth: depth + 1 });
+    }
+  }
+  return map;
+}
+
+// 综述数据可能把整棵树包在“与当前节点同 id”的外壳节点里。
+// 外壳不单独建节点，而是把它的 children 递进到当前节点这一层。
+function logicalChildren(item, ownId, ancestors) {
+  const result = [];
+  const pending = [];
+  const children = Array.isArray(item.children) ? item.children : [];
+  for (let index = children.length - 1; index >= 0; index -= 1) {
+    pending.push({ child: children[index], wrapperDepth: 0 });
+  }
+  while (pending.length > 0) {
+    const { child, wrapperDepth } = pending.pop();
+    if (!child || typeof child !== "object") continue;
+    const childId = String(child.id ?? "").trim();
+    if (!childId) continue;
+    if (ownId && childId === ownId) {
+      if (wrapperDepth >= MAX_NODE_DEPTH) continue;
+      const grandchildren = Array.isArray(child.children) ? child.children : [];
+      for (let index = grandchildren.length - 1; index >= 0; index -= 1) {
+        pending.push({ child: grandchildren[index], wrapperDepth: wrapperDepth + 1 });
+      }
+      continue;
+    }
+    if (ancestors.has(childId)) continue;
+    result.push(child);
+  }
+  return result;
+}
 
 /**
  * 森林页：移植自原网站的可视化树。
  * 布局/交互与 web 版保持一致：顶部论文头 + 树标签页，中间 SVG 画布（平移/缩放），
  * 右侧节点详情；点节点走 /paper-forest/api/node。
  */
-function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcept, onBack }) {
+function ForestPage({
+  forestId,
+  papers = [],
+  area = "library",
+  initialTreeId = "",
+  initialNodeId = "",
+  onOpenGraph,
+  onOpenReader,
+  onConcept,
+  onBack,
+}) {
   const [detail, setDetail] = useState(null);
   const [error, setError] = useState("");
   const [activeTreeId, setActiveTreeId] = useState("");
   const [activeId, setActiveId] = useState("");
   const [nodeDetail, setNodeDetail] = useState(null);
   const [loadingNode, setLoadingNode] = useState(false);
+  const [treeError, setTreeError] = useState("");
+  const [retryTick, setRetryTick] = useState(0);
   const canvasRef = useRef(null);
   const wrapRef = useRef(null);
   const panRef = useRef(null);
+  const initialSelectionRef = useRef("");
 
   useEffect(() => {
     let alive = true;
@@ -3342,49 +3747,52 @@ function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcep
     setError("");
     setActiveId("");
     setNodeDetail(null);
-    api(`forest/${encodeURIComponent(forestId)}`)
+    setLoadingNode(false);
+    setTreeError("");
+    initialSelectionRef.current = initialNodeId || "";
+    api(`forest/${encodeURIComponent(forestId)}`, { area })
       .then((res) => {
         if (!alive) return;
         if (!res?.ok) {
           setError(res?.reason || "读取论文森林失败");
           return;
         }
+        const trees = Array.isArray(res.trees) ? res.trees : [];
+        const wantedTree = initialTreeId && trees.some((item) => item.id === initialTreeId)
+          ? initialTreeId
+          : trees[0]?.id ?? "";
         setDetail(res);
-        setActiveTreeId(res.trees?.[0]?.id ?? "");
+        setActiveTreeId(wantedTree);
       })
       .catch((err) => alive && setError(err?.message || String(err)));
     return () => {
       alive = false;
     };
-  }, [forestId]);
+  }, [forestId, area, initialTreeId, initialNodeId]);
+
+  const selectTree = (treeId) => {
+    if (treeId === activeTreeId) return;
+    setActiveTreeId(treeId);
+    setActiveId("");
+    setNodeDetail(null);
+    setLoadingNode(false);
+    setTreeError("");
+  };
+  const retryTreeGraph = () => {
+    setTreeError("");
+    setRetryTick((tick) => tick + 1);
+  };
 
   const tree = useMemo(
     () => detail?.trees?.find((item) => item.id === activeTreeId) ?? detail?.trees?.[0] ?? null,
     [detail, activeTreeId],
   );
+  const treeForestId = tree?.forestId || forestId;
+  const treeKeyId = tree?.treeId || tree?.id || activeTreeId;
 
   const nodes = useMemo(() => {
     if (!tree?.root) return new Map();
-    const map = new Map();
-    const walk = (item) => {
-      if (!item?.id) return;
-      const children = Array.isArray(item.children) ? item.children : [];
-      if (!map.has(item.id)) {
-        map.set(item.id, {
-          id: item.id,
-          title: item.name || item.id,
-          tag: item.tag || "",
-          summary: item.summary || "",
-          address: item.address || "",
-          type: /概念/.test(item.tag || "") ? "concept" : "skeleton",
-          children: children.map((child) => child.id),
-          links: [],
-        });
-      }
-      children.forEach(walk);
-    };
-    walk(tree.root);
-    return map;
+    return buildNodeMap(tree.root);
   }, [tree]);
 
   useEffect(() => {
@@ -3394,22 +3802,29 @@ function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcep
     const controller = new AbortController();
     panRef.current = null;
     canvas.innerHTML = "";
-    const result = renderTreeGraph({
-      canvas,
-      wrap,
-      nodes,
-      rootId: tree.root.id,
-      activeNodeId: activeId,
-      currentType: detail?.paper?.kind,
-      treeTitle: tree.title,
-      onNodeClick: (id) => setActiveId(id),
-      signal: controller.signal,
-    });
-    setupCanvasPanZoom({ canvas, wrap, panRef, signal: controller.signal });
+    try {
+      const result = renderTreeGraph({
+        canvas,
+        wrap,
+        nodes,
+        rootId: tree.root.id,
+        activeNodeId: activeId,
+        currentType: detail?.paper?.kind,
+        treeTitle: tree.title,
+        onNodeClick: (id) => setActiveId(id),
+        signal: controller.signal,
+      });
+      if (result) setupCanvasPanZoom({ canvas, wrap, panRef, signal: controller.signal });
+      setTreeError("");
+    } catch (err) {
+      panRef.current = null;
+      canvas.innerHTML = "";
+      setTreeError(err?.message || String(err));
+    }
     return () => controller.abort();
     // 只在切换树时重建画布；选中态由单独 effect 处理。
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tree, nodes, detail?.paper?.kind]);
+  }, [tree, nodes, detail?.paper?.kind, retryTick]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -3422,16 +3837,26 @@ function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcep
   useEffect(() => {
     setActiveId("");
     setNodeDetail(null);
+    setLoadingNode(false);
   }, [activeTreeId]);
 
   useEffect(() => {
-    if (!activeId) {
+    if (!activeTreeId) return;
+    const pending = initialSelectionRef.current;
+    if (!pending) return;
+    initialSelectionRef.current = "";
+    if (nodes.has(pending)) setActiveId(pending);
+  }, [activeTreeId, nodes]);
+
+  useEffect(() => {
+    if (!activeId || !nodes.has(activeId)) {
       setNodeDetail(null);
+      setLoadingNode(false);
       return undefined;
     }
     let alive = true;
     setLoadingNode(true);
-    api(`node?forest=${encodeURIComponent(forestId)}&tree=${encodeURIComponent(activeTreeId)}&id=${encodeURIComponent(activeId)}`)
+    api(`node?forest=${encodeURIComponent(treeForestId)}&tree=${encodeURIComponent(treeKeyId)}&id=${encodeURIComponent(activeId)}`, { area })
       .then((res) => {
         if (!alive) return;
         setNodeDetail(res?.ok ? res : null);
@@ -3441,7 +3866,7 @@ function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcep
     return () => {
       alive = false;
     };
-  }, [activeId, forestId, activeTreeId]);
+  }, [activeId, treeForestId, treeKeyId, nodes, area]);
 
   if (error) {
     return h(
@@ -3455,6 +3880,7 @@ function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcep
   }
 
   const paper = detail.paper ?? {};
+  const hasReader = Boolean(paper.sources?.zh || paper.sources?.en);
   return h(
     "div",
     { className: "pf-fshell" },
@@ -3471,8 +3897,10 @@ function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcep
       h(
         "div",
         { className: "pf-factions" },
-        h(Button, { variant: "ghost", size: "sm", icon: h(IconGraph, { size: 15 }), onClick: () => onOpenGraph?.(forestId) }, "概念网络"),
-        h(Button, { variant: "ghost", size: "sm", icon: h(IconReader, { size: 15 }), onClick: () => onOpenReader?.(forestId) }, "精读原文"),
+        h(Button, { variant: "ghost", size: "sm", icon: h(IconGraph, { size: 15 }), onClick: () => onOpenGraph?.(treeForestId) }, "概念网络"),
+        hasReader && onOpenReader
+          ? h(Button, { variant: "ghost", size: "sm", icon: h(IconReader, { size: 15 }), onClick: () => onOpenReader?.(treeForestId) }, "精读原文")
+          : null,
       ),
     ),
     h(
@@ -3485,7 +3913,7 @@ function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcep
             key: item.id,
             type: "button",
             className: `pf-ftab${item.id === activeTreeId ? " is-active" : ""}`,
-            onClick: () => setActiveTreeId(item.id),
+            onClick: () => selectTree(item.id),
           },
           h("span", null, item.title || item.id),
           h("em", { className: "pf-ftab-count" }, item.nodeCount ?? "—"),
@@ -3499,30 +3927,45 @@ function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcep
       h(
         "div",
         { className: "pf-fstage", ref: wrapRef, tabIndex: 0, role: "region", "aria-label": "森林结构图，可拖动平移" },
-        nodes.size === 0
-          ? h("div", { className: "pf-fempty" }, "这棵树没有节点内容")
-          : null,
-        h("div", { className: "pf-fcanvas", ref: canvasRef }),
-        h("span", { className: "pf-fhint" }, "拖动平移 · Shift+滚轮左右 · Ctrl+滚轮缩放 · 方向键移动"),
-        h(
-          "div",
-          { className: "pf-fzoom" },
-          h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-fit", title: "全览整棵树" }, "⤢"),
-          h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-out", title: "缩小" }, "−"),
-          h("span", { className: "pf-fzoom-val" }, "100%"),
-          h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-in", title: "放大" }, "+"),
-        ),
+        treeError
+          ? h(
+              "div",
+              { className: "pf-fstage-fallback", role: "alert" },
+              h(EmptyState, {
+                icon: h(IconGraph, { size: 26 }),
+                title: "这棵树暂时画不出来",
+                description: `结构图绘制失败：${treeError}。页面其余内容不受影响，可以重试或换一棵树查看。`,
+                action: h(Button, { variant: "secondary", size: "sm", onClick: retryTreeGraph }, "重试绘制"),
+              }),
+            )
+          : h(
+              React.Fragment,
+              null,
+              nodes.size === 0
+                ? h("div", { className: "pf-fempty" }, "这棵树没有节点内容")
+                : null,
+              h("div", { className: "pf-fcanvas", ref: canvasRef }),
+              h("span", { className: "pf-fhint" }, "拖动平移 · Shift+滚轮左右 · Ctrl+滚轮缩放 · 方向键移动"),
+              h(
+                "div",
+                { className: "pf-fzoom" },
+                h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-fit", title: "全览整棵树" }, "⤢"),
+                h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-out", title: "缩小" }, "−"),
+                h("span", { className: "pf-fzoom-val" }, "100%"),
+                h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-in", title: "放大" }, "+"),
+              ),
+            ),
       ),
-      h(
-        "aside",
-        { className: `pf-fdetail${nodeDetail || loadingNode ? " is-open" : ""}` },
-        h("button", { type: "button", className: "pf-fdetail-close", "aria-label": "收起详情", onClick: () => setActiveId("") }, "×"),
-        loadingNode
-          ? h("div", { className: "pf-fdetail-loading" }, h(Spinner, { size: 16 }))
-          : nodeDetail
-            ? h(NodeDetailPanel, { detail: nodeDetail, tree, onConcept, onSelectNode: (id) => setActiveId(id) })
-            : h("div", { className: "pf-fdetail-empty" }, "点击左侧节点查看详情"),
-      ),
+      nodeDetail || loadingNode
+        ? h(
+            "aside",
+            { className: "pf-fdetail is-open" },
+            h("button", { type: "button", className: "pf-fdetail-close", "aria-label": "收起详情", onClick: () => setActiveId("") }, "×"),
+            loadingNode
+              ? h("div", { className: "pf-fdetail-loading" }, h(Spinner, { size: 16 }))
+              : h(NodeDetailPanel, { detail: nodeDetail, tree, area, onConcept, onSelectNode: (id) => setActiveId(id) }),
+          )
+        : null,
     ),
   );
 }
@@ -3560,7 +4003,7 @@ function badgeList(detail) {
   return items;
 }
 
-function NodeDetailPanel({ detail, tree, onConcept, onSelectNode }) {
+function NodeDetailPanel({ detail, tree, area = "library", onConcept, onSelectNode }) {
   const node = detail.node ?? {};
   const parsedSections = splitNodeSections(detail.content);
   const sections = parsedSections.length
@@ -3596,7 +4039,7 @@ function NodeDetailPanel({ detail, tree, onConcept, onSelectNode }) {
           "section",
           { key: index, className: "pf-fdsec" },
           h("h3", { className: "pf-fdsec-title" }, section.title),
-          h("div", { className: "pf-fdsec-body" }, h(Markdown, { content: section.body })),
+          h("div", { className: "pf-fdsec-body" }, h(Markdown, { content: section.body, area })),
         ),
       ),
       related.length
@@ -3684,7 +4127,7 @@ function esc(s) {
 function childrenOf(nodes, id) {
   const n = nodes.get(id);
   if (!n) return [];
-  return (n.children || []).filter((cid) => nodes.has(cid));
+  return (Array.isArray(n.children) ? n.children : []).filter((cid) => nodes.has(cid));
 }
 
 /** 与站点一致的图结构：概念多父挂 id#n 实例；skeleton links 生成树内关联边。 */
@@ -3705,9 +4148,9 @@ function buildGraphNodes(nodes, rootId) {
   };
 
   const walk = (realId, key, chain) => {
-    if (graph.has(key)) return;
+    if (!realId || graph.has(key) || chain.has(realId)) return false;
     const n = nodes.get(realId);
-    if (!n) return;
+    if (!n) return false;
     const g = {
       id: key,
       nodeId: realId,
@@ -3716,27 +4159,30 @@ function buildGraphNodes(nodes, rootId) {
       children: [],
     };
     graph.set(key, g);
+    // 当前节点必须先进入 chain，否则「根节点把自己列为子节点」会被当成
+    // 新节点并产生自环（综述 pmeta 中确实出现过这种数据）。
+    const nextChain = new Set(chain);
+    nextChain.add(realId);
     const kids = [];
     const seenKid = new Set();
     for (const c of childrenOf(nodes, realId)) {
-      if (seenKid.has(c) || chain.has(c)) continue;
+      if (!c || seenKid.has(c) || nextChain.has(c)) continue;
       seenKid.add(c);
       kids.push(isConceptNode(c) ? [c, mountKey(c)] : [c, c]);
     }
-    const nextChain = new Set(chain);
-    nextChain.add(realId);
     for (const [rid, ck] of kids) {
-      walk(rid, ck, nextChain);
-      if (graph.has(ck)) g.children.push(ck);
+      // 只有本次真正创建的子节点才建立边；已存在/祖先节点不再挂回来。
+      if (walk(rid, ck, nextChain)) g.children.push(ck);
     }
+    return true;
   };
 
   walk(rootId, rootId, new Set());
 
   for (const n of nodes.values()) {
-    if (n.type !== "skeleton" || !n.links) continue;
+    if (n.type !== "skeleton" || !Array.isArray(n.links)) continue;
     for (const l of n.links) {
-      const t = l.target;
+      const t = l?.target;
       if (!t || t.startsWith("concept-")) continue;
       if (t === n.id) continue;
       if (graph.has(t) && nodes.get(t)?.type === "skeleton") {
@@ -3749,14 +4195,18 @@ function buildGraphNodes(nodes, rootId) {
 }
 
 function calcNodeHeight(g) {
-  const label = g.node.title || g.node.summary || g.id;
+  const label = String(g.node.title || g.node.summary || g.id || "");
   // 12px 字号下每行约 14 个字；CSS 只显示两行，高度也必须按两行封顶。
   const perLine = 14;
   const lines = label.length > perLine * 1.6 ? 2 : 1;
   return lines === 2 ? NODE_H + 16 : NODE_H;
 }
 
-function tidyLayout(graph, rootId, relEdges) {
+/**
+ * 纯布局计算：显式栈遍历，不依赖调用栈，遇到环或重复子边也保证有界结束。
+ * 返回 { nodeLayouts, edges }；普通无环树与旧实现保持相同坐标。
+ */
+function computeTreeLayout(graph, rootId, relEdges) {
   const heightOf = new Map();
   for (const g of graph.values()) heightOf.set(g.id, calcNodeHeight(g));
 
@@ -3764,41 +4214,79 @@ function tidyLayout(graph, rootId, relEdges) {
   const edges = [];
   let cursorY = 0;
 
-  const layout = (id) => {
-    const g = graph.get(id);
-    if (!g || g.children.length === 0) {
-      const y = cursorY;
-      cursorY += (heightOf.get(id) || NODE_H) + V_GAP;
-      layouts.set(id, { y, h: heightOf.get(id) || NODE_H });
-      return;
-    }
-    let sumY = 0;
-    for (const c of g.children) {
-      layout(c);
-      const childType = graph.get(c)?.type;
-      edges.push({ from: id, to: c, type: childType === "概念" || childType === "文献" ? "concept" : "skeleton" });
-      sumY += layouts.get(c)?.y || 0;
-    }
-    layouts.set(id, { y: sumY / g.children.length, h: heightOf.get(id) || NODE_H });
-  };
-  layout(rootId);
-
+  // 先构造从 root 可达的生成树（每个节点只访问一次，环和重复边被忽略）。
+  const order = [];
   const depthOf = new Map();
-  const assignX = (id, d) => {
-    depthOf.set(id, d);
-    const g = graph.get(id);
-    if (!g) return;
-    for (const c of g.children) assignX(c, d + 1);
-  };
-  assignX(rootId, 0);
+  const treeChildren = new Map();
+  const seen = new Set();
+  if (graph.has(rootId)) {
+    const stack = [{ id: rootId, depth: 0 }];
+    seen.add(rootId);
+    while (stack.length > 0) {
+      const { id, depth } = stack.pop();
+      const g = graph.get(id);
+      if (!g) continue;
+      order.push(id);
+      depthOf.set(id, depth);
+      const kids = [];
+      const childSeen = new Set();
+      for (const child of Array.isArray(g.children) ? g.children : []) {
+        if (!child || child === id || !graph.has(child) || seen.has(child) || childSeen.has(child)) continue;
+        childSeen.add(child);
+        seen.add(child);
+        kids.push(child);
+      }
+      treeChildren.set(id, kids);
+      for (let index = kids.length - 1; index >= 0; index -= 1) {
+        stack.push({ id: kids[index], depth: depth + 1 });
+      }
+    }
+  }
+
+  // 叶子按原有先序顺序分配 y，保证平移/间距与旧算法一致。
+  for (const id of order) {
+    const kids = treeChildren.get(id) || [];
+    if (kids.length > 0) continue;
+    const y = cursorY;
+    cursorY += (heightOf.get(id) || NODE_H) + V_GAP;
+    layouts.set(id, { y, h: heightOf.get(id) || NODE_H });
+  }
+  const childEdgeSeen = new Set();
+  // 逆先序即为“子节点先于父节点”的后序：自底向上求父节点均值和边。
+  for (let index = order.length - 1; index >= 0; index -= 1) {
+    const id = order[index];
+    const kids = treeChildren.get(id) || [];
+    if (kids.length === 0) continue;
+    let sumY = 0;
+    for (const child of kids) {
+      const childLayout = layouts.get(child);
+      if (!childLayout) continue;
+      const childType = graph.get(child)?.type;
+      const edgeKey = `${id}\u0000${child}`;
+      if (!childEdgeSeen.has(edgeKey)) {
+        childEdgeSeen.add(edgeKey);
+        edges.push({ from: id, to: child, type: childType === "概念" || childType === "文献" ? "concept" : "skeleton" });
+      }
+      sumY += childLayout.y;
+    }
+    const childLayouts = kids.map((child) => layouts.get(child)).filter(Boolean);
+    const y = childLayouts.length > 0 ? sumY / childLayouts.length : 0;
+    layouts.set(id, { y, h: heightOf.get(id) || NODE_H });
+  }
 
   const nodeLayouts = new Map();
   for (const [id, l] of layouts) {
     const depth = depthOf.get(id) || 0;
     nodeLayouts.set(id, { x: depth * (NODE_W + H_GAP), y: l.y, depth, height: l.h });
   }
+  const relEdgeSeen = new Set();
   for (const e of relEdges || []) {
-    if (layouts.has(e.from) && layouts.has(e.to)) edges.push({ from: e.from, to: e.to, type: "rel", rel: e.rel });
+    if (!e || e.from === e.to) continue;
+    if (!layouts.has(e.from) || !layouts.has(e.to)) continue;
+    const edgeKey = `${e.from}\u0000${e.to}`;
+    if (relEdgeSeen.has(edgeKey)) continue;
+    relEdgeSeen.add(edgeKey);
+    edges.push({ from: e.from, to: e.to, type: "rel", rel: e.rel });
   }
   return { nodeLayouts, edges };
 }
@@ -3815,7 +4303,7 @@ function renderTreeGraph(opts) {
   const { graph, relEdges } = buildGraphNodes(nodes, rootId);
   if (!graph.has(rootId)) return null;
 
-  const { nodeLayouts, edges } = tidyLayout(graph, rootId, relEdges);
+  const { nodeLayouts, edges } = computeTreeLayout(graph, rootId, relEdges);
 
   let maxX = 0;
   let maxY = 0;
@@ -4124,6 +4612,7 @@ function setupCanvasPanZoom({ canvas, wrap, panRef, signal }) {
 exports.esc = esc;
 exports.childrenOf = childrenOf;
 exports.buildGraphNodes = buildGraphNodes;
+exports.computeTreeLayout = computeTreeLayout;
 exports.renderTreeGraph = renderTreeGraph;
 exports.setupCanvasPanZoom = setupCanvasPanZoom;
 exports.NODE_W = NODE_W;
@@ -4401,7 +4890,7 @@ function GraphCanvas({ layout, filter, selectedId, onSelect, onHover }) {
   );
 }
 
-function GraphPage({ forestId, forests, initialScope = "all", onOpenForest, onOpenConcept, onOpenNode }) {
+function GraphPage({ forestId, forests, initialScope = "all", area = "library", onOpenForest, onOpenConcept, onOpenNode }) {
   const hasForest = Boolean(forestId);
   const [scope, setScope] = useState(hasForest ? initialScope : "all");
   const [filter, setFilter] = useState("");
@@ -4418,8 +4907,8 @@ function GraphPage({ forestId, forests, initialScope = "all", onOpenForest, onOp
 
   const resource = useResource(
     () =>
-      api(`/graph?scope=${scope === "paper" ? "paper" : "all"}${scope === "paper" ? `&forest=${encodeURIComponent(forestId)}` : ""}`),
-    [scope, forestId],
+      api(`/graph?scope=${scope === "paper" ? "paper" : "all"}${scope === "paper" ? `&forest=${encodeURIComponent(forestId)}` : ""}`, { area }),
+    [scope, forestId, area],
   );
   const data = resource.data;
   const layout = useMemo(() => (data?.ok ? layoutGraph(data.nodes ?? [], data.edges ?? []) : null), [data]);
@@ -4852,17 +5341,20 @@ const React = __default_React.default ?? __default_React;
 const { Button, EmptyState, IconButton, Markdown, Segmented, Spinner, cx, formatNumber, useResource } = __require("src/client/components.js");
 const { IconBook, IconChevronDown, IconDownload, IconTree } = __require("src/client/icons.js");
 const { api, fileUrl } = __require("src/client/http.js");
-const { extractHeadings } = __require("src/client/markdown.js");
+const { extractHeadings, splitLeadingTitle } = __require("src/client/markdown.js");
 
 const h = React.createElement;
 const { useEffect, useMemo, useRef, useState } = React;
 
-function ReaderPage({ papers, paperId, lang, onSelectPaper, onLang, onOpenForest }) {
+function ReaderPage({ papers, paperId, lang, area = "library", onSelectPaper, onLang, onOpenForest }) {
   const paper = papers.find((item) => item.id === paperId);
-  const resource = useResource(() => api(`/reader?forest=${encodeURIComponent(paperId)}&lang=${lang}`), [paperId, lang]);
+  const resource = useResource(() => api(`/reader?forest=${encodeURIComponent(paperId)}&lang=${lang}`, { area }), [paperId, lang, area]);
   const data = resource.data;
   const content = data?.ok ? data.content || "" : "";
-  const headings = useMemo(() => extractHeadings(content).filter((heading) => heading.level <= 3), [content]);
+  const split = useMemo(() => splitLeadingTitle(content), [content]);
+  const displayContent = split.content;
+  const displayTitle = split.title || data?.paper?.title || paper?.title;
+  const headings = useMemo(() => extractHeadings(displayContent).filter((heading) => heading.level <= 3), [displayContent]);
   const [progress, setProgress] = useState(0);
   const [activeId, setActiveId] = useState("");
   const [fontScale, setFontScale] = useState(1);
@@ -4948,7 +5440,7 @@ function ReaderPage({ papers, paperId, lang, onSelectPaper, onLang, onOpenForest
         data?.file
           ? h(
               "a",
-              { className: "pf-btn pf-btn-ghost pf-btn-sm", href: fileUrl(data.file, true), target: "_blank", rel: "noreferrer" },
+              { className: "pf-btn pf-btn-ghost pf-btn-sm", href: fileUrl(data.file, true, area), target: "_blank", rel: "noreferrer" },
               h(IconDownload, { size: 14 }),
               h("span", { className: "pf-btn-label" }, "下载"),
             )
@@ -5004,7 +5496,7 @@ function ReaderPage({ papers, paperId, lang, onSelectPaper, onLang, onOpenForest
                   "header",
                   { className: "pf-reader-article-head" },
                   h("span", { className: "pf-eyebrow" }, paper?.kind === "survey" ? "Survey" : "Paper"),
-                  h("h1", null, data.paper?.title || paper?.title),
+                  h("h1", null, displayTitle),
                   h(
                     "p",
                     null,
@@ -5012,7 +5504,7 @@ function ReaderPage({ papers, paperId, lang, onSelectPaper, onLang, onOpenForest
                     data.truncated ? " · 已截断" : "",
                   ),
                 ),
-                h(Markdown, { content, baseDir: data.dir, className: "pf-reader-md" }),
+                h(Markdown, { content: displayContent, baseDir: data.dir, className: "pf-reader-md", area }),
               ),
             ),
           ),
@@ -5026,8 +5518,9 @@ exports.ReaderPage = ReaderPage;
 const __default_React = __interop(__require("react"));
 const React = __default_React.default ?? __default_React;
 const { Button, Drawer, IconButton, Markdown, Modal, SearchField, Spinner, basename, cx, formatNumber, timeAgo, useResource } = __require("src/client/components.js");
-const { ForestMark, IconAlert, IconBook, IconCheck, IconChevronRight, IconClose, IconDownload, IconFolder, IconGraph, IconInfo, IconReader, IconRefresh, IconSearch, IconSettings, IconSpark, IconTree, IconUpload } = __require("src/client/icons.js");
+const { ForestMark, IconAlert, IconBook, IconCards, IconCheck, IconChevronRight, IconClose, IconDownload, IconFolder, IconGraph, IconInfo, IconPen, IconReader, IconRefresh, IconSearch, IconSettings, IconSpark, IconTree, IconUpload } = __require("src/client/icons.js");
 const { api, fileUrl, uploadUrl } = __require("src/client/http.js");
+const { RAIL_ITEMS } = __require("src/client/nav.js");
 
 const h = React.createElement;
 const { useEffect, useMemo, useRef, useState } = React;
@@ -5137,16 +5630,20 @@ function SetupView({ settings, busy, error, onConnect, onRetry }) {
   );
 }
 
-function Rail({ view, forestId, overview, onNavigate, onSearch, onSettings, onOpenPapers }) {
-  const papers = overview?.forests ?? [];
+function Rail({ view, forestId, overview, writingOverview, area = "library", onNavigate, onSearch, onSettings, onOpenPapers }) {
+  const activeOverview = area === "writing" ? writingOverview : overview;
+  const papers = activeOverview?.forests ?? [];
   const paper = papers.find((item) => item.id === forestId);
-  const items = [
-    { id: "overview", label: "概览", hint: "Overview", icon: IconSpark },
-    { id: "papers", label: "论文", hint: "Current", icon: IconBook },
-    { id: "library", label: "森林", hint: `${formatNumber(overview?.counts?.papers)} 篇`, icon: IconTree },
-    { id: "graph", label: "概念网络", hint: `${formatNumber(overview?.counts?.concepts)} 概念`, icon: IconGraph },
-    { id: "reader", label: "精读", hint: "Reader", icon: IconReader },
-  ];
+  const icons = {
+    overview: IconSpark,
+    library: IconBook,
+    writing: IconPen,
+    papers: IconCards,
+    forest: IconTree,
+    reader: IconReader,
+    graph: IconGraph,
+  };
+  const items = RAIL_ITEMS.map((item) => ({ ...item, hint: item.hint(overview, writingOverview, area), icon: icons[item.id] }));
   return h(
     "aside",
     { className: "pf-rail" },
@@ -5186,7 +5683,7 @@ function Rail({ view, forestId, overview, onNavigate, onSearch, onSettings, onOp
     paper
       ? h(
           "button",
-          { type: "button", className: "pf-rail-current", onClick: onOpenPapers, title: "查看论文记录" },
+          { type: "button", className: "pf-rail-current", onClick: () => (area === "writing" ? onNavigate("forest") : onOpenPapers?.()), title: area === "writing" ? "打开当前森林" : "查看论文面板" },
           h(
             "span",
             { className: "pf-rail-current-head" },
@@ -5195,11 +5692,11 @@ function Rail({ view, forestId, overview, onNavigate, onSearch, onSettings, onOp
           ),
           h("strong", { title: paper.title }, paper.title),
           h("span", { className: "pf-rail-current-meta" }, `${paper.treeCount} 棵树 · ${paper.conceptCount} 概念`),
-          h("span", { className: "pf-rail-current-link" }, "论文记录"),
+          h("span", { className: "pf-rail-current-link" }, area === "writing" ? "打开森林" : "论文面板"),
         )
       : h(
           "button",
-          { type: "button", className: "pf-rail-current is-empty", onClick: onOpenPapers, title: "查看论文记录" },
+          { type: "button", className: "pf-rail-current is-empty", onClick: () => (area === "writing" ? onNavigate("writing") : onOpenPapers?.()), title: area === "writing" ? "前往论文写作" : "查看论文面板" },
           h(IconTree, { size: 18 }),
           h("span", null, papers.length ? "选择一篇论文开始" : "还没有论文"),
         ),
@@ -5208,9 +5705,9 @@ function Rail({ view, forestId, overview, onNavigate, onSearch, onSettings, onOp
       { className: "pf-rail-foot" },
       h(
         "div",
-        { className: "pf-rail-root", title: overview?.root },
-        h("span", { className: cx("pf-status-dot", overview?.warnings?.length ? "is-warn" : "is-ok") }),
-        h("span", null, basename(overview?.root) || "未连接"),
+        { className: "pf-rail-root", title: activeOverview?.root || overview?.root },
+        h("span", { className: cx("pf-status-dot", activeOverview?.warnings?.length ? "is-warn" : "is-ok") }),
+        h("span", null, basename(activeOverview?.root) || "未连接"),
       ),
       h(IconButton, { label: "设置", icon: h(IconSettings, { size: 17 }), onClick: onSettings }),
     ),
@@ -5218,7 +5715,7 @@ function Rail({ view, forestId, overview, onNavigate, onSearch, onSettings, onOp
 }
 
 function Topbar({ view, paper, onHome, onPaper, onSearch, onRefresh, onSettings, busy }) {
-  const labels = { overview: "概览", papers: "论文记录", library: "论文库", forest: "论文详情", graph: "概念网络", reader: "精读" };
+  const labels = { overview: "概览", papers: "论文面板", library: "论文库", writing: "论文写作", forest: "森林", graph: "概念网络", reader: "精读" };
   const showPaper = Boolean(paper) && (view === "forest" || view === "reader");
   return h(
     "header",
@@ -5251,13 +5748,13 @@ function Highlight({ text, query }) {
   return [value.slice(0, index), h("mark", { key: "m" }, value.slice(index, index + q.length)), value.slice(index + q.length)];
 }
 
-function SearchOverlay({ open, onClose, papers, onNavigate }) {
+function SearchOverlay({ open, onClose, papers, onNavigate, area = "library" }) {
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const resource = useResource(
-    () => (query ? api(`/search?q=${encodeURIComponent(query)}&limit=30`) : Promise.resolve({ ok: true, results: [] })),
-    [query],
+    () => (query ? api(`/search?q=${encodeURIComponent(query)}&limit=30`, { area }) : Promise.resolve({ ok: true, results: [] })),
+    [query, area],
   );
 
   useEffect(() => {
@@ -5550,6 +6047,7 @@ function SettingsDrawer({ open, onClose, focus, settings, validation, busy, onSa
             ),
             h("p", null, `${formatNumber(status.counts?.papers)} 篇论文 · ${formatNumber(status.counts?.trees)} 棵树 · ${formatNumber(status.counts?.nodes)} 个节点`),
             h("p", { className: "pf-muted" }, `索引：${timeAgo(status.indexedAt)}`),
+            settings?.writingRoot ? h("p", { className: "pf-muted" }, `论文写作区：${settings.writingRoot}`) : null,
             status.warnings?.length
               ? h("ul", { className: "pf-warning-list" }, status.warnings.slice(0, 5).map((warning, index) => h("li", { key: index }, warning)))
               : null,
@@ -5636,10 +6134,10 @@ function SettingsDrawer({ open, onClose, focus, settings, validation, busy, onSa
   );
 }
 
-function ConceptDrawer({ conceptId, onClose, onOpenForest, onOpenNode, onConcept }) {
+function ConceptDrawer({ conceptId, area = "library", onClose, onOpenForest, onOpenNode, onConcept }) {
   const resource = useResource(
-    () => (conceptId ? api(`/concept/${encodeURIComponent(conceptId)}`) : Promise.resolve(null)),
-    [conceptId],
+    () => (conceptId ? api(`/concept/${encodeURIComponent(conceptId)}`, { area }) : Promise.resolve(null)),
+    [conceptId, area],
   );
   const data = resource.data;
   const concept = data?.ok ? data.concept : null;
@@ -5673,13 +6171,13 @@ function ConceptDrawer({ conceptId, onClose, onOpenForest, onOpenNode, onConcept
             concept.file
               ? h(
                   "a",
-                  { className: "pf-btn pf-btn-ghost pf-btn-sm pf-concept-file", href: fileUrl(concept.file, true), target: "_blank", rel: "noreferrer" },
+                  { className: "pf-btn pf-btn-ghost pf-btn-sm pf-concept-file", href: fileUrl(concept.file, true, area), target: "_blank", rel: "noreferrer" },
                   h(IconDownload, { size: 14 }),
                   h("span", { className: "pf-btn-label" }, "下载概念文件"),
                 )
               : null,
             concept.body
-              ? h(Markdown, { content: concept.body, baseDir: concept.file ? concept.file.replace(/[^/]+$/, "") : "" })
+              ? h(Markdown, { content: concept.body, baseDir: concept.file ? concept.file.replace(/[^/]+$/, "") : "", area })
               : null,
             concept.links?.length
               ? h(
@@ -5766,6 +6264,116 @@ exports.Topbar = Topbar;
 exports.SearchOverlay = SearchOverlay;
 exports.SettingsDrawer = SettingsDrawer;
 exports.ConceptDrawer = ConceptDrawer;
+
+},
+"src/client/nav.js": function (module, exports, __require) {
+/**
+ * 侧栏导航元数据与目标解析（纯函数，不依赖 React，便于单元测试）。
+ */
+
+function formatCount(value) {
+  return new Intl.NumberFormat("zh-CN").format(Number(value) || 0);
+}
+
+const RAIL_ITEMS = [
+  { id: "overview", label: "概览", hint: () => "Overview" },
+  { id: "library", label: "论文库", hint: (overview) => `${formatCount(overview?.counts?.papers)} 篇` },
+  { id: "writing", label: "论文写作", hint: (_overview, writing) => `${formatCount(writing?.counts?.papers)} 篇` },
+  { id: "papers", label: "论文面板", hint: () => "Current" },
+  { id: "forest", label: "森林", hint: () => "Forest" },
+  { id: "reader", label: "精读", hint: () => "Reader" },
+  { id: "graph", label: "概念网络", hint: (overview, writingOverview, area) => `${formatCount((area === "writing" ? writingOverview : overview)?.counts?.concepts)} 概念` },
+];
+
+function resolveRailTarget(id, { papers = [], forestId = "", area = "library" } = {}) {
+  const list = Array.isArray(papers) ? papers : [];
+  const isWriting = area === "writing";
+  const currentPaperId = () => {
+    if (forestId && list.some((paper) => paper?.id === forestId)) return forestId;
+    return list.find((paper) => paper?.id)?.id || "";
+  };
+  if (id === "library") return { view: "library" };
+  if (id === "writing") return { view: "writing" };
+  if (id === "papers") return { view: "papers" };
+  if (id === "graph") return { view: "graph" };
+  if (id === "reader" || id === "forest") {
+    const paperId = currentPaperId();
+    if (!paperId) {
+      return {
+        view: isWriting ? "writing" : "library",
+        notice: isWriting ? "论文写作区还没有论文" : "论文库里还没有论文",
+      };
+    }
+    return { view: id, paperId };
+  }
+  return { view: "overview" };
+}
+
+exports.resolveRailTarget = resolveRailTarget;
+exports.RAIL_ITEMS = RAIL_ITEMS;
+
+},
+"src/client/error-boundary.js": function (module, exports, __require) {
+const __default_React = __interop(__require("react"));
+const React = __default_React.default ?? __default_React;
+
+const h = React.createElement;
+
+/**
+ * 控制台/页面级错误边界。
+ * React 只在渲染与生命周期阶段把异常交给这里；事件回调与异步任务仍需各自兜底。
+ */
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+    this.reset = this.reset.bind(this);
+  }
+
+  static getDerivedStateFromError(error) {
+    return { error: error ?? new Error("Unknown render error") };
+  }
+
+  componentDidCatch(error, info) {
+    try {
+      this.props.onError?.(error, info);
+    } catch {
+      // Logging must never turn one failure into two.
+    }
+  }
+
+  reset() {
+    const { onReset } = this.props;
+    if (typeof onReset === "function") {
+      onReset();
+      return;
+    }
+    this.setState({ error: null });
+  }
+
+  render() {
+    const { error } = this.state;
+    if (!error) return this.props.children;
+    const message = error?.message || String(error);
+    return h(
+      "div",
+      { className: "pf-crash", role: "alert" },
+      h("div", { className: "pf-crash-card" },
+        h("div", { className: "pf-crash-mark", "aria-hidden": "true" }, "!"),
+        h("h2", null, this.props.title || "这个区域出了点问题"),
+        h("p", null, this.props.description || "页面渲染时遇到异常。可以先重试；如果仍然失败，请切换到其他页面。"),
+        h("p", { className: "pf-crash-detail" }, message),
+        h(
+          "button",
+          { type: "button", className: "pf-btn pf-btn-primary pf-btn-md", onClick: this.reset },
+          this.props.resetLabel || "重试",
+        ),
+      ),
+    );
+  }
+}
+
+exports.ErrorBoundary = ErrorBoundary;
 
 }
     };

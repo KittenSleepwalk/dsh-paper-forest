@@ -23,6 +23,7 @@
   python setup.py --source huggingface                 # 换下载源
 """
 import argparse
+import datetime
 import json
 import os
 import shutil
@@ -35,6 +36,7 @@ sys.dont_write_bytecode = True  # 不在插件技能目录写 __pycache__
 import env_config
 from env_config import (mineru_root, models_dir, output_dir, mineru_config,
                         venv_python, cache_dir, get)
+from filelock import FileLock
 
 TORCH_INDEX = "https://download.pytorch.org/whl/cu128"
 
@@ -177,6 +179,43 @@ def print_check(result):
     return 1
 
 
+def collect_artifacts():
+    return {
+        "mineru_root": mineru_root(),
+        "venv": env_config.venv_exists(),
+        "mineru_config": bool(mineru_config()) and os.path.isfile(mineru_config()),
+        "mineru_models": env_config.has_models(),
+        "model_source": get("model_source") or "",
+    }
+
+
+def acquire_setup_lock(root):
+    """非阻塞获取安装锁；返回已持有的 FileLock 或 None（另一个会话正在安装）。"""
+    os.makedirs(env_config.state_dir(root), exist_ok=True)
+    lock = FileLock(env_config.setup_lock_path(root))
+    return lock if lock.acquire() else None
+
+
+def run_register_only(root, source):
+    cfg = build_config(root, source)
+    target = write_runtime_config(cfg)
+    env_config.activate_config(cfg, path=target)
+    print(f"[setup] 运行时配置已写入: {target}")
+    print(f"[setup] MinerU 根目录: {mineru_root()}")
+    problems = env_config.structural_problems()
+    if problems:
+        error = "登记校验未通过：" + "；".join(problems)
+        env_config.write_ready_marker("failed", root=root, model_source=source,
+                                      artifacts=collect_artifacts(), error=error)
+        print("[setup] 本地模型环境尚未就绪（register-only 校验未通过）：")
+        for item in problems:
+            print(f"  - {item}")
+        return 1
+    env_config.write_ready_marker("ready", root=root, model_source=source,
+                                  artifacts=collect_artifacts())
+    return print_check(env_config.check())
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -201,28 +240,76 @@ def main():
             parser.error("缺少 --root：请指定 MinerU 安装目录（如 --root D:/tools/MinerU）；"
                          "已有安装在别处时用 --register-only --root <目录> 登记")
     source = args.source or get("model_source") or env_config.template_config()["model_source"]
-    cfg = build_config(root, source)
-    target = write_runtime_config(cfg)
-    env_config.activate_config(cfg, path=target)
-    print(f"[setup] 运行时配置已写入: {target}")
-    print(f"[setup] MinerU 根目录: {mineru_root()}")
 
     if args.register_only:
-        return print_check(env_config.check())
+        lock = acquire_setup_lock(root)
+        if lock is None:
+            print("[setup] 另一个会话正在安装/登记本地模型环境，本进程退出（不做任何改动）。")
+            return 3
+        try:
+            return run_register_only(root, source)
+        finally:
+            lock.release()
 
-    os.makedirs(models_dir(), exist_ok=True)
-    os.makedirs(output_dir(), exist_ok=True)
-    python = create_venv()
-    install_deps(python)
-    write_mineru_config(python, source)
-    if args.venv_only:
-        clean()
-        print(f"[setup] 完成（--venv-only：未下载模型，之后重跑 setup.py 可补齐）。venv: {python}")
-        return 0
-    download_models(python, source)
-    clean()
-    print(f"[setup] 完成。venv: {python}")
-    return print_check(env_config.check())
+    lock = acquire_setup_lock(root)
+    if lock is None:
+        result = env_config.check()
+        print("[setup] 另一个会话正在安装本地模型环境，本进程不重复安装。")
+        if result.get("state_message"):
+            print(f"  - {result['state_message']}")
+        return 3
+    started_at = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    try:
+        cfg = build_config(root, source)
+        target = write_runtime_config(cfg)
+        env_config.activate_config(cfg, path=target)
+        print(f"[setup] 运行时配置已写入: {target}")
+        print(f"[setup] MinerU 根目录: {mineru_root()}")
+        env_config.write_ready_marker("installing", root=root, model_source=source,
+                                      started_at=started_at)
+        try:
+            os.makedirs(models_dir(), exist_ok=True)
+            os.makedirs(output_dir(), exist_ok=True)
+            python = create_venv()
+            install_deps(python)
+            write_mineru_config(python, source)
+            if args.venv_only:
+                clean()
+                env_config.write_ready_marker(
+                    "failed", root=root, model_source=source, started_at=started_at,
+                    artifacts=collect_artifacts(),
+                    error="仅安装了环境与依赖（--venv-only），未下载模型权重；"
+                          "请重跑 setup.py --root <安装目录> 补齐")
+                print(f"[setup] 完成（--venv-only：未下载模型，之后重跑 setup.py 可补齐）。venv: {python}")
+                return 0
+            download_models(python, source)
+            clean()
+            problems = env_config.structural_problems()
+            if problems:
+                error = "安装流程结束但环境检查未通过：" + "；".join(problems)
+                env_config.write_ready_marker(
+                    "failed", root=root, model_source=source, started_at=started_at,
+                    artifacts=collect_artifacts(), error=error)
+                print("[setup] 本地模型环境尚未就绪：")
+                for item in problems:
+                    print(f"  - {item}")
+                return 1
+            env_config.write_ready_marker(
+                "ready", root=root, model_source=source, started_at=started_at,
+                artifacts=collect_artifacts())
+            print(f"[setup] 完成。venv: {python}")
+            return print_check(env_config.check())
+        except BaseException as exc:
+            detail = f"{type(exc).__name__}: {exc}" if str(exc) else type(exc).__name__
+            try:
+                env_config.write_ready_marker(
+                    "failed", root=root, model_source=source, started_at=started_at,
+                    artifacts=collect_artifacts(), error=f"安装中断: {detail}")
+            except Exception:  # noqa: BLE001 - 标记写入失败不掩盖原始异常
+                pass
+            raise
+    finally:
+        lock.release()
 
 
 if __name__ == "__main__":

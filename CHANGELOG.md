@@ -2,6 +2,34 @@
 
 Version history of `@kittensleepwalk/dsh-paper-forest`.
 
+## v1.6.0
+
+- 适配 DeepSeek Harness 0.4（`engines.dsh: >=0.4.0-rc.1`）：客户端改由 `@deepseek-ai/dsh-client-ui-react` 提供 React，注册到 0.4 的 `sidebar.panellist`、`main` 与 `plugins.bundle.settings` 槽位；插件详情「设置」页直接展示论文森林说明。
+- 设置页改版为带个人徽记的紧凑页头与三步引导卡片，新增 `assets/emblem.png`、`icon.png`（带金色羽毛与黑猫边框的专属图标），移除旧的 `icon.svg`。
+- 本版并入原 v1.5.6 的写作树增强（解析参考、frontmatter、`write_refs`、`read` 返回 frontmatter 与 `file`）。
+- 修复 `apply` 在客户端热重载后不更新已注入样式的问题。
+
+## v1.5.6
+
+- 写作树接入解析参考，修复新建论文写作树「瞎写」、详细页没有形像的问题：
+  - `paper-writing` 技能（1.1.0）新增强制「结构参考（写树前必读）」：研究论文读 `R01-AAYN`（`master.pmeta` + 代表 skeleton），综述读 `S01-FMAgent-Survey`（`c01-execution.pmeta` + 代表 skeleton + `agents.json`）；新增「写作树详细页格式（必须）」：森林/pmeta/骨架 frontmatter、四层 `## 一句话 / 通俗解释 / 学术表述 / 原文摘录`、研究论文 `tag:"文献"` 节点与综述 `write_refs` 登记、`read` 复核与 `validate`。
+  - `write_tree`/`write_node` 写骨架 frontmatter（`id/type/title/tag/summary/status` 及可选 `confidence/anchor/refs/sources`）；`write_tree` 强制节点 tag 与 summary 必填并返回 `warnings`（无 `##` 分节、缺四层、summary 与标题相同）；`write_node` 仅传正文时保留既有 frontmatter，旧骨架无 frontmatter 时按 pmeta 补建；概念节点字段受限并指向 `write_concept`。
+  - 新增 `write_refs`（写作区综述专用）：在 `agents.json` 登记 `role:"reference"` 被引论文，给库内研究论文 `forestId` 自动带出 `name/source`，返回 parsed/pending；`read` 动作回传节点 `frontmatter` 与 `file`。
+  - 主技能（4.4.0）补「骨架 Markdown frontmatter」契约与写作区参考说明；新增/更新 `test/writing.test.mjs` 覆盖 frontmatter、四层警告、`write_refs` 与引用匹配。
+
+## v1.5.5
+
+- 修复本地解析队列在 Windows 上弹出空白命令行窗口：无控制台的 backend worker 拉起的 venv 阶段进程（`run_in_venv`）、MinerU 子进程与图片描述子进程现在统一带 `CREATE_NO_WINDOW`；MinerU 改由 `python -P -m mineru.cli.client` 直接启动，避免插件 `scripts/filelock.py` 遮蔽第三方 `filelock` 包。解析成功与失败路径、`submit`/`wait` 全流程监控无新可见窗口。
+
+## v1.5.4
+
+- 跨会话本地解析协调：新增全局解析队列（`parse_queue.py`）与单 worker（`parse_worker.py`），多会话解析不同论文时串行排队、**按会话轮转**，不再并发抢显存或静默回退 CPU；任务幂等（同会话+同 PDF+同选项返回同一任务号），异常中断自动回收（最多 3 次尝试），空闲 10 分钟退出、下次提交自动拉起。
+- 逐 PDF 结果流：`pdf_pipeline.py` 新增 `submit` / `wait` / `status` 子命令，每个 PDF 完成即写结果记录，`wait --session ... --timeout 60 --json` 每次取走一个，取走后删除；旧 `--pdf/--input` 用法保留（提交后阻塞等待），但失败/部分失败会返回非零退出码（1/4），不再吞错。每个任务输出隔离到 `<output>/<task_id>/attempt-<n>/`，同名 PDF 不再互相覆盖。
+- 模型环境就绪标记与安装互斥：`setup.py` 全程持有 `<mineru_root>/.paper-forest/setup.lock` 并写 `<mineru_root>/.paper-forest/ready.json`（`installing` → `ready`，失败/中断写 `failed` 与原因，`--venv-only` 记为未完成）；`env_config.py check()` 新增 `state`（`ready/legacy_ready/installing/failed/missing`）与 `warnings`，`installing` 且安装锁存活时解析/安装直接以退出码 3 结束并提示等待（不重复安装、不误报"没下载"）；`--register-only` 校验通过后写 `ready`。旧安装无标记时按 `legacy_ready` 兼容。
+- 公式缓存并发安全：新增 `cache_util.py`（`<cache>.lock` 加锁后重读合并再原子写），`latex_worker.py` 只合并新增条目，避免多任务/多进程写缓存互相覆盖；md 改为原子写。新增 `filelock.py`（Windows `msvcrt` / POSIX `flock`，仅标准库）。
+- 兼容 MinerU 2.x 的嵌套输出目录（`<out>/<pdf名>/<auto>/xxx.md` 自动拍平）；`mineru_worker.py` 按安装配置显式注入 `MINERU_MODEL_SOURCE`，避免离线/被墙时 MinerU 默认走 huggingface 卡在 layoutreader 联网下载。
+- 更新主技能、`mineru-latex-ocr` SKILL 与 FAQ（多会话队列、`installing/failed/missing` 分支、退出码）；新增 `test/parse-queue.test.mjs` 与 `test/parse_queue_selftest.py`（队列幂等/轮转/消费/回收/就绪状态/安装锁/缓存合并/阶段结果）。
+
 ## v1.5.3
 
 - 修复 `mineru-latex-ocr` 本地模型路径来源：不再在插件技能内硬编码/推荐 `~/.agents` 安装位置，统一由运行时配置 `<DSH_HOME>/paper-forest/mineru-env.json`（可用 `MINERU_CONFIG` 指定）驱动；插件内 `config.json` 只保留模型清单模板。

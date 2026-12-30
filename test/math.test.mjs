@@ -60,3 +60,25 @@ test("mathbb letters map to double-struck glyphs", () => {
   assert.match(html, /𝔼/);
   assert.match(html, /ℝ/);
 });
+
+test("malformed environments never trap the parser in an infinite loop", { timeout: 2000 }, () => {
+  assert.match(renderTex(String.raw`\begin{matrix} } \end{matrix}`, { display: true }), /tex-array|tex-fallback/);
+  assert.match(renderTex(String.raw`\sqrt[}]{x}`, {}), /tex-sqrt|tex-fallback/);
+  const cellScript = renderTex(String.raw`\begin{matrix} _x & y \\ a & b \end{matrix}`, { display: true });
+  assert.match(cellScript, /tex-array/);
+  assert.equal((cellScript.match(/<tr>/g) ?? []).length, 2);
+});
+
+test("excessively deep TeX falls back to escaped source", { timeout: 2000 }, () => {
+  const deep = `${"{".repeat(120)}x${"}".repeat(120)}`;
+  const html = renderTex(deep, {});
+  assert.match(html, /tex-fallback/);
+  assert.ok(!html.includes("<script"));
+});
+
+test("malformed markdown math degrades without breaking the page", { timeout: 2000 }, () => {
+  const markdown = "前文\n\n$$\n\\begin{matrix} }\n$$\n\n后文";
+  const html = renderMarkdown(markdown);
+  assert.match(html, /pf-math-block/);
+  assert.match(html, /后文/);
+});

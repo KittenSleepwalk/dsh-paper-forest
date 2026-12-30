@@ -5,22 +5,103 @@ import { IconBack, IconGraph, IconReader } from "./icons.js";
 import { renderTreeGraph, setupCanvasPanZoom } from "./tree-canvas.js";
 
 const h = React.createElement;
+const MAX_NODE_DEPTH = 256;
+
+/** 把 pmeta 树摊平成节点 Map；祖先重复、自环与超深结构在这里直接止步。 */
+function buildNodeMap(root) {
+  const map = new Map();
+  if (!root || typeof root !== "object") return map;
+  const stack = [{ item: root, ancestors: new Set(), depth: 0 }];
+  while (stack.length > 0) {
+    const { item, ancestors, depth } = stack.pop();
+    if (!item || typeof item !== "object" || depth > MAX_NODE_DEPTH) continue;
+    const id = String(item.id ?? "").trim();
+    if (!id || ancestors.has(id) || map.has(id)) continue;
+    const nextAncestors = new Set(ancestors);
+    nextAncestors.add(id);
+    const childItems = logicalChildren(item, id, nextAncestors);
+    const childIds = [];
+    for (const child of childItems) {
+      if (!child || typeof child !== "object") continue;
+      const childId = String(child.id ?? "").trim();
+      if (!childId || nextAncestors.has(childId) || childIds.includes(childId)) continue;
+      childIds.push(childId);
+    }
+    map.set(id, {
+      id,
+      title: item.name || id,
+      tag: item.tag || "",
+      summary: item.summary || "",
+      address: item.address || "",
+      type: /概念/.test(item.tag || "") ? "concept" : "skeleton",
+      children: childIds,
+      links: [],
+    });
+    for (let index = childItems.length - 1; index >= 0; index -= 1) {
+      const child = childItems[index];
+      if (!child || typeof child !== "object") continue;
+      stack.push({ item: child, ancestors: nextAncestors, depth: depth + 1 });
+    }
+  }
+  return map;
+}
+
+// 综述数据可能把整棵树包在“与当前节点同 id”的外壳节点里。
+// 外壳不单独建节点，而是把它的 children 递进到当前节点这一层。
+function logicalChildren(item, ownId, ancestors) {
+  const result = [];
+  const pending = [];
+  const children = Array.isArray(item.children) ? item.children : [];
+  for (let index = children.length - 1; index >= 0; index -= 1) {
+    pending.push({ child: children[index], wrapperDepth: 0 });
+  }
+  while (pending.length > 0) {
+    const { child, wrapperDepth } = pending.pop();
+    if (!child || typeof child !== "object") continue;
+    const childId = String(child.id ?? "").trim();
+    if (!childId) continue;
+    if (ownId && childId === ownId) {
+      if (wrapperDepth >= MAX_NODE_DEPTH) continue;
+      const grandchildren = Array.isArray(child.children) ? child.children : [];
+      for (let index = grandchildren.length - 1; index >= 0; index -= 1) {
+        pending.push({ child: grandchildren[index], wrapperDepth: wrapperDepth + 1 });
+      }
+      continue;
+    }
+    if (ancestors.has(childId)) continue;
+    result.push(child);
+  }
+  return result;
+}
 
 /**
  * 森林页：移植自原网站的可视化树。
  * 布局/交互与 web 版保持一致：顶部论文头 + 树标签页，中间 SVG 画布（平移/缩放），
  * 右侧节点详情；点节点走 /paper-forest/api/node。
  */
-export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, onConcept, onBack }) {
+export function ForestPage({
+  forestId,
+  papers = [],
+  area = "library",
+  initialTreeId = "",
+  initialNodeId = "",
+  onOpenGraph,
+  onOpenReader,
+  onConcept,
+  onBack,
+}) {
   const [detail, setDetail] = useState(null);
   const [error, setError] = useState("");
   const [activeTreeId, setActiveTreeId] = useState("");
   const [activeId, setActiveId] = useState("");
   const [nodeDetail, setNodeDetail] = useState(null);
   const [loadingNode, setLoadingNode] = useState(false);
+  const [treeError, setTreeError] = useState("");
+  const [retryTick, setRetryTick] = useState(0);
   const canvasRef = useRef(null);
   const wrapRef = useRef(null);
   const panRef = useRef(null);
+  const initialSelectionRef = useRef("");
 
   useEffect(() => {
     let alive = true;
@@ -28,49 +109,52 @@ export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, o
     setError("");
     setActiveId("");
     setNodeDetail(null);
-    api(`forest/${encodeURIComponent(forestId)}`)
+    setLoadingNode(false);
+    setTreeError("");
+    initialSelectionRef.current = initialNodeId || "";
+    api(`forest/${encodeURIComponent(forestId)}`, { area })
       .then((res) => {
         if (!alive) return;
         if (!res?.ok) {
           setError(res?.reason || "读取论文森林失败");
           return;
         }
+        const trees = Array.isArray(res.trees) ? res.trees : [];
+        const wantedTree = initialTreeId && trees.some((item) => item.id === initialTreeId)
+          ? initialTreeId
+          : trees[0]?.id ?? "";
         setDetail(res);
-        setActiveTreeId(res.trees?.[0]?.id ?? "");
+        setActiveTreeId(wantedTree);
       })
       .catch((err) => alive && setError(err?.message || String(err)));
     return () => {
       alive = false;
     };
-  }, [forestId]);
+  }, [forestId, area, initialTreeId, initialNodeId]);
+
+  const selectTree = (treeId) => {
+    if (treeId === activeTreeId) return;
+    setActiveTreeId(treeId);
+    setActiveId("");
+    setNodeDetail(null);
+    setLoadingNode(false);
+    setTreeError("");
+  };
+  const retryTreeGraph = () => {
+    setTreeError("");
+    setRetryTick((tick) => tick + 1);
+  };
 
   const tree = useMemo(
     () => detail?.trees?.find((item) => item.id === activeTreeId) ?? detail?.trees?.[0] ?? null,
     [detail, activeTreeId],
   );
+  const treeForestId = tree?.forestId || forestId;
+  const treeKeyId = tree?.treeId || tree?.id || activeTreeId;
 
   const nodes = useMemo(() => {
     if (!tree?.root) return new Map();
-    const map = new Map();
-    const walk = (item) => {
-      if (!item?.id) return;
-      const children = Array.isArray(item.children) ? item.children : [];
-      if (!map.has(item.id)) {
-        map.set(item.id, {
-          id: item.id,
-          title: item.name || item.id,
-          tag: item.tag || "",
-          summary: item.summary || "",
-          address: item.address || "",
-          type: /概念/.test(item.tag || "") ? "concept" : "skeleton",
-          children: children.map((child) => child.id),
-          links: [],
-        });
-      }
-      children.forEach(walk);
-    };
-    walk(tree.root);
-    return map;
+    return buildNodeMap(tree.root);
   }, [tree]);
 
   useEffect(() => {
@@ -80,22 +164,29 @@ export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, o
     const controller = new AbortController();
     panRef.current = null;
     canvas.innerHTML = "";
-    const result = renderTreeGraph({
-      canvas,
-      wrap,
-      nodes,
-      rootId: tree.root.id,
-      activeNodeId: activeId,
-      currentType: detail?.paper?.kind,
-      treeTitle: tree.title,
-      onNodeClick: (id) => setActiveId(id),
-      signal: controller.signal,
-    });
-    setupCanvasPanZoom({ canvas, wrap, panRef, signal: controller.signal });
+    try {
+      const result = renderTreeGraph({
+        canvas,
+        wrap,
+        nodes,
+        rootId: tree.root.id,
+        activeNodeId: activeId,
+        currentType: detail?.paper?.kind,
+        treeTitle: tree.title,
+        onNodeClick: (id) => setActiveId(id),
+        signal: controller.signal,
+      });
+      if (result) setupCanvasPanZoom({ canvas, wrap, panRef, signal: controller.signal });
+      setTreeError("");
+    } catch (err) {
+      panRef.current = null;
+      canvas.innerHTML = "";
+      setTreeError(err?.message || String(err));
+    }
     return () => controller.abort();
     // 只在切换树时重建画布；选中态由单独 effect 处理。
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tree, nodes, detail?.paper?.kind]);
+  }, [tree, nodes, detail?.paper?.kind, retryTick]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -108,16 +199,26 @@ export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, o
   useEffect(() => {
     setActiveId("");
     setNodeDetail(null);
+    setLoadingNode(false);
   }, [activeTreeId]);
 
   useEffect(() => {
-    if (!activeId) {
+    if (!activeTreeId) return;
+    const pending = initialSelectionRef.current;
+    if (!pending) return;
+    initialSelectionRef.current = "";
+    if (nodes.has(pending)) setActiveId(pending);
+  }, [activeTreeId, nodes]);
+
+  useEffect(() => {
+    if (!activeId || !nodes.has(activeId)) {
       setNodeDetail(null);
+      setLoadingNode(false);
       return undefined;
     }
     let alive = true;
     setLoadingNode(true);
-    api(`node?forest=${encodeURIComponent(forestId)}&tree=${encodeURIComponent(activeTreeId)}&id=${encodeURIComponent(activeId)}`)
+    api(`node?forest=${encodeURIComponent(treeForestId)}&tree=${encodeURIComponent(treeKeyId)}&id=${encodeURIComponent(activeId)}`, { area })
       .then((res) => {
         if (!alive) return;
         setNodeDetail(res?.ok ? res : null);
@@ -127,7 +228,7 @@ export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, o
     return () => {
       alive = false;
     };
-  }, [activeId, forestId, activeTreeId]);
+  }, [activeId, treeForestId, treeKeyId, nodes, area]);
 
   if (error) {
     return h(
@@ -141,6 +242,7 @@ export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, o
   }
 
   const paper = detail.paper ?? {};
+  const hasReader = Boolean(paper.sources?.zh || paper.sources?.en);
   return h(
     "div",
     { className: "pf-fshell" },
@@ -157,8 +259,10 @@ export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, o
       h(
         "div",
         { className: "pf-factions" },
-        h(Button, { variant: "ghost", size: "sm", icon: h(IconGraph, { size: 15 }), onClick: () => onOpenGraph?.(forestId) }, "概念网络"),
-        h(Button, { variant: "ghost", size: "sm", icon: h(IconReader, { size: 15 }), onClick: () => onOpenReader?.(forestId) }, "精读原文"),
+        h(Button, { variant: "ghost", size: "sm", icon: h(IconGraph, { size: 15 }), onClick: () => onOpenGraph?.(treeForestId) }, "概念网络"),
+        hasReader && onOpenReader
+          ? h(Button, { variant: "ghost", size: "sm", icon: h(IconReader, { size: 15 }), onClick: () => onOpenReader?.(treeForestId) }, "精读原文")
+          : null,
       ),
     ),
     h(
@@ -171,7 +275,7 @@ export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, o
             key: item.id,
             type: "button",
             className: `pf-ftab${item.id === activeTreeId ? " is-active" : ""}`,
-            onClick: () => setActiveTreeId(item.id),
+            onClick: () => selectTree(item.id),
           },
           h("span", null, item.title || item.id),
           h("em", { className: "pf-ftab-count" }, item.nodeCount ?? "—"),
@@ -185,30 +289,45 @@ export function ForestPage({ forestId, papers = [], onOpenGraph, onOpenReader, o
       h(
         "div",
         { className: "pf-fstage", ref: wrapRef, tabIndex: 0, role: "region", "aria-label": "森林结构图，可拖动平移" },
-        nodes.size === 0
-          ? h("div", { className: "pf-fempty" }, "这棵树没有节点内容")
-          : null,
-        h("div", { className: "pf-fcanvas", ref: canvasRef }),
-        h("span", { className: "pf-fhint" }, "拖动平移 · Shift+滚轮左右 · Ctrl+滚轮缩放 · 方向键移动"),
-        h(
-          "div",
-          { className: "pf-fzoom" },
-          h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-fit", title: "全览整棵树" }, "⤢"),
-          h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-out", title: "缩小" }, "−"),
-          h("span", { className: "pf-fzoom-val" }, "100%"),
-          h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-in", title: "放大" }, "+"),
-        ),
+        treeError
+          ? h(
+              "div",
+              { className: "pf-fstage-fallback", role: "alert" },
+              h(EmptyState, {
+                icon: h(IconGraph, { size: 26 }),
+                title: "这棵树暂时画不出来",
+                description: `结构图绘制失败：${treeError}。页面其余内容不受影响，可以重试或换一棵树查看。`,
+                action: h(Button, { variant: "secondary", size: "sm", onClick: retryTreeGraph }, "重试绘制"),
+              }),
+            )
+          : h(
+              React.Fragment,
+              null,
+              nodes.size === 0
+                ? h("div", { className: "pf-fempty" }, "这棵树没有节点内容")
+                : null,
+              h("div", { className: "pf-fcanvas", ref: canvasRef }),
+              h("span", { className: "pf-fhint" }, "拖动平移 · Shift+滚轮左右 · Ctrl+滚轮缩放 · 方向键移动"),
+              h(
+                "div",
+                { className: "pf-fzoom" },
+                h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-fit", title: "全览整棵树" }, "⤢"),
+                h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-out", title: "缩小" }, "−"),
+                h("span", { className: "pf-fzoom-val" }, "100%"),
+                h("button", { type: "button", className: "pf-fzoom-btn pf-zoom-in", title: "放大" }, "+"),
+              ),
+            ),
       ),
-      h(
-        "aside",
-        { className: `pf-fdetail${nodeDetail || loadingNode ? " is-open" : ""}` },
-        h("button", { type: "button", className: "pf-fdetail-close", "aria-label": "收起详情", onClick: () => setActiveId("") }, "×"),
-        loadingNode
-          ? h("div", { className: "pf-fdetail-loading" }, h(Spinner, { size: 16 }))
-          : nodeDetail
-            ? h(NodeDetailPanel, { detail: nodeDetail, tree, onConcept, onSelectNode: (id) => setActiveId(id) })
-            : h("div", { className: "pf-fdetail-empty" }, "点击左侧节点查看详情"),
-      ),
+      nodeDetail || loadingNode
+        ? h(
+            "aside",
+            { className: "pf-fdetail is-open" },
+            h("button", { type: "button", className: "pf-fdetail-close", "aria-label": "收起详情", onClick: () => setActiveId("") }, "×"),
+            loadingNode
+              ? h("div", { className: "pf-fdetail-loading" }, h(Spinner, { size: 16 }))
+              : h(NodeDetailPanel, { detail: nodeDetail, tree, area, onConcept, onSelectNode: (id) => setActiveId(id) }),
+          )
+        : null,
     ),
   );
 }
@@ -246,7 +365,7 @@ function badgeList(detail) {
   return items;
 }
 
-function NodeDetailPanel({ detail, tree, onConcept, onSelectNode }) {
+function NodeDetailPanel({ detail, tree, area = "library", onConcept, onSelectNode }) {
   const node = detail.node ?? {};
   const parsedSections = splitNodeSections(detail.content);
   const sections = parsedSections.length
@@ -282,7 +401,7 @@ function NodeDetailPanel({ detail, tree, onConcept, onSelectNode }) {
           "section",
           { key: index, className: "pf-fdsec" },
           h("h3", { className: "pf-fdsec-title" }, section.title),
-          h("div", { className: "pf-fdsec-body" }, h(Markdown, { content: section.body })),
+          h("div", { className: "pf-fdsec-body" }, h(Markdown, { content: section.body, area })),
         ),
       ),
       related.length

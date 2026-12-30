@@ -1,9 +1,10 @@
-import { isAbsolute, relative, resolve, sep } from "node:path";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 export const PLUGIN_NAME = "@kittensleepwalk/dsh-paper-forest";
 export const PANEL_ID = "paper-forest";
 export const SKILL_NAME = "paper2forest";
 export const TOOL_NAME = "paper_forest";
+export const WRITING_DIR = "writing";
 
 export const LIMITS = Object.freeze({
   papers: 240,
@@ -63,6 +64,26 @@ export function resolveInside(root, target) {
 export function isPathInside(root, target) {
   const resolved = resolveInside(root, toPosix(relative(root, target)));
   return resolved !== null;
+}
+
+/** 写作分区的数据根：论文库根下的 writing/ 目录。 */
+export function writingRootFor(libraryRoot) {
+  const root = asString(libraryRoot).trim();
+  if (!root) return "";
+  return join(resolve(root), WRITING_DIR);
+}
+
+export function writingIdPrefix(kind) {
+  if (kind === "survey") return "MS";
+  if (kind === "research") return "MR";
+  return "";
+}
+
+/** 写作区 id 规则：研究论文树 MR<数字>-<slug>；综述森林 MS<数字>-<slug>。 */
+export function isValidWritingId(kind, id) {
+  const prefix = writingIdPrefix(kind);
+  if (!prefix) return false;
+  return new RegExp(`^${prefix}\\d{2,}-[A-Za-z0-9][A-Za-z0-9._-]*$`).test(asString(id));
 }
 
 export function uniqueStrings(values) {

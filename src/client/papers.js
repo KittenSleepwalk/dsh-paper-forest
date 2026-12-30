@@ -154,7 +154,7 @@ export function PapersPage({
         "div",
         null,
         h("span", { className: "pf-eyebrow" }, "Current"),
-        h("h1", null, "论文记录"),
+        h("h1", null, "论文面板"),
         h("p", null, "当前在看的论文与最近打开过的记录。从记录里可以直接回到森林或精读页面。"),
       ),
       h(

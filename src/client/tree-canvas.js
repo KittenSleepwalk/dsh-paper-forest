@@ -20,7 +20,7 @@ export function esc(s) {
 export function childrenOf(nodes, id) {
   const n = nodes.get(id);
   if (!n) return [];
-  return (n.children || []).filter((cid) => nodes.has(cid));
+  return (Array.isArray(n.children) ? n.children : []).filter((cid) => nodes.has(cid));
 }
 
 /** 与站点一致的图结构：概念多父挂 id#n 实例；skeleton links 生成树内关联边。 */
@@ -41,9 +41,9 @@ export function buildGraphNodes(nodes, rootId) {
   };
 
   const walk = (realId, key, chain) => {
-    if (graph.has(key)) return;
+    if (!realId || graph.has(key) || chain.has(realId)) return false;
     const n = nodes.get(realId);
-    if (!n) return;
+    if (!n) return false;
     const g = {
       id: key,
       nodeId: realId,
@@ -52,27 +52,30 @@ export function buildGraphNodes(nodes, rootId) {
       children: [],
     };
     graph.set(key, g);
+    // 当前节点必须先进入 chain，否则「根节点把自己列为子节点」会被当成
+    // 新节点并产生自环（综述 pmeta 中确实出现过这种数据）。
+    const nextChain = new Set(chain);
+    nextChain.add(realId);
     const kids = [];
     const seenKid = new Set();
     for (const c of childrenOf(nodes, realId)) {
-      if (seenKid.has(c) || chain.has(c)) continue;
+      if (!c || seenKid.has(c) || nextChain.has(c)) continue;
       seenKid.add(c);
       kids.push(isConceptNode(c) ? [c, mountKey(c)] : [c, c]);
     }
-    const nextChain = new Set(chain);
-    nextChain.add(realId);
     for (const [rid, ck] of kids) {
-      walk(rid, ck, nextChain);
-      if (graph.has(ck)) g.children.push(ck);
+      // 只有本次真正创建的子节点才建立边；已存在/祖先节点不再挂回来。
+      if (walk(rid, ck, nextChain)) g.children.push(ck);
     }
+    return true;
   };
 
   walk(rootId, rootId, new Set());
 
   for (const n of nodes.values()) {
-    if (n.type !== "skeleton" || !n.links) continue;
+    if (n.type !== "skeleton" || !Array.isArray(n.links)) continue;
     for (const l of n.links) {
-      const t = l.target;
+      const t = l?.target;
       if (!t || t.startsWith("concept-")) continue;
       if (t === n.id) continue;
       if (graph.has(t) && nodes.get(t)?.type === "skeleton") {
@@ -85,14 +88,18 @@ export function buildGraphNodes(nodes, rootId) {
 }
 
 function calcNodeHeight(g) {
-  const label = g.node.title || g.node.summary || g.id;
+  const label = String(g.node.title || g.node.summary || g.id || "");
   // 12px 字号下每行约 14 个字；CSS 只显示两行，高度也必须按两行封顶。
   const perLine = 14;
   const lines = label.length > perLine * 1.6 ? 2 : 1;
   return lines === 2 ? NODE_H + 16 : NODE_H;
 }
 
-function tidyLayout(graph, rootId, relEdges) {
+/**
+ * 纯布局计算：显式栈遍历，不依赖调用栈，遇到环或重复子边也保证有界结束。
+ * 返回 { nodeLayouts, edges }；普通无环树与旧实现保持相同坐标。
+ */
+export function computeTreeLayout(graph, rootId, relEdges) {
   const heightOf = new Map();
   for (const g of graph.values()) heightOf.set(g.id, calcNodeHeight(g));
 
@@ -100,41 +107,79 @@ function tidyLayout(graph, rootId, relEdges) {
   const edges = [];
   let cursorY = 0;
 
-  const layout = (id) => {
-    const g = graph.get(id);
-    if (!g || g.children.length === 0) {
-      const y = cursorY;
-      cursorY += (heightOf.get(id) || NODE_H) + V_GAP;
-      layouts.set(id, { y, h: heightOf.get(id) || NODE_H });
-      return;
-    }
-    let sumY = 0;
-    for (const c of g.children) {
-      layout(c);
-      const childType = graph.get(c)?.type;
-      edges.push({ from: id, to: c, type: childType === "概念" || childType === "文献" ? "concept" : "skeleton" });
-      sumY += layouts.get(c)?.y || 0;
-    }
-    layouts.set(id, { y: sumY / g.children.length, h: heightOf.get(id) || NODE_H });
-  };
-  layout(rootId);
-
+  // 先构造从 root 可达的生成树（每个节点只访问一次，环和重复边被忽略）。
+  const order = [];
   const depthOf = new Map();
-  const assignX = (id, d) => {
-    depthOf.set(id, d);
-    const g = graph.get(id);
-    if (!g) return;
-    for (const c of g.children) assignX(c, d + 1);
-  };
-  assignX(rootId, 0);
+  const treeChildren = new Map();
+  const seen = new Set();
+  if (graph.has(rootId)) {
+    const stack = [{ id: rootId, depth: 0 }];
+    seen.add(rootId);
+    while (stack.length > 0) {
+      const { id, depth } = stack.pop();
+      const g = graph.get(id);
+      if (!g) continue;
+      order.push(id);
+      depthOf.set(id, depth);
+      const kids = [];
+      const childSeen = new Set();
+      for (const child of Array.isArray(g.children) ? g.children : []) {
+        if (!child || child === id || !graph.has(child) || seen.has(child) || childSeen.has(child)) continue;
+        childSeen.add(child);
+        seen.add(child);
+        kids.push(child);
+      }
+      treeChildren.set(id, kids);
+      for (let index = kids.length - 1; index >= 0; index -= 1) {
+        stack.push({ id: kids[index], depth: depth + 1 });
+      }
+    }
+  }
+
+  // 叶子按原有先序顺序分配 y，保证平移/间距与旧算法一致。
+  for (const id of order) {
+    const kids = treeChildren.get(id) || [];
+    if (kids.length > 0) continue;
+    const y = cursorY;
+    cursorY += (heightOf.get(id) || NODE_H) + V_GAP;
+    layouts.set(id, { y, h: heightOf.get(id) || NODE_H });
+  }
+  const childEdgeSeen = new Set();
+  // 逆先序即为“子节点先于父节点”的后序：自底向上求父节点均值和边。
+  for (let index = order.length - 1; index >= 0; index -= 1) {
+    const id = order[index];
+    const kids = treeChildren.get(id) || [];
+    if (kids.length === 0) continue;
+    let sumY = 0;
+    for (const child of kids) {
+      const childLayout = layouts.get(child);
+      if (!childLayout) continue;
+      const childType = graph.get(child)?.type;
+      const edgeKey = `${id}\u0000${child}`;
+      if (!childEdgeSeen.has(edgeKey)) {
+        childEdgeSeen.add(edgeKey);
+        edges.push({ from: id, to: child, type: childType === "概念" || childType === "文献" ? "concept" : "skeleton" });
+      }
+      sumY += childLayout.y;
+    }
+    const childLayouts = kids.map((child) => layouts.get(child)).filter(Boolean);
+    const y = childLayouts.length > 0 ? sumY / childLayouts.length : 0;
+    layouts.set(id, { y, h: heightOf.get(id) || NODE_H });
+  }
 
   const nodeLayouts = new Map();
   for (const [id, l] of layouts) {
     const depth = depthOf.get(id) || 0;
     nodeLayouts.set(id, { x: depth * (NODE_W + H_GAP), y: l.y, depth, height: l.h });
   }
+  const relEdgeSeen = new Set();
   for (const e of relEdges || []) {
-    if (layouts.has(e.from) && layouts.has(e.to)) edges.push({ from: e.from, to: e.to, type: "rel", rel: e.rel });
+    if (!e || e.from === e.to) continue;
+    if (!layouts.has(e.from) || !layouts.has(e.to)) continue;
+    const edgeKey = `${e.from}\u0000${e.to}`;
+    if (relEdgeSeen.has(edgeKey)) continue;
+    relEdgeSeen.add(edgeKey);
+    edges.push({ from: e.from, to: e.to, type: "rel", rel: e.rel });
   }
   return { nodeLayouts, edges };
 }
@@ -151,7 +196,7 @@ export function renderTreeGraph(opts) {
   const { graph, relEdges } = buildGraphNodes(nodes, rootId);
   if (!graph.has(rootId)) return null;
 
-  const { nodeLayouts, edges } = tidyLayout(graph, rootId, relEdges);
+  const { nodeLayouts, edges } = computeTreeLayout(graph, rootId, relEdges);
 
   let maxX = 0;
   let maxY = 0;

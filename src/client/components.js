@@ -180,8 +180,8 @@ export function SectionTitle({ eyebrow, title, description, actions = null }) {
   );
 }
 
-export function Markdown({ content, baseDir = "", className = "" }) {
-  const html = React.useMemo(() => renderMarkdown(content || "", baseDir), [content, baseDir]);
+export function Markdown({ content, baseDir = "", className = "", area = "" }) {
+  const html = React.useMemo(() => renderMarkdown(content || "", baseDir, area), [content, baseDir, area]);
   return h("div", { className: cx("pf-markdown", className), dangerouslySetInnerHTML: { __html: html } });
 }
 

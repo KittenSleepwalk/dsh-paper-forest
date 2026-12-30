@@ -74,6 +74,10 @@ const DELIMS = {
   "<": "⟨", ">": "⟩",
 };
 
+// 解析必须对任何输入都在有界步数内结束：坏公式宁可退化成源码文本，也不能卡死渲染。
+const MAX_TEX_CHARS = 50000;
+const MAX_PARSE_DEPTH = 64;
+
 function delimChar(raw) {
   if (!raw) return "";
   if (raw === ".") return "";
@@ -165,6 +169,17 @@ function tokenize(source) {
 function parse(source) {
   const tokens = tokenize(source);
   let pos = 0;
+  let parseDepth = 0;
+  const enterParse = () => {
+    parseDepth += 1;
+    if (parseDepth > MAX_PARSE_DEPTH) {
+      parseDepth -= 1;
+      throw new Error("TeX nesting too deep");
+    }
+  };
+  const leaveParse = () => {
+    parseDepth -= 1;
+  };
   const peek = (offset = 0) => tokens[Math.min(pos + offset, tokens.length - 1)];
   const next = () => tokens[pos++];
   const atEnd = (stoppers) => {
@@ -222,7 +237,12 @@ function parse(source) {
     if (peek().type === "char" && peek().value === "[") {
       next();
       const body = [];
-      while (peek().type !== "eof" && !(peek().type === "char" && peek().value === "]")) body.push(readAtom());
+      while (peek().type !== "eof" && !(peek().type === "char" && peek().value === "]")) {
+        const start = pos;
+        const atom = readAtom();
+        if (atom) body.push(atom);
+        if (pos === start) break;
+      }
       if (peek().type === "char" && peek().value === "]") next();
       return body;
     }
@@ -494,69 +514,85 @@ function parse(source) {
   }
 
   function parseSequence() {
-    const body = [];
-    while (!atEnd([])) {
-      if (peek().type === "newline") {
-        next();
-        body.push({ type: "space", w: "0.35em" });
-        continue;
+    enterParse();
+    try {
+      const body = [];
+      while (!atEnd([])) {
+        const start = pos;
+        if (peek().type === "newline") {
+          next();
+          body.push({ type: "space", w: "0.35em" });
+          continue;
+        }
+        if (peek().type === "sub" || peek().type === "sup" || peek().type === "prime") {
+          const token = next();
+          const index = lastUnitIndex(body);
+          if (index === -1) continue;
+          const payload = peek().type === "open" ? readGroup() : (() => {
+            const value = readAtom();
+            return value ? [value] : [];
+          })();
+          body[index] = attach(body[index], token, payload);
+          continue;
+        }
+        const unit = parseUnit();
+        if (unit) body.push(unit);
+        if (peek().type === "close") break;
+        // 防御性进展检查：任何无法消费 token 的分支都不能让循环原地打转。
+        if (pos === start) next();
       }
-      if (peek().type === "sub" || peek().type === "sup" || peek().type === "prime") {
-        const token = next();
-        const index = lastUnitIndex(body);
-        if (index === -1) continue;
-        const payload = peek().type === "open" ? readGroup() : (() => {
-          const value = readAtom();
-          return value ? [value] : [];
-        })();
-        body[index] = attach(body[index], token, payload);
-        continue;
-      }
-      const unit = parseUnit();
-      if (unit) body.push(unit);
-      if (peek().type === "close") break;
+      return body;
+    } finally {
+      leaveParse();
     }
-    return body;
   }
 
   function parseEnvironment(name) {
-    const spec = name === "array" || name.startsWith("array") ? readRawGroupText() : "";
-    const alignments = spec.replace(/[^lcr]/g, "").split("");
-    const rows = [];
-    let row = [];
-    let cell = [];
-    const flushCell = () => {
-      if (cell.length) row.push(cell);
-      cell = [];
-    };
-    const flushRow = () => {
-      flushCell();
-      if (row.length) rows.push(row);
-      row = [];
-    };
-    while (pos < tokens.length) {
-      const token = peek();
-      if (token.type === "eof") break;
-      if (token.type === "cmd" && token.name === "end") {
-        next();
-        readRawGroupText();
-        break;
-      }
-      if (token.type === "amp") {
-        next();
+    enterParse();
+    try {
+      const spec = name === "array" || name.startsWith("array") ? readRawGroupText() : "";
+      const alignments = spec.replace(/[^lcr]/g, "").split("");
+      const rows = [];
+      let row = [];
+      let cell = [];
+      const flushCell = () => {
+        if (cell.length) row.push(cell);
+        cell = [];
+      };
+      const flushRow = () => {
         flushCell();
-        continue;
+        if (row.length) rows.push(row);
+        row = [];
+      };
+      while (pos < tokens.length) {
+        const token = peek();
+        if (token.type === "eof" || token.type === "close") break;
+        if (token.type === "cmd" && token.name === "end") {
+          next();
+          readRawGroupText();
+          break;
+        }
+        if (token.type === "amp") {
+          next();
+          flushCell();
+          continue;
+        }
+        if (token.type === "newline") {
+          next();
+          flushRow();
+          continue;
+        }
+        const start = pos;
+        const unit = parseUnit();
+        if (unit) cell.push(unit);
+        // 环境里遇到裸露的 }、_、^ 等不可消费 token 时，跳过而不是死循环。
+        if (pos === start) next();
       }
-      if (token.type === "newline") {
-        next();
-        flushRow();
-        continue;
-      }
-      const unit = parseUnit();
-      if (unit) cell.push(unit);
+      flushRow();
+      return { type: "matrix", rows, alignments, env: name };
+    } finally {
+      leaveParse();
     }
-    flushRow();
-    return { type: "matrix", rows, alignments, env: name };
   }
 
   const body = parseSequence();
@@ -694,11 +730,13 @@ function renderNode(node, ctx) {
 
 export function renderTex(source, options = {}) {
   const display = Boolean(options.display);
+  const raw = String(source ?? "");
+  if (raw.length > MAX_TEX_CHARS) return `<code class="tex-fallback">${esc(raw)}</code>`;
   try {
-    const body = parse(source);
+    const body = parse(raw);
     const html = renderNodes(body, { display });
     return `<span class="tex ${display ? "tex-display" : "tex-inline"}">${html}</span>`;
   } catch (error) {
-    return `<code class="tex-fallback">${esc(source)}</code>`;
+    return `<code class="tex-fallback">${esc(raw)}</code>`;
   }
 }

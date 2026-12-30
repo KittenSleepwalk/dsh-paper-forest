@@ -15,10 +15,6 @@ sys.dont_write_bytecode = True  # 不在插件技能目录写 __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import env_config  # noqa: F401
 
-if not env_config.mineru_root():
-    print(env_config.config_problem() or "未配置本地模型位置", file=sys.stderr)
-    sys.exit(1)
-
 
 def detect_device():
     """显存 >=6GB 用 GPU，否则 CPU（与 skill 约束一致）。"""
@@ -35,7 +31,29 @@ def detect_device():
     return "cpu"
 
 
+def build_mineru_cmd(pdf_path, out_dir):
+    """构造 MinerU 命令：直接用 venv python -m 运行入口模块。
+
+    不走 venv 里的 mineru.exe：它是 uv trampoline，会再 CreateProcess 一个 Python
+    子进程；父进程没有控制台时，这个孙进程可能再弹出可见控制台窗口。用 -m 启动
+    自己由本脚本直接控制，可统一带上 CREATE_NO_WINDOW。
+
+    加 -P（Python 3.11+）不把当前工作目录放进 sys.path：解析 worker 的工作目录是
+    插件 scripts/，其中自带 filelock.py，会遮蔽 huggingface_hub 依赖的第三方
+    filelock，导致 MinerU 以 ImportError 退出。
+    """
+    cmd = [sys.executable]
+    if sys.version_info >= (3, 11):
+        cmd.append("-P")
+    cmd += ["-m", "mineru.cli.client", "-p", pdf_path, "-o", out_dir,
+            "--backend", "pipeline", "-f", "true", "-t", "true"]
+    return cmd
+
+
 def main():
+    if not env_config.mineru_root():
+        print(env_config.config_problem() or "未配置本地模型位置", file=sys.stderr)
+        return 1
     parser = argparse.ArgumentParser()
     parser.add_argument("--pdf", required=True)
     parser.add_argument("--out", required=True)
@@ -54,16 +72,16 @@ def main():
 
     os.environ["MINERU_DEVICE_MODE"] = device
 
-    # Windows 下 venv Scripts 未必在 PATH，用与 python.exe 同目录的 mineru.exe 绝对路径
-    script_dir = os.path.dirname(sys.executable)
-    mineru_cli = os.path.join(script_dir, "mineru.exe")
-    if not os.path.isfile(mineru_cli):
-        mineru_cli = "mineru"
+    # MinerU CLI 默认模型源是 huggingface，即使 mineru.json 写了 modelscope 也会
+    # 在加载 layoutreader 时尝试访问 HF（离线/被墙时卡住）。这里按安装配置显式
+    # 注入模型源；用户已在环境里指定时以用户为准。
+    model_source = env_config.get("model_source", "modelscope")
+    if model_source in ("modelscope", "huggingface", "local"):
+        os.environ.setdefault("MINERU_MODEL_SOURCE", model_source)
 
-    cmd = [mineru_cli, "-p", args.pdf, "-o", args.out, "--backend", "pipeline",
-           "-f", "true", "-t", "true"]
+    cmd = build_mineru_cmd(args.pdf, args.out)
     print(f"[mineru-worker] {' '.join(cmd)}")
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd, check=True, creationflags=env_config.hidden_console_creationflags())
     return 0
 
 

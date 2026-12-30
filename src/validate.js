@@ -75,7 +75,10 @@ function summarizeTerminology(run) {
 
 export async function runValidation(root, options = {}) {
   const results = [];
-  const validateRun = await runNode(SCRIPTS.validate, ["--root", root, "--json"], root, 120000);
+  const validateArgs = ["--root", root, "--json"];
+  if (options.area) validateArgs.push("--area", String(options.area));
+  if (options.catalogRoot) validateArgs.push("--catalog-root", String(options.catalogRoot));
+  const validateRun = await runNode(SCRIPTS.validate, validateArgs, root, 120000);
   results.push({ name: "validate", ...summarize(validateRun) });
   const mdArgs = ["--root", root, "--json"];
   if (options.fix) mdArgs.push("--fix");

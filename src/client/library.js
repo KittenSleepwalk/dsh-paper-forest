@@ -323,6 +323,7 @@ function EmptyFilter({ onReset }) {
 }
 
 export function LibraryPage({
+  mode = "library",
   overview,
   papers,
   loading,
@@ -338,6 +339,7 @@ export function LibraryPage({
   onRefresh,
   onUpload,
 }) {
+  const isWriting = mode === "writing";
   const query = filters?.query ?? "";
   const kind = filters?.kind ?? "all";
   const sort = filters?.sort ?? "updated";
@@ -402,7 +404,7 @@ export function LibraryPage({
       key: paper.id,
       paper,
       onOpen: () => onOpenForest(paper.id),
-      onReader: () => onOpenReader(paper.id),
+      onReader: onOpenReader ? () => onOpenReader(paper.id) : undefined,
     });
 
   const renderBoard = () => {
@@ -440,7 +442,7 @@ export function LibraryPage({
                 key: paper.id,
                 paper,
                 onOpen: () => onOpenForest(paper.id),
-                onReader: () => onOpenReader(paper.id),
+                onReader: onOpenReader ? () => onOpenReader(paper.id) : undefined,
               }),
             ),
             column.papers.length === 0 ? h("p", { className: "pf-board-empty" }, "还没有论文") : null,
@@ -452,7 +454,7 @@ export function LibraryPage({
 
   const body = () => {
     if (loading && !overview) {
-      return h("div", { className: "pf-loading-page" }, h(Spinner, { size: 22 }), h("p", null, "正在整理论文库…"));
+      return h("div", { className: "pf-loading-page" }, h(Spinner, { size: 22 }), h("p", null, isWriting ? "正在整理论文写作区…" : "正在整理论文库…"));
     }
     if (error) {
       return h(ErrorState, {
@@ -462,14 +464,23 @@ export function LibraryPage({
     }
     if (!papers.length) {
       return h(EmptyState, {
-        title: "论文库还是空的",
-        description: "把 PDF 或 Markdown 上传后，用 paper2forest 技能解析，论文会出现在这里。",
-        action: h(
-          "div",
-          { className: "pf-inline-actions" },
-          h(Button, { variant: "primary", icon: h(IconUpload, { size: 15 }), onClick: onUpload }, "上传论文"),
-          h(Button, { icon: h(IconFolder, { size: 15 }), onClick: onOpenSettings }, "打开设置"),
-        ),
+        title: isWriting ? "论文写作区还是空的" : "论文库还是空的",
+        description: isWriting
+          ? "用 paper_forest 工具的 write_init / write_tree / write_node / write_concept，把模型生成的论文树（MR）或综述森林（MS）写到这里。"
+          : "把 PDF 或 Markdown 上传后，用 paper2forest 技能解析，论文会出现在这里。",
+        action: isWriting
+          ? h(
+              "div",
+              { className: "pf-inline-actions" },
+              h(Button, { variant: "primary", icon: h(IconRefresh, { size: 15 }), onClick: onRefresh }, "刷新"),
+              h(Button, { icon: h(IconFolder, { size: 15 }), onClick: onOpenSettings }, "打开设置"),
+            )
+          : h(
+              "div",
+              { className: "pf-inline-actions" },
+              h(Button, { variant: "primary", icon: h(IconUpload, { size: 15 }), onClick: onUpload }, "上传论文"),
+              h(Button, { icon: h(IconFolder, { size: 15 }), onClick: onOpenSettings }, "打开设置"),
+            ),
       });
     }
     if (!filtered.length) return h(EmptyFilter, { onReset: reset });
@@ -502,7 +513,7 @@ export function LibraryPage({
                 key: paper.id,
                 paper,
                 onOpen: () => onOpenForest(paper.id),
-                onReader: () => onOpenReader(paper.id),
+                onReader: onOpenReader ? () => onOpenReader(paper.id) : undefined,
               }),
             ),
           ),
@@ -522,8 +533,8 @@ export function LibraryPage({
       h(
         "div",
         { className: "pf-lib-head-copy" },
-        h("span", { className: "pf-eyebrow" }, "Library"),
-        h("h1", null, "论文库"),
+        h("span", { className: "pf-eyebrow" }, isWriting ? "Writing" : "Library"),
+        h("h1", null, isWriting ? "论文写作" : "论文库"),
         h(
           "p",
           null,
@@ -534,15 +545,15 @@ export function LibraryPage({
           { className: "pf-lib-root", title: overview?.root || "" },
           h(IconFolder, { size: 13 }),
           h("span", null, basename(overview?.root) || "未连接论文库"),
-          h("em", null, "插件数据目录"),
+          h("em", null, isWriting ? "模型生成目录" : "插件数据目录"),
         ),
       ),
       h(
         "div",
         { className: "pf-lib-head-actions" },
-        h(Segmented, { size: "sm", value: viewMode, onChange: onViewMode, options: viewOptions(), ariaLabel: "论文库展示方式" }),
+        h(Segmented, { size: "sm", value: viewMode, onChange: onViewMode, options: viewOptions(), ariaLabel: isWriting ? "论文写作展示方式" : "论文库展示方式" }),
         h(IconButton, { label: "重新索引", icon: h(IconRefresh, { size: 17 }), onClick: onRefresh, disabled: busy }),
-        h(IconButton, { label: "上传论文", icon: h(IconUpload, { size: 17 }), onClick: onUpload }),
+        isWriting ? null : h(IconButton, { label: "上传论文", icon: h(IconUpload, { size: 17 }), onClick: onUpload }),
         h(IconButton, { label: "设置", icon: h(IconSettings, { size: 17 }), onClick: onOpenSettings }),
       ),
     ),

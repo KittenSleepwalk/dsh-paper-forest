@@ -2,17 +2,20 @@ import React from "react";
 import { Button, EmptyState, IconButton, Markdown, Segmented, Spinner, cx, formatNumber, useResource } from "./components.js";
 import { IconBook, IconChevronDown, IconDownload, IconTree } from "./icons.js";
 import { api, fileUrl } from "./http.js";
-import { extractHeadings } from "./markdown.js";
+import { extractHeadings, splitLeadingTitle } from "./markdown.js";
 
 const h = React.createElement;
 const { useEffect, useMemo, useRef, useState } = React;
 
-export function ReaderPage({ papers, paperId, lang, onSelectPaper, onLang, onOpenForest }) {
+export function ReaderPage({ papers, paperId, lang, area = "library", onSelectPaper, onLang, onOpenForest }) {
   const paper = papers.find((item) => item.id === paperId);
-  const resource = useResource(() => api(`/reader?forest=${encodeURIComponent(paperId)}&lang=${lang}`), [paperId, lang]);
+  const resource = useResource(() => api(`/reader?forest=${encodeURIComponent(paperId)}&lang=${lang}`, { area }), [paperId, lang, area]);
   const data = resource.data;
   const content = data?.ok ? data.content || "" : "";
-  const headings = useMemo(() => extractHeadings(content).filter((heading) => heading.level <= 3), [content]);
+  const split = useMemo(() => splitLeadingTitle(content), [content]);
+  const displayContent = split.content;
+  const displayTitle = split.title || data?.paper?.title || paper?.title;
+  const headings = useMemo(() => extractHeadings(displayContent).filter((heading) => heading.level <= 3), [displayContent]);
   const [progress, setProgress] = useState(0);
   const [activeId, setActiveId] = useState("");
   const [fontScale, setFontScale] = useState(1);
@@ -98,7 +101,7 @@ export function ReaderPage({ papers, paperId, lang, onSelectPaper, onLang, onOpe
         data?.file
           ? h(
               "a",
-              { className: "pf-btn pf-btn-ghost pf-btn-sm", href: fileUrl(data.file, true), target: "_blank", rel: "noreferrer" },
+              { className: "pf-btn pf-btn-ghost pf-btn-sm", href: fileUrl(data.file, true, area), target: "_blank", rel: "noreferrer" },
               h(IconDownload, { size: 14 }),
               h("span", { className: "pf-btn-label" }, "下载"),
             )
@@ -154,7 +157,7 @@ export function ReaderPage({ papers, paperId, lang, onSelectPaper, onLang, onOpe
                   "header",
                   { className: "pf-reader-article-head" },
                   h("span", { className: "pf-eyebrow" }, paper?.kind === "survey" ? "Survey" : "Paper"),
-                  h("h1", null, data.paper?.title || paper?.title),
+                  h("h1", null, displayTitle),
                   h(
                     "p",
                     null,
@@ -162,7 +165,7 @@ export function ReaderPage({ papers, paperId, lang, onSelectPaper, onLang, onOpe
                     data.truncated ? " · 已截断" : "",
                   ),
                 ),
-                h(Markdown, { content, baseDir: data.dir, className: "pf-reader-md" }),
+                h(Markdown, { content: displayContent, baseDir: data.dir, className: "pf-reader-md", area }),
               ),
             ),
           ),

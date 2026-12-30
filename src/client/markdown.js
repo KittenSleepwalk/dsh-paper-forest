@@ -64,15 +64,15 @@ function safeHref(url) {
   return value;
 }
 
-function resolveAsset(src, baseDir) {
+function resolveAsset(src, baseDir, area = "") {
   const raw = decodeEntities(String(src ?? "").trim());
   if (!raw) return "";
   if (isExternal(raw)) return raw;
-  if (raw.startsWith("/")) return fileUrl(raw.replace(/^\/+/, ""));
-  return fileUrl(posixJoin(baseDir, raw));
+  if (raw.startsWith("/")) return fileUrl(raw.replace(/^\/+/, ""), false, area);
+  return fileUrl(posixJoin(baseDir, raw), false, area);
 }
 
-function inline(text, baseDir) {
+function inline(text, baseDir, area = "") {
   const maths = [];
   let raw = String(text ?? "");
   raw = raw.replace(/\\\(([\s\S]+?)\\\)/g, (_match, tex) => {
@@ -93,10 +93,10 @@ function inline(text, baseDir) {
   value = value.replace(
     /!\[([^\]]*)\]\(([^)\s]+)\)/g,
     (_match, alt, src) =>
-      `<img src="${escapeAttr(resolveAsset(src, baseDir))}" alt="${alt}" loading="lazy" decoding="async" />`,
+      `<img src="${escapeAttr(resolveAsset(src, baseDir, area))}" alt="${alt}" loading="lazy" decoding="async" />`,
   );
   value = value.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, label, href) => {
-    const resolved = isExternal(href) || href.startsWith("#") ? href : fileUrl(posixJoin(baseDir, href));
+    const resolved = isExternal(href) || href.startsWith("#") ? href : fileUrl(posixJoin(baseDir, href), false, area);
     const target = isExternal(resolved) ? ' target="_blank" rel="noreferrer"' : "";
     return `<a href="${escapeAttr(safeHref(resolved))}"${target}>${label}</a>`;
   });
@@ -131,7 +131,7 @@ function splitRow(line) {
   return text.split("|").map((cell) => cell.trim());
 }
 
-function renderTable(lines, start, baseDir) {
+function renderTable(lines, start, baseDir, area = "") {
   const header = splitRow(lines[start]);
   const aligns = splitRow(lines[start + 1]).map((cell) => {
     const left = cell.startsWith(":");
@@ -150,7 +150,7 @@ function renderTable(lines, start, baseDir) {
   const headHtml = header
     .map((cell, index) => {
       const align = aligns[index] ? ` style="text-align:${aligns[index]}"` : "";
-      return `<th${align}>${inline(cell, baseDir)}</th>`;
+      return `<th${align}>${inline(cell, baseDir, area)}</th>`;
     })
     .join("");
   const bodyHtml = rows
@@ -158,7 +158,7 @@ function renderTable(lines, start, baseDir) {
       const cells = header
         .map((_cell, index) => {
           const align = aligns[index] ? ` style="text-align:${aligns[index]}"` : "";
-          return `<td${align}>${inline(row[index] ?? "", baseDir)}</td>`;
+          return `<td${align}>${inline(row[index] ?? "", baseDir, area)}</td>`;
         })
         .join("");
       return `<tr>${cells}</tr>`;
@@ -180,7 +180,7 @@ function startsBlock(line, nextLine) {
   return false;
 }
 
-export function renderMarkdown(markdown, baseDir = "") {
+function renderMarkdownInner(markdown, baseDir = "", area = "") {
   const lines = String(markdown ?? "")
     .replace(/\r\n?/g, "\n")
     .split("\n");
@@ -234,7 +234,7 @@ export function renderMarkdown(markdown, baseDir = "") {
       const count = headingSeen.get(base) ?? 0;
       headingSeen.set(base, count + 1);
       const id = count === 0 ? base : `${base}-${count}`;
-      out.push(`<h${level} id="${escapeAttr(id)}">${inline(heading[2], baseDir)}</h${level}>`);
+      out.push(`<h${level} id="${escapeAttr(id)}">${inline(heading[2], baseDir, area)}</h${level}>`);
       i += 1;
       continue;
     }
@@ -249,11 +249,11 @@ export function renderMarkdown(markdown, baseDir = "") {
         buffer.push(lines[i].replace(/^>\s?/, ""));
         i += 1;
       }
-      out.push(`<blockquote>${buffer.map((item) => `<p>${inline(item, baseDir)}</p>`).join("")}</blockquote>`);
+      out.push(`<blockquote>${buffer.map((item) => `<p>${inline(item, baseDir, area)}</p>`).join("")}</blockquote>`);
       continue;
     }
     if (line.includes("|") && isTableSeparator(lines[i + 1] ?? "")) {
-      const table = renderTable(lines, i, baseDir);
+      const table = renderTable(lines, i, baseDir, area);
       out.push(table.html);
       i = table.next;
       continue;
@@ -265,7 +265,7 @@ export function renderMarkdown(markdown, baseDir = "") {
         items.push(lines[i].replace(/^\s*(?:[-*+]|\d+\.)\s+/, ""));
         i += 1;
       }
-      const body = items.map((item) => `<li>${inline(item, baseDir)}</li>`).join("");
+      const body = items.map((item) => `<li>${inline(item, baseDir, area)}</li>`).join("");
       out.push(ordered ? `<ol>${body}</ol>` : `<ul>${body}</ul>`);
       continue;
     }
@@ -275,9 +275,22 @@ export function renderMarkdown(markdown, baseDir = "") {
       paragraph.push(lines[i]);
       i += 1;
     }
-    out.push(`<p>${paragraph.map((item) => inline(item, baseDir)).join("<br />")}</p>`);
+    out.push(`<p>${paragraph.map((item) => inline(item, baseDir, area)).join("<br />")}</p>`);
   }
   return out.join("\n");
+}
+
+/**
+ * Markdown 渲染的最后一道兜底：任何异常都退回转义后的纯文本，
+ * 不让一篇格式异常的内容把整个页面渲染打挂。
+ */
+export function renderMarkdown(markdown, baseDir = "", area = "") {
+  try {
+    return renderMarkdownInner(markdown, baseDir, area);
+  } catch (error) {
+    const message = error?.message || String(error);
+    return `<pre class="pf-md-fallback" title="${escapeAttr(message)}">${escapeHtml(markdown ?? "")}</pre>`;
+  }
 }
 
 export function stripFrontmatter(text) {
@@ -332,6 +345,35 @@ export function extractHeadings(markdown) {
     });
   }
   return headings;
+}
+
+/**
+ * Split a document's leading H1 title from its body.
+ * Only inspects the title zone: the first 3 non-empty lines, stopping at
+ * any H2+ heading or code fence so section headings are never touched.
+ */
+export function splitLeadingTitle(content) {
+  const original = String(content ?? "");
+  const lines = original.replace(/\r\n?/g, "\n").split("\n");
+  let nonEmpty = 0;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (!line.trim()) continue;
+    if (/^\s{0,3}(?:```|~~~)/.test(line)) break;
+    const h1 = line.match(/^\s{0,3}#\s+(.*?)\s*#*\s*$/);
+    if (h1) {
+      const title = h1[1].trim();
+      if (!title) break;
+      const rest = [...lines.slice(0, index), ...lines.slice(index + 1)]
+        .join("\n")
+        .replace(/^\s*\n+/, "");
+      return { title, content: rest };
+    }
+    if (/^\s{0,3}#{2,6}\s+/.test(line)) break;
+    nonEmpty += 1;
+    if (nonEmpty >= 3) break;
+  }
+  return { title: "", content: original };
 }
 
 export function plainText(markdown, max = 160) {

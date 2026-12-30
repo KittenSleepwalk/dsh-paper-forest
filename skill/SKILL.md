@@ -1,10 +1,10 @@
 ---
 name: paper2forest
-description: "把论文/综述解析成「思维导图 + 概念网络」并写入论文森林；也提供整篇论文撰写、写作审校与研究设计子技能（paper-writing / academic-writing / research-design）。触发词：转成树、转成森林、paper2tree、paper2forest、解析这篇论文、论文森林、写整篇论文、生成完整论文、补全论文、审校论文写作、论文摘要审阅、选题与研究设计。"
+description: "把论文/综述解析成「思维导图 + 概念网络」并写入论文森林；也提供整篇论文撰写、写作审校与研究设计子技能（paper-writing / academic-writing / research-design），并把模型生成的论文树/综述森林写入「论文写作」分区（MR*/MS*）。触发词：转成树、转成森林、paper2tree、paper2forest、解析这篇论文、论文森林、论文写作区、写整篇论文、生成完整论文、补全论文、审校论文写作、论文摘要审阅、选题与研究设计。"
 license: MIT
 compatibility: deepseek harness
 metadata:
-  version: 4.3.0
+  version: 4.4.0
 ---
 
 # paper2forest
@@ -25,6 +25,30 @@ metadata:
 - 若 `libraryRoot` 为空：不要猜路径。请用户打开 DSH 左侧栏「论文森林」→「设置」选择论文库根目录；或让用户明确给出目录，然后再继续。
 - 所有写文件操作前先确认目标路径在 `<libraryRoot>` 内。
 
+### 0.0 论文写作区（模型生成的森林，与论文库隔离）
+
+- 目录：`<libraryRoot>/writing/`（结构与 `<libraryRoot>/references/` 相同：`writing/references/researches|surveys/<id>/...` + `writing/concepts/`）。
+- 编号：模型生成的研究论文树用 **MR** 前缀（`MR01-<slug>`），生成的综述森林用 **MS** 前缀（`MS01-<slug>`）。论文库（他人的论文）仍是 `R*` / `S*`，两者互不混放。
+- 工具：`paper_forest` 增加 `scope` 参数（`library` 默认 / `writing`）；读写写作区时传 `scope:"writing"`，论文库与写作区不跨区读取。
+- 生成论文/综述森林用写作动作（只写 `<libraryRoot>/writing/`）：
+  - `write_init` `{kind:"research"|"survey", title, slug?, tag?, summary?, details?}` → 创建 `<id>.forest.json`（综述同时建 `agents.json`）；
+  - `write_tree` `{forestId, treeId, title?, tag?, summary?, status?, nodes:[{id, name?, tag, summary, parentId?, body?, status?, confidence?, anchor?, refs?, sources?}], links?}` → 写 `trees/<treeId>/<treeId>.pmeta` 与骨架 md（frontmatter + body）；**节点 tag 与 summary 必填**（详情页徽标/摘要）；`tag:"概念"` 或 `concept-*` 节点是概念嵌入（地址 `concepts/<id>.md`）；综述除 `master` 外的树会自动登记为 `agents.json` 的 classification 子项；返回 `warnings`（缺 `##` 分节、缺四层分节、summary 与标题相同）需处理；
+  - `write_node` `{forestId, treeId, nodeId, name?, tag?, summary?, body?, status?, confidence?, anchor?, refs?, sources?}` → 改节点正文/摘要与骨架 frontmatter（只传 body 时保留既有 frontmatter；旧骨架无 frontmatter 时按 pmeta 补建）；概念节点只能改 name/tag/summary，正文/状态/来源走 `write_concept`；
+  - `write_concept` `{conceptId, title?, tag?, summary?, status?, body?, sources?, links?}` → 写 `writing/concepts/<id>.md`。
+  - `write_refs` `{forestId, references:[{forestId?, name?, source?, subagent?, depth?, confidence?, note?, state?}]}` → 仅写作区综述（MS）：在 `agents.json` 登记被引论文（`role:"reference"`）；给库内研究论文 `forestId` 时自动带出 `name` 与 `source`，否则必须给 `name`；返回 added/updated/referenceCount 与 parsed/pending。
+- 写作树必须与解析参考同形（先读再写，只学结构不抄内容）：研究论文参考 `<libraryRoot>/references/researches/R01-AAYN/`（`trees/master/master.pmeta` + 代表 skeleton 如 `main-attention.md`、`main-encoder-decoder.md`；树内文献节点示例见 `R06-InvocationRefiner/trees/master/skeleton/ref-madaan2023.md`），综述参考 `<libraryRoot>/references/surveys/S01-FMAgent-Survey/`（`trees/c01-execution/c01-execution.pmeta` + 代表 skeleton 如 `t01-fpga.md`、`ref-flightllm.md` + `agents.json`）。`read` 会回传节点 frontmatter（status/confidence/anchor/refs/sources）；骨架正文四层：`## 一句话 / ## 通俗解释 / ## 学术表述 / ## 原文摘录`。
+- 写作区没有 PDF：`audit` 不支持；用 `validate`（`scope:"writing"`）校验结构，`outline`/`read`/`search`/`list`/`status` 都支持 `scope:"writing"`。
+- 论文库里的 PDF 解析仍走本文档的 research-reader / survey-reader 流程，写入 `references/`，不要写到 `writing/`。
+
+### 0.1 解析前先查论文库（去重，强制）
+
+任何解析开始前（新研究论文 / 综述 / 被引论文），**lead 与所有子智能体都先查论文库**：
+
+1. 调 `paper_forest` `action:"list"` 或 `"search"`，按题目、arXiv/DOI（`source`）、短名核对是否已有对应森林（如研究论文 `R<编号>-<缩写>`、综述 `S<编号>-<缩写>`）。
+2. **已存在** → 不重复解析：用户上传的论文直接复用/告知已存在；被引论文直接复用（综述页自动挂标签，不做任何操作）。
+3. **不存在** → 才进入正式解析流程（按体裁选 research-reader / survey-reader）。
+4. **综述的被引论文**：先按重要性从综述参考文献中选定要解析的候选（见第 7 节），**选定后再查库去重**（已在库→复用不解析；不在库→解析）。查库是"避免重复解析"的手段，不把"库内必须已有"当作前提；参考文献解析名额有限，按重要性选，**至少落实 1 篇**。
+
 ## 1. 处理输入文件
 
 1. 用户上传的文件在 `<libraryRoot>/incoming/`；确定 `<id>` 后把最终 Markdown 放到 `references/researches|surveys/<id>/source/`。
@@ -36,12 +60,17 @@ metadata:
 
 任何 PDF 输入都必须先过这道闸门，再开始生成最终 Markdown：
 
-1. **先检查本地模型环境**：运行 `python <skillDir>/skills/mineru-latex-ocr/scripts/env_config.py --show --json`（或直接运行 `pdf_pipeline.py`，由它调用同一检查）：脚本从用户级运行时配置 `<DSH_HOME>/paper-forest/mineru-env.json`（可用 `MINERU_CONFIG` 指定）读取路径——该配置由首次安装/登记时运行 `setup.py` 写入，插件内 `config.json` 只是模型清单模板、不含机器路径——并报告 `configured` 与 `problems`（venv、`mineru.json`、MinerU 权重、LaTeX_OCR 权重）。**"全盘没扫到"不是跳过解析的理由**，也不得据此静默降级。
-2. **本地模型不可用时，必须暂停并让用户决定**，用 `ask_user_question` 或明确列出选项，至少给出两条路：
+1. **先检查本地模型环境**：运行 `python <skillDir>/skills/mineru-latex-ocr/scripts/env_config.py --show --json`（或直接运行 `pdf_pipeline.py`，由它调用同一检查）：脚本从用户级运行时配置 `<DSH_HOME>/paper-forest/mineru-env.json`（可用 `MINERU_CONFIG` 指定）读取路径——该配置由首次安装/登记时运行 `setup.py` 写入，插件内 `config.json` 只是模型清单模板、不含机器路径——并报告 `configured`、`state`、`problems` 与 `warnings`（venv、`mineru.json`、模型权重；`state` 取 `ready` / `legacy_ready` / `installing` / `failed` / `missing`）。**"全盘没扫到"不是跳过解析的理由**，也不得据此静默降级。
+2. **按 `state` 分支处理（不要一律当成"没下载"）**：
+   - `installing`：另一个会话正在运行 `setup.py`（持有安装锁）。告知用户等待安装会话完成，稍后重试解析；**不要**再次发起安装、不要询问是否重新下载模型。
+   - `failed`：上次安装失败/中断（标记里带错误原因）。告知用户原因并为用户选择路线；修复环境后重跑 `setup.py`（或已有安装用 `--register-only` 校验登记）。
+   - `missing`：未配置或环境不完整，按下方「本地模型不可用时」询问用户。
+3. **本地模型不可用时，必须暂停并让用户决定**，用 `ask_user_question` 或明确列出选项，至少给出两条路：
    - **路线 A：安装本地模型并调用模型**（按 mineru-latex-ocr 的「首次运行」询问安装路径，首次安装运行 `setup.py --root <MinerU 安装目录>` 下载权重，已有安装运行 `setup.py --register-only --root <已有安装目录>` 登记，再走 `pdf_pipeline.py` 流水线）；
    - **路线 B：直接用大模型**（用 DSH 的多模态/视觉能力逐页读取 PDF 渲染图，重建 Markdown）。
-3. **禁止**：未询问用户就跳过本技能；直接拿纯文本层/粗糙 OCR/大纲摘要糊弄；把"模型未安装"当成任务中止的理由。用户选定路线前不得落盘最终 Markdown。
-4. 用户选路线 A：按 mineru-latex-ocr 文档安装并调用模型。用户选路线 B：必须继续满足下方 1.2 的全部约束与审查，**不能因为"走了大模型"就省步骤**。
+4. **禁止**：未询问用户就跳过本技能；直接拿纯文本层/粗糙 OCR/大纲摘要糊弄；把"模型未安装"当成任务中止的理由。用户选定路线前不得落盘最终 Markdown。
+5. 用户选路线 A：按 mineru-latex-ocr 文档安装并调用模型。用户选路线 B：必须继续满足下方 1.2 的全部约束与审查，**不能因为"走了大模型"就省步骤**。
+6. **多会话同时解析**：本地解析经 `pdf_pipeline.py` 的全局队列串行执行（单 worker、按会话轮转），不会并发抢显存、也不会因为别的会话在用模型就报"没有模型"。用 `submit` 提交、用 `wait --session <会话> --timeout 60 --json` 每次取走一个已完成结果（按单个 PDF 流式开始后续环节），不要自己另起并发模型进程或删改 `<mineru_root>/.paper-forest/queue/` 下的文件；细节与退出码见 mineru-latex-ocr 的「多会话与解析队列」。
 
 ### 1.2 大模型路线等效约束与审查（不可省略）
 
@@ -174,18 +203,25 @@ node "<skillDir>/scripts/terminology.mjs" --root "<libraryRoot>" --review --limi
 3. 返回 `llmReview.instruction`，由大模型据此逐条给出「保留 / 改译」结论、理由与证据链接；确需改译时更新概念 title/H1/pmeta，再跑 `terminology --fix` 净化；
 4. `mode:"review"` 支持 `ids` 指定概念、`reviewLimit` 控制数量（默认 5，上限 40）、`sourceOrder`、`webResults`、`noNetwork`。
 
-## 7. 后续引用扩展
+## 7. 被引论文解析（仅综述触发）
 
-- 解析器写进 `agents.json` 的引用项，按 `depth` 逐层处理；引用链最多 2 层（`depth≤2`）。
-- 综述每个分类至少 2 篇引用；研究论文至少 5 篇引用（校验脚本会检查门槛）。
-- 简单研究论文没有引用树时，`agents.json` 可省略；校验对缺失只告警，不阻断。
-- 引用树仍用 `<id>/trees/ref-<引用缩写>/`，结构规则见 research-reader。
+- **仅综述解析触发**被引论文解析；研究论文不建引用树，也不递归解析被引论文。
+- **综述方（survey-reader）**：
+  1. 从综述正文参考文献中按重要性挑选候选，把候选登记进 `agents.json` 的 `role:"reference"`（`name:"ref-<缩写>"`、`subagent:"research-reader"`、`source`、`confidence`、`depth≤2`；每个分类至少 2 条）；**不创建** `trees/ref-<缩写>/`、`trees/refs/` 或 `trees.reference` 条目，也不建汇总引用树。
+  2. 从登记的候选中**至少选 1 篇**要落实的被引论文（至少一篇，不是必须只选一篇，也不是必须全部）；选定后先查库去重（见第 0.1 节）。
+  3. 查库结果处理：
+     - **已在库** → 直接复用，不解析、不请求解析；综述页会自动挂标签。
+     - **不在库** → 按身份处理：综述自身由 lead 直接解析时，由 lead 派发；综述由子智能体解析时，子智能体**不自己开子智能体**，向 lead 返回（或发送）`to lead：xxx需要判断是否在论文库中，如果不在开子智能体解析成树`（每篇一条，附 `source` 便于查库/派发）。
+  4. **只建了综述自己的树、没有任何被引论文落实 → 不算完成**；`validate` 会对此报 FAIL。
+- **主会话（lead）**：亲自解析或收到 `to lead：` 消息后，**第一步先查论文库**；存在 → 不做任何操作（复用，综述页自动挂标签）；不存在 → 才开 `<xxx>论文解析成树` 子智能体，按 research-reader 正常流程解析（编号按正式流程分配 `R<编号>-<缩写>`，写入 `references/researches/`）。
+- 被引论文按正常研究论文处理，在研究论文菜单照常显示；综述页菜单栏自动挂出匹配到的研究论文树标签 `<研究论文 id 后缀>论文`（按引用 `source` / `ref-<缩写>` 与研究论文 `id` 后缀 / 标题自动匹配，无需手工关联）。被引论文的 `details.source`（含 arXiv id/DOI）与 `id` 后缀应与综述引用保持一致，保证自动匹配。
+- 校验门禁：`validate` 要求综述 `agents.json` 登记了被引论文，且其中**至少 1 篇**能在库内匹配到研究论文森林（新解析或复用均可）；同时拒绝任何 `ref-*` / `refs` 引用树与残留目录。结构规则见 research-reader / survey-reader。
 
 ## 8. 交付
 
 解析完成后：
 
-1. 先确认两层审查均通过：`paper_forest` `action:"audit"`（源 Markdown 交付审查）为 `通过`，且 `action:"validate"` 对目标森林无 FAIL；任一未通过不得交付。
+1. 先确认两层审查均通过：`paper_forest` `action:"audit"`（源 Markdown 交付审查）为 `通过`，且 `action:"validate"` 对目标森林无 FAIL；任一未通过不得交付。**综述还须通过 validate 的"被引论文已落实"校验**（`agents.json` 登记了被引论文，且至少 1 篇已落实为库内研究论文森林——新解析或复用均可）。
 2. 用 `paper_forest` `action:"open"` 取得面板 hash。
 3. 告诉用户：打开 DSH 左侧栏「论文森林」，从论文列表进入；或直接使用该 hash。
 4. 汇报：id、标题、体裁、树数、节点数、概念数、审查结果（audit 通过项数与关键指标）、校验结果、仍未解决的告警。
@@ -198,6 +234,7 @@ node "<skillDir>/scripts/terminology.mjs" --root "<libraryRoot>" --review --limi
 - 用户要求**写/改/审/投稿/摘要/审稿回复/润色**论文文字时：读 `<skillDir>/skills/academic-writing/SKILL.md`（六遍审校、证据绑定、不改变断言强度、分级修订报告）。
 - 用户要求**选题/提研究问题/解释机制/提假设/实验设计/把研究故事讲清楚**时：读 `<skillDir>/skills/research-design/SKILL.md`（问题卡、机制链与 rival、可证伪预测、实验设计、故事线）。
 - 两个子技能都以论文库里的结构树、概念节点与原文摘录为证据来源：先用 `paper_forest` 的 `search` / `read` / `outline` 取材；论文库里没有的文献、数据、数字一律标注待查，**禁止编造**。
+- 写整篇论文/综述并写入写作区时，`paper-writing` 还要先读 `R01-AAYN`（研究论文结构参考）/ `S01-FMAgent-Survey`（综述结构参考）并把树写成同形（见 0.0「写作树必须与解析参考同形」）。
 
 ## ★ 概念必列：名词即节点（宁多勿漏）
 
@@ -205,7 +242,7 @@ node "<skillDir>/scripts/terminology.mjs" --root "<libraryRoot>" --review --limi
 
 三级落法（必须选一级）：
 
-1. **有引用文献**：建概念节点，`node-links.ref` 指向文献树节点，从引用文献提取定义补全。
+1. **有引用文献**：建概念节点，`node-links.ref` 指向文献节点（树内内联的 `tag:"文献"` 引用节点），从引用文献提取定义补全。
 2. **有权威词条**：建概念节点，写 `wikipedia` 字段，填真实中英文词条 URL。
 3. **无可引无可查**：仍建 stub 节点，一句话 + 正文注明「文中仅提及未展开，待查」，`meta.status:"draft"`、`confidence:"low"`，禁止编造定义。
 
@@ -246,12 +283,13 @@ node "<skillDir>/scripts/terminology.mjs" --root "<libraryRoot>" --review --limi
     "master": { "id": "master", "title": "综述总览", "address": "trees/master/master.pmeta" },
     "slave": [
       { "id": "c01-execution", "title": "执行优化", "address": "trees/c01-execution/c01-execution.pmeta" }
-    ],
-    "reference": []
+    ]
   },
   "edges": []
 }
 ```
+
+不再有引用树：`trees` 中只列综述自己的主树与从树（旧数据里的空 `reference: []` 允许兼容，非空会被校验脚本拒绝）。被引论文解析成独立研究论文，流程见第 7 节；每篇综述至少落实 1 篇被引论文树（新解析或复用），否则 `validate` 报 FAIL。
 
 `details.type` 可选：`"research"` / `"survey"`；插件也会按所在目录（`researches` / `surveys`）判断。
 
@@ -323,6 +361,39 @@ links:
 - 概念正文三层：一句话（≤10 字）、通俗解释（2~5 句，禁止一句带过）、学术表述（LaTeX/表格可复现）。
 - 非概念节点四层：一句话、通俗解释、学术表述、原文摘录（含 `(Sec x, Para y)`）。
 
+### 骨架 Markdown frontmatter
+
+写作区 skeleton 由 `write_tree`/`write_node` 写入以下 frontmatter（解析参考 R01/S01 的骨架同形）：
+
+```yaml
+---
+id: main-attention
+type: skeleton
+title: 注意力机制
+tag: 方法
+summary: "用查询—键—值加权聚合序列信息"
+status: draft
+confidence: high
+anchor: "Sec 3.2"
+refs:
+  - concept-attention
+sources:
+  - { paper: "Attention Is All You Need", content: "原文摘录 (Sec 3.2, Para 1)", path: "references/researches/R01-AAYN/source/attention/attention.md" }
+---
+
+## 一句话
+...
+## 通俗解释
+...
+## 学术表述
+...
+## 原文摘录
+...
+```
+
+- `id` 与 pmeta 节点 id 一致；`title/tag/summary` 与 pmeta 同步；`status` 默认 `draft`，核验后才 `verified`；`refs` 为相关概念 id；`sources` 的 `path` 相对 `<libraryRoot>`。
+- 详情页根据这些字段渲染 tag 徽标、草稿/已核验、置信度、锚点、`##` 分节、相关概念与原文摘录。
+
 ## ★ 落盘前自查
 
 - [ ] `.forest.json` 的 `trees` 完整，且每棵树文件存在。
@@ -333,4 +404,5 @@ links:
 - [ ] 节点 Markdown 无 CRLF 混用、无乱码、无多余空行。
 - [ ] 源 Markdown 审查通过：`paper_forest` `action:"audit"` 返回 `通过`（0 失败；`pagesRead` 如实填写）；未通过不得交付。
 - [ ] 目标森林通过校验（`validate.mjs`/`mdcheck.mjs`/`terminology.mjs` 无 FAIL；全局 `ok:false` 若仅来自其它森林须注明）。
+- [ ] 综述：`agents.json` 登记被引论文（每分类≥2），且至少 1 篇被引论文已落实为库内研究论文森林（新解析或复用），validate 被引覆盖通过；未建任何 ref-*/refs 树。
 - [ ] 概念 title/H1 与 pmeta 概念节点名称一致（中文在前、英文括注），未残留机翻黑话（`terminology.mjs --fix` 或 `validate fix:true` 可净化）。

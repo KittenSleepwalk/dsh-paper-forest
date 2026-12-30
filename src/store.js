@@ -14,6 +14,7 @@ import {
   loadReader,
   overviewPayload,
   searchLibrary,
+  surveyReferenceStatuses,
   safeFileContentType,
 } from "./data.js";
 import { LIMITS, PLUGIN_NAME, resolveInside, shortError, truncate } from "./shared.js";
@@ -23,6 +24,9 @@ import { runTerminology, runValidation } from "./validate.js";
 export class PaperForestStore {
   constructor(options = {}) {
     this.getRoot = options.getRoot ?? (() => "");
+    this.scope = options.scope === "writing" ? "writing" : "library";
+    this.getReferenceForests = typeof options.getReferenceForests === "function" ? options.getReferenceForests : () => [];
+    this.getCatalogRoot = typeof options.getCatalogRoot === "function" ? options.getCatalogRoot : () => "";
     this.log = options.log ?? (() => {});
     this.index = null;
     this.indexRoot = null;
@@ -32,6 +36,17 @@ export class PaperForestStore {
 
   root() {
     return this.getRoot() || "";
+  }
+
+  /** 写作区综述引用匹配时使用的论文库研究森林候选（论文库自身不需要外部候选）。 */
+  referenceForests() {
+    if (this.scope !== "writing") return undefined;
+    try {
+      const forests = this.getReferenceForests();
+      return Array.isArray(forests) ? forests : [];
+    } catch {
+      return [];
+    }
   }
 
   invalidate() {
@@ -53,6 +68,25 @@ export class PaperForestStore {
     };
   }
 
+  /** 写作区（模型自己生成）允许目录尚未创建：视作空库而不是报错。 */
+  writingEmptyRoot() {
+    const root = this.root();
+    return this.scope === "writing" && Boolean(root) && !existsSync(root);
+  }
+
+  emptyWritingIndex(root) {
+    return {
+      ok: true,
+      root,
+      generatedAt: new Date().toISOString(),
+      counts: { papers: 0, researches: 0, surveys: 0, trees: 0, nodes: 0, concepts: 0 },
+      forests: [],
+      conceptCatalog: new Map(),
+      warnings: [],
+      empty: true,
+    };
+  }
+
   /**
    * 索引构件（在 worker 线程里跑，主线程只等结果）。
    * 只在首次/失效时真正重建；30 秒的软过期只触发后台刷新，请求照样拿旧索引，
@@ -63,6 +97,19 @@ export class PaperForestStore {
       if (payload?.ok && payload.index) {
         const index = payload.index;
         index.conceptCatalog = new Map(payload.index.conceptCatalog ?? []);
+        // worker 结构化克隆会丢掉不可枚举的内部字段，这里补回来（节点正文/综述被引读取要用）。
+        for (const forest of index.forests ?? []) {
+          if (!forest._root) {
+            Object.defineProperty(forest, "_root", { value: root, enumerable: false, configurable: true });
+          }
+          if (!forest._dirAbs) {
+            Object.defineProperty(forest, "_dirAbs", {
+              value: join(root, forest.dir ?? ""),
+              enumerable: false,
+              configurable: true,
+            });
+          }
+        }
         return index;
       }
       return this.buildSync(root);
@@ -111,6 +158,7 @@ export class PaperForestStore {
   }
 
   buildSync(root) {
+    if (this.writingEmptyRoot()) return this.emptyWritingIndex(root);
     const started = Date.now();
     const index = buildLibraryIndex(root);
     this.log(`indexed ${root} in ${Date.now() - started}ms (${index.forests?.length ?? 0} papers)`);
@@ -194,13 +242,14 @@ export class PaperForestStore {
   status() {
     const root = this.root();
     const shape = libraryShape(root);
+    const emptyWriting = this.writingEmptyRoot();
     const index = this.ensureIndex();
     return {
       ok: true,
       configured: Boolean(root),
       root,
-      valid: shape.ok,
-      reason: shape.ok ? "" : shape.reason,
+      valid: shape.ok || emptyWriting,
+      reason: shape.ok || emptyWriting ? "" : shape.reason,
       counts: index.counts,
       warnings: index.warnings ?? [],
       indexedAt: index.generatedAt,
@@ -222,13 +271,19 @@ export class PaperForestStore {
         warnings: [],
       };
     }
-    return { ...overviewPayload(index), configured: true };
+    const payload = { ...overviewPayload(index), configured: true };
+    if (this.writingEmptyRoot() || index.empty) payload.empty = true;
+    return payload;
   }
 
   forest(id) {
     const index = this.ensureIndex();
     if (!index.ok) return { ok: false, reason: index.reason };
-    return loadForestDetail(this.root(), index, id);
+    const referenceForests = this.referenceForests();
+    return loadForestDetail(this.root(), index, id, {
+      referenceForests,
+      referenceRoot: referenceForests ? this.getCatalogRoot() : undefined,
+    });
   }
 
   node(forestId, treeId, nodeId) {
@@ -261,6 +316,39 @@ export class PaperForestStore {
     return searchLibrary(this.root(), index, query, limit);
   }
 
+  // 综述被引论文落实状态：agents.json 登记了哪些被引论文，哪些已在库内匹配到研究论文森林（复用），哪些待解析。
+  refs(forestId) {
+    const id = String(forestId ?? "").trim();
+    if (!id) return { ok: false, reason: "refs 需要 forestId（综述 id，如 S10-SLLM）" };
+    const index = this.ensureIndex();
+    if (!index.ok) return { ok: false, reason: index.reason };
+    const forest = findForest(index, id);
+    if (!forest) return { ok: false, reason: `找不到论文：${id}` };
+    if (forest.kind !== "survey") {
+      return {
+        ok: false,
+        reason: `「${forest.title || forest.id}」是${forest.kind === "research" ? "研究论文" : "论文"}，不是综述；只有综述触发被引论文解析（研究论文不建引用树）`,
+      };
+    }
+    const references = surveyReferenceStatuses(index, forest, this.referenceForests());
+    const parsed = references.filter((item) => item.status === "parsed").length;
+    const pending = references.length - parsed;
+    return {
+      ok: true,
+      forestId: forest.id,
+      title: forest.title || forest.id,
+      references,
+      parsed,
+      pending,
+      note:
+        references.length === 0
+          ? "该综述未在 agents.json 登记任何被引论文（role:\"reference\"）：按 survey-reader 登记，并至少落实 1 篇被引论文研究树（新解析或复用）。"
+          : parsed === 0
+            ? "该综述还没有任何被引论文在库内匹配到研究论文森林：按重要性至少落实 1 篇——已在库→复用；不在库→lead 开子智能体按 research-reader 解析为新研究论文。"
+            : "parsed 的条目已在库内匹配到研究论文森林（综述页自动挂标签，无需再解析）；pending 的条目如需落实，由 lead 查库后决定是否开子智能体解析。",
+    };
+  }
+
   outline(forestId) {
     const detail = this.forest(forestId);
     if (!detail.ok) return detail;
@@ -287,9 +375,12 @@ export class PaperForestStore {
     const root = this.root();
     const shape = libraryShape(root);
     if (!shape.ok) return { ok: false, reason: shape.reason, root, results: [] };
-    const payload = await this.runWorker({ action: "validate", root, options });
+    const effective = { ...options };
+    if (!effective.area && this.scope === "writing") effective.area = "writing";
+    if (!effective.catalogRoot && this.scope === "writing") effective.catalogRoot = this.getCatalogRoot();
+    const payload = await this.runWorker({ action: "validate", root, options: effective });
     if (payload?.ok && payload.result) return payload.result;
-    return runValidation(root, options);
+    return runValidation(root, effective);
   }
 
   async terminology(options = {}) {
@@ -301,6 +392,9 @@ export class PaperForestStore {
 
   async audit(options = {}) {
     const root = this.root();
+    if (this.scope === "writing") {
+      return { ok: false, reason: "论文写作区没有原始 PDF，不支持 audit；请使用 validate 校验写作森林。", root };
+    }
     const shape = libraryShape(root);
     if (!shape.ok) return { ok: false, reason: shape.reason, root };
     return runAudit(root, options);

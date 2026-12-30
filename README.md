@@ -1,10 +1,12 @@
 # 论文森林 · @kittensleepwalk/dsh-paper-forest
 
-> Version: `1.5.0`
+> Version: `1.6.0`
 
 把一篇论文长成一片可以漫游的森林。这个插件接管原来 `paper2forest` 的展示层：
 不再需要 `start.bat`、固定端口或单独的服务进程，侧栏直接进入「论文森林」，
 结构树、概念网络、原文/中文、搜索与校验都在 DeepSeek Harness 的界面里完成。
+
+兼容 DeepSeek Harness 0.4.0-rc.1 及以上（`engines.dsh: >=0.4.0-rc.1`）；客户端通过 0.4 的 `slots` 服务注册到 `sidebar.panellist` 与 `main` 槽位，React 由 `@deepseek-ai/dsh-client-ui-react` 提供。
 
 ## 它做什么
 
@@ -44,6 +46,7 @@
 | `audit` | 审查源 Markdown 交付质量（中英一一对应、乱码、PDF 对账、基线与回归保护）；`forestId` + `pagesRead` |
 | `where` | 返回技能、脚本、论文库的绝对路径 |
 | `open` | 返回在界面打开的面板与路由 |
+| `write_init` / `write_tree` / `write_node` / `write_concept` / `write_refs` | `scope:"writing"` 专用：在「论文写作」分区创建/更新模型生成的研究论文树（MR*）或综述森林（MS*）与概念（不写他人论文库）；`write_tree`/`write_node` 写骨架 frontmatter（tag/summary/status/confidence/anchor/refs/sources，节点 tag 与 summary 必填），`write_refs` 为综述在 `agents.json` 登记被引论文；`read` 回传节点 frontmatter |
 
 技能目录 `skill/skills/` 下的子技能（由 `paper2forest` 路由按任务触发）：
 
@@ -73,6 +76,8 @@
 ├─ concepts/concept-*.md
 └─ incoming/                 # 从界面拖入的 PDF
 ```
+
+侧栏「论文写作」分区单独占用 `<libraryRoot>/writing/`，结构与 `references/` 相同：研究论文树编号 `MR<数字>-<slug>`、综述森林 `MS<数字>-<slug>`，概念在 `writing/concepts/`；论文库与写作区在界面的列表、森林、概念网络、精读、搜索、校验中按 `area` 隔离，互不混放。
 
 ## 开发
 

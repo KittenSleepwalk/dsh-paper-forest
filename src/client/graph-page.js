@@ -265,7 +265,7 @@ function GraphCanvas({ layout, filter, selectedId, onSelect, onHover }) {
   );
 }
 
-export function GraphPage({ forestId, forests, initialScope = "all", onOpenForest, onOpenConcept, onOpenNode }) {
+export function GraphPage({ forestId, forests, initialScope = "all", area = "library", onOpenForest, onOpenConcept, onOpenNode }) {
   const hasForest = Boolean(forestId);
   const [scope, setScope] = useState(hasForest ? initialScope : "all");
   const [filter, setFilter] = useState("");
@@ -282,8 +282,8 @@ export function GraphPage({ forestId, forests, initialScope = "all", onOpenFores
 
   const resource = useResource(
     () =>
-      api(`/graph?scope=${scope === "paper" ? "paper" : "all"}${scope === "paper" ? `&forest=${encodeURIComponent(forestId)}` : ""}`),
-    [scope, forestId],
+      api(`/graph?scope=${scope === "paper" ? "paper" : "all"}${scope === "paper" ? `&forest=${encodeURIComponent(forestId)}` : ""}`, { area }),
+    [scope, forestId, area],
   );
   const data = resource.data;
   const layout = useMemo(() => (data?.ok ? layoutGraph(data.nodes ?? [], data.edges ?? []) : null), [data]);

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -41,7 +41,7 @@ function makeLibrary() {
     title: "测试研究论文",
     tag: "研究论文",
     summary: "测试摘要",
-    details: { authors: ["A"], year: 2025, venue: "TestConf", lang: "en", type: "research" },
+    details: { authors: ["A"], year: 2025, venue: "TestConf", lang: "en", type: "research", source: "arXiv:2501.00001" },
     trees: ["master"],
   });
   json(root, "references/researches/R01-TEST/trees/master/master.pmeta", {
@@ -82,6 +82,26 @@ function makeLibrary() {
   write(root, "references/researches/R01-TEST/source/test.md", "# Test Paper\n\nBody about Transformer.\n");
   write(root, "references/researches/R01-TEST/source/test_zh.md", "# 测试论文\n\n正文。\n");
 
+  json(root, "references/researches/R02-ATTN/R02-ATTN.forest.json", {
+    formatVersion: 1,
+    id: "R02-ATTN",
+    title: "被引研究论文",
+    tag: "研究论文",
+    summary: "被引论文",
+    details: { authors: ["C"], year: 2017, venue: "TestConf", lang: "zh", type: "research", source: "doi:10.1000/xyz" },
+    trees: ["master"],
+  });
+  json(root, "references/researches/R02-ATTN/trees/master/master.pmeta", {
+    formatVersion: 1,
+    id: "master",
+    name: "被引研究论文",
+    tag: "研究论文",
+    summary: "根",
+    address: "references/researches/R02-ATTN/trees/master/skeleton/_root.md",
+    children: [],
+  });
+  write(root, "references/researches/R02-ATTN/trees/master/skeleton/_root.md", "# 被引研究论文\n\n根。\n");
+
   json(root, "references/surveys/S01-TEST/S01-TEST.forest.json", {
     formatVersion: 1,
     id: "S01-TEST",
@@ -117,6 +137,15 @@ function makeLibrary() {
     write(root, `references/surveys/S01-TEST/trees/${tree}/skeleton/_root.md`, `# ${tree}\n`);
     write(root, `references/surveys/S01-TEST/trees/${tree}/skeleton/main-background.md`, `# 背景\n\n内容。\n`);
   }
+  // 综述引用被引论文：R01-TEST 按 source（arXiv）匹配，R02-ATTN 按 ref-<缩写> 匹配；重复引用只产生一个标签
+  json(root, "references/surveys/S01-TEST/agents.json", {
+    root: { role: "survey", state: "writing" },
+    children: [
+      { name: "ref-test", role: "reference", state: "down", subagent: "research-reader", depth: 1, confidence: 95, source: "https://arxiv.org/abs/2501.00001" },
+      { name: "ref-test-dup", role: "reference", state: "down", subagent: "research-reader", depth: 1, confidence: 90, source: "arXiv:2501.00001" },
+      { name: "ref-attn", role: "reference", state: "down", subagent: "research-reader", depth: 1, confidence: 90, source: "doi:10.1000/other" },
+    ],
+  });
 
   write(
     root,
@@ -136,10 +165,10 @@ test("overview indexes research, survey, trees and concepts", () => {
   try {
     const index = buildLibraryIndex(root);
     const overview = overviewPayload(index);
-    assert.equal(overview.counts.papers, 2);
-    assert.equal(overview.counts.researches, 1);
+    assert.equal(overview.counts.papers, 3);
+    assert.equal(overview.counts.researches, 2);
     assert.equal(overview.counts.surveys, 1);
-    assert.equal(overview.counts.trees, 3);
+    assert.equal(overview.counts.trees, 4);
     assert.equal(overview.topConcepts[0].id, "concept-test");
     assert.equal(overview.forests.find((paper) => paper.id === "S01-TEST").treeCount, 2);
   } finally {
@@ -158,8 +187,39 @@ test("forest detail resolves research and survey trees", () => {
 
     const survey = loadForestDetail(root, index, "S01-TEST");
     assert.equal(survey.ok, true);
-    assert.equal(survey.trees.length, 2);
+    assert.equal(survey.trees.length, 4);
     assert.equal(survey.trees[1].title, "主题一");
+    const cited = survey.trees.filter((tree) => tree.origin === "cited");
+    assert.deepEqual(cited.map((tree) => tree.title), ["TEST论文", "ATTN论文"]);
+    assert.equal(cited[0].forestId, "R01-TEST");
+    assert.equal(cited[0].treeId, "master");
+    assert.equal(cited[0].address, "trees/master/master.pmeta");
+    assert.equal(cited[0].root.children[0].id, "main-problem");
+    // 没有匹配到被引研究论文时，不挂任何 cited 标签
+    const researchAgain = loadForestDetail(root, index, "R02-ATTN");
+    assert.equal(researchAgain.trees.length, 1);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("forest detail unwraps a pmeta root wrapped inside a same-id child", () => {
+  const root = makeLibrary();
+  try {
+    const pmetaPath = join(root, "references/surveys/S01-TEST/trees/master/master.pmeta");
+    const pmeta = JSON.parse(readFileSync(pmetaPath, "utf8"));
+    // 复现真实综述数据里的外壳：完整树包在一个与根同 id 的子节点里。
+    pmeta.children = [{ ...pmeta, children: [pmeta.children[0]] }];
+    writeFileSync(pmetaPath, `${JSON.stringify(pmeta, null, 2)}\n`, "utf8");
+
+    const index = buildLibraryIndex(root);
+    const detail = loadForestDetail(root, index, "S01-TEST");
+    const master = detail.trees.find((tree) => tree.id === "master");
+    assert.equal(master.root.id, "master");
+    assert.equal(master.root.children.some((child) => child.id === "master"), false);
+    assert.equal(master.root.children.length, 1);
+    assert.equal(master.root.children[0].id, "main-background");
+    assert.equal(master.nodeCount, 2);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

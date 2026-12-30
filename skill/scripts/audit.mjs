@@ -178,21 +178,34 @@ function captionAfter(lines, idx) {
   return null;
 }
 
-const EN_CAPTION = /^[*_\s]*(?:Figure|Table)\s+\d+[.:：．]/;
-const ZH_CAPTION = /^[*_\s]*(?:图|表)\s*\d+[.:：．]/;
-const EN_FIG_CAPTION = /^[*_\s]*Figure\s+(\d+)[.:：．]/;
-const EN_TAB_CAPTION = /^[*_\s]*Table\s+(\d+)[.:：．]/;
-const ZH_FIG_CAPTION = /^[*_\s]*图\s*(\d+)[.:：．]/;
-const ZH_TAB_CAPTION = /^[*_\s]*表\s*(\d+)[.:：．]/;
+// Caption labels may be wrapped in Markdown emphasis or list markers. Keep the
+// grammar per language/kind: a Table label must not satisfy an image caption.
+function normalizeCaptionText(text) {
+  return String(text ?? "")
+    .trim()
+    .replace(/^>\s*/, "")
+    .replace(/^[-+*]\s+/, "")
+    .replace(/[*_`]/g, "");
+}
 
-function captionNumbers(lines, kind, lang) {
-  const re = lang === "zh" ? (kind === "figure" ? ZH_FIG_CAPTION : ZH_TAB_CAPTION) : kind === "figure" ? EN_FIG_CAPTION : EN_TAB_CAPTION;
-  const nums = [];
-  for (let i = 0; i < lines.length; i++) {
-    const m = re.exec(lines[i]);
-    if (m) nums.push({ n: Number(m[1]), line: i + 1, text: lineSnippet(lines[i]) });
-  }
-  return nums;
+const CAPTION_PATTERNS = {
+  en: {
+    figure: /^(?:Figure|Fig\.?)\s*(\d+)(?![0-9A-Za-z])/i,
+    table: /^Table\s*(\d+)(?![0-9A-Za-z])/i,
+  },
+  zh: {
+    figure: /^图\s*(\d+)(?![0-9A-Za-z])/,
+    table: /^表\s*(\d+)(?![0-9A-Za-z])/,
+  },
+};
+
+function captionNumber(text, kind, lang) {
+  const m = CAPTION_PATTERNS[lang][kind].exec(normalizeCaptionText(text));
+  return m ? Number(m[1]) : null;
+}
+
+function hasCaption(text, kind, lang) {
+  return captionNumber(text, kind, lang) !== null;
 }
 
 function parseTables(text) {
@@ -396,10 +409,19 @@ function main() {
   const zhRefs = zhText ? extractReferences(zhText, "zh") : null;
   const enHeads = extractHeadings(enText);
   const zhHeads = zhText ? extractHeadings(zhText) : [];
-  const enFigNums = captionNumbers(enLines, "figure", "en");
-  const enTabNums = captionNumbers(enLines, "table", "en");
-  const zhFigNums = zhLines ? captionNumbers(zhLines, "figure", "zh") : [];
-  const zhTabNums = zhLines ? captionNumbers(zhLines, "table", "zh") : [];
+  const enFigNums = enImgs
+    .map((ref) => {
+      const cap = captionAfter(enLines, ref.line - 1);
+      const n = cap ? captionNumber(cap.text, "figure", "en") : null;
+      return n === null ? null : { n, line: cap.line, text: cap.text };
+    })
+    .filter(Boolean);
+  const enTabNums = enTables
+    .map((t) => {
+      const n = t.caption ? captionNumber(t.caption.text, "table", "en") : null;
+      return n === null ? null : { n, line: t.caption.line, text: t.caption.text };
+    })
+    .filter(Boolean);
   const enFenceCount = countFences(enText);
   const zhFenceCount = zhText ? countFences(zhText) : 0;
   const imgFiles = listImages(imagesDir);
@@ -449,9 +471,9 @@ function main() {
   const noCaption = [];
   for (const ref of enImgs) {
     const cap = captionAfter(enLines, ref.line - 1);
-    if (!cap || !EN_CAPTION.test(cap.text)) noCaption.push(`第 ${ref.line} 行 ${ref.path}（后续行：${cap ? cap.text.slice(0, 40) : "EOF"}）`);
+    if (!cap || !hasCaption(cap.text, "figure", "en")) noCaption.push(`第 ${ref.line} 行 ${ref.path}（后续行：${cap ? cap.text.slice(0, 40) : "EOF"}）`);
   }
-  add("images_have_captions", noCaption.length === 0, noCaption.length ? `有 ${noCaption.length} 张图片缺少紧邻题注（Figure/Table N. 或 Figure/Table N:）：${noCaption.slice(0, 5).join("；")}` : "每张图片后紧跟 Figure/Table 题注");
+  add("images_have_captions", noCaption.length === 0, noCaption.length ? `有 ${noCaption.length} 张图片缺少紧邻图题（Figure/Fig. N，标点可省略）：${noCaption.slice(0, 5).join("；")}` : "每张图片后紧跟 Figure/Fig. 图题");
 
   if (zhText) {
     const enSet = new Set(enImgs.map((r) => r.path));
@@ -462,10 +484,10 @@ function main() {
   }
 
   // ---- 4. tables ----
-  const tabNoCaption = enTables.filter((t) => !t.caption || !EN_CAPTION.test(t.caption.text)).map((t) => `第 ${t.startLine} 行`);
-  add("tables_have_captions", tabNoCaption.length === 0, tabNoCaption.length ? `有 ${tabNoCaption.length} 个表格缺少紧邻题注（Table N. 或 Table N:）：${tabNoCaption.slice(0, 6).join(", ")}` : `${enTables.length} 个表格均有题注`);
+  const tabNoCaption = enTables.filter((t) => !t.caption || !hasCaption(t.caption.text, "table", "en")).map((t) => `第 ${t.startLine} 行`);
+  add("tables_have_captions", tabNoCaption.length === 0, tabNoCaption.length ? `有 ${tabNoCaption.length} 个表格缺少紧邻表题（Table N，标点可省略）：${tabNoCaption.slice(0, 6).join(", ")}` : `${enTables.length} 个表格均有表题`);
   if (zhText) {
-    const tabNoCaptionZh = zhTables.filter((t) => !t.caption || !ZH_CAPTION.test(t.caption.text)).map((t) => `第 ${t.startLine} 行`);
+    const tabNoCaptionZh = zhTables.filter((t) => !t.caption || !hasCaption(t.caption.text, "table", "zh")).map((t) => `第 ${t.startLine} 行`);
     add("tables_zh_captions", tabNoCaptionZh.length === 0, tabNoCaptionZh.length ? `中文 md 有 ${tabNoCaptionZh.length} 个表格缺少题注（表 N. 或 表 N:）：${tabNoCaptionZh.slice(0, 6).join(", ")}` : "中文表格题注齐全");
     const n = Math.min(enTables.length, zhTables.length);
     let mismatch = enTables.length === zhTables.length ? "" : `表格数量不一致：英文 ${enTables.length}，中文 ${zhTables.length}`;
@@ -478,14 +500,40 @@ function main() {
   }
 
   // ---- 5. formulas ----
+  // PDF facts are loaded here (early) so math checks can adapt to PDFs that have no numbered equations.
+  let facts = null;
+  let pdfError = "";
+  if (!args["no-pdf"]) {
+    if (!pdfPath) {
+      pdfError = "未提供源 PDF（--pdf）。若确有非 PDF 来源，显式传 --no-pdf";
+    } else if (!existsSync(pdfPath)) {
+      pdfError = `源 PDF 不存在：${pdfPath}`;
+    } else {
+      const loaded = loadPdfFacts(pdfPath);
+      facts = loaded.facts;
+      pdfError = loaded.error;
+    }
+  }
+  const pdfNumberedEqs = facts && Array.isArray(facts.equations) ? facts.equations : null;
+  const pdfHasNumberedEq = Boolean(pdfNumberedEqs && pdfNumberedEqs.length > 0);
   const deq = enMath.blocks.length;
-  add("math_display_line_balanced", !enMath.unclosed && enMath.blocks.length > 0, enMath.unclosed ? "英文 md 的 $$ 公式块未闭合" : enMath.blocks.length ? `英文 md 有 ${deq} 个行间公式块` : "英文 md 未发现 $$ 行间公式块（请确认源码是否把公式转成了图片）");
+  add("math_display_line_balanced", !enMath.unclosed, enMath.unclosed ? "英文 md 的 $$ 公式块未闭合" : enMath.blocks.length ? `英文 md 有 ${deq} 个行间公式块` : "英文 md 无 $$ 行间公式块（有无公式由 PDF 编号对账判定，不单独判失败）");
   const emptyMath = enMath.blocks.filter((b) => !b.content).length;
   add("math_display_not_empty", emptyMath === 0, emptyMath ? `有 ${emptyMath} 个空 $$ 公式块` : "所有行间公式块非空");
   const uniqTags = [...new Set(enTags)].sort((a, b) => a - b);
   const dupTags = enTags.length - uniqTags.length;
   const contiguous = uniqTags.length > 0 && uniqTags.every((v, i) => v === i + 1);
-  add("math_tags_contiguous", contiguous && dupTags === 0, `英文公式编号：${uniqTags.length} 个唯一（${uniqTags[0] ?? "-"}..${uniqTags[uniqTags.length - 1] ?? "-"}）${dupTags ? `，重复 ${dupTags} 个` : ""}${contiguous ? "" : "，不连续或缺失"}；建议每个行间公式带 \\tag{N}`);
+  const missingRequiredTags = pdfHasNumberedEq && enTags.length === 0;
+  const tagsOk = !missingRequiredTags && (enTags.length === 0 || contiguous) && dupTags === 0;
+  add(
+    "math_tags_contiguous",
+    tagsOk,
+    uniqTags.length
+      ? `英文公式编号：${uniqTags.length} 个唯一（${uniqTags[0] ?? "-"}..${uniqTags[uniqTags.length - 1] ?? "-"}）${dupTags ? `，重复 ${dupTags} 个` : ""}${contiguous ? "" : "，不连续或缺失"}`
+      : missingRequiredTags
+        ? `PDF 有 ${pdfNumberedEqs.length} 个编号公式，英文 md 未提供 \\tag 编号`
+        : "英文 md 无 \\tag 编号；PDF 没有可核对的编号公式，不要求补编号",
+  );
   if (zhText) {
     const okMath = enMath.blocks.length === zhMath.blocks.length && !zhMath.unclosed;
     add("math_display_zh_parity", okMath, okMath ? `中英行间公式块数量一致（${enMath.blocks.length} 个）` : `行间公式块数量不一致：英文 ${enMath.blocks.length}，中文 ${zhMath.blocks.length}${zhMath.unclosed ? "（中文 $$ 未闭合）" : ""}`);
@@ -551,18 +599,7 @@ function main() {
   }
 
   // ---- 10. PDF cross-check ----
-  let facts = null;
-  let pdfError = "";
   if (!args["no-pdf"]) {
-    if (!pdfPath) {
-      pdfError = "未提供源 PDF（--pdf）。若确有非 PDF 来源，显式传 --no-pdf";
-    } else if (!existsSync(pdfPath)) {
-      pdfError = `源 PDF 不存在：${pdfPath}`;
-    } else {
-      const loaded = loadPdfFacts(pdfPath);
-      facts = loaded.facts;
-      pdfError = loaded.error;
-    }
     add("pdf_readable", Boolean(facts), facts ? `源 PDF 可读：${facts.pages} 页，图 ${facts.figures.length} 个，表 ${facts.tables.length} 个，编号公式 ${facts.equations.length} 个` : pdfError);
   } else {
     add("pdf_readable", true, "已显式跳过 PDF 对账（--no-pdf）", "warn");

@@ -44,6 +44,21 @@ MD5 缓存命中跳过已识别公式，原 md 自动备份 `.bak`。
 
 ## 8. 调用报错排查
 
-- venv 缺失/提示"未配置本地模型位置" → 看 `python env_config.py --show --json` 的 `problems`；未配置跑 `setup.py --register-only --root <已有安装目录>` 登记，或 `setup.py --root <安装目录>` 首次安装
+- venv 缺失/提示"未配置本地模型位置" → 看 `python env_config.py --show --json` 的 `state`/`problems`/`warnings`；`state=missing` 才需要询问用户安装/登记（`setup.py --register-only --root <已有安装目录>` 或 `setup.py --root <安装目录>`）
+- `state=installing`（解析/安装退出码 3）→ 另一个会话正在运行 `setup.py`（持有 `<mineru_root>/.paper-forest/setup.lock`），等它结束、复核 `state` 为 `ready` 后再继续；不要重复安装，也不要以为"模型没下载"而重新询问用户
+- `state=failed` → 上次安装失败/中断，`state_message` 里有原因；修复后重跑 `setup.py`（已有完整安装可 `--register-only` 重新校验登记）
 - 子进程报错 → pdf_pipeline 会打印 mineru/latex_worker 的 stderr 尾部，据此定位
 - 清理缓存重跑：删 `output/.formula_cache.json` 和对应 `.bak`
+- 队列问题 → 看 `<mineru_root>/.paper-forest/queue/worker.log`；`pdf_pipeline.py status --session <会话> --json` 可看任务处于 `pending/running/done` 与当前阶段；不要手动删队列文件或杀 worker
+
+## 9. 多个会话同时解析不同论文会发生什么
+
+不会并发跑模型，也不会因为别的会话在用模型就报"没有模型"或要求重新下载。所有会话的本地解析任务进入 `<mineru_root>/.paper-forest/queue/`，由单个 worker 串行处理：
+
+- **排队 + 按会话轮转**：同一会话连续提交多篇时，其他会话的任务会插在中间（每会话每次只领一篇），避免一个会话长时间占住模型；只有一个会话时就是连续处理。
+- **逐个取结果**：`submit` 立即返回任务号；`wait --session <会话> --timeout 60 --json` 每次取走一个已完成结果（按完成时间最早优先），完成后即可开始该 PDF 的后续环节，不必等整批。取走后记录删除；再 `wait` 若返回退出码 2，表示任务号不存在或结果已被取走，可用 `status` 核对。
+- **超时不是失败**：`wait` 超时返回退出码 3，任务仍在排队/处理，继续轮询即可。
+- **worker 空闲退出**：默认空闲 10 分钟退出，下次 `submit` 自动拉起；启动时会把上次异常中断的 `running` 任务放回队列（超过 3 次尝试判 `failed`）。
+- **输出隔离**：每个任务写到 `<output>/<task_id>/attempt-<n>/`，同名 PDF 不同会话/不同目录不会互相覆盖。
+- **模型安装也互斥**：一个会话安装时，其他会话看到 `state=installing`（`submit`/`setup` 退出码 3），等安装完成即可，不会重复下载。
+- **失败判定**：MinerU 失败或无 md → `failed`；md 已产出但公式/表格/图片描述阶段失败 → `partial`（`wait` 退出码 4），细节见结果的 `stages[].error`。

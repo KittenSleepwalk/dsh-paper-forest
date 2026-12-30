@@ -12,18 +12,29 @@
 任何默认安装目录，必须由 setup.py --root <安装目录> 写入。
 """
 import argparse
+import datetime
 import json
 import os
 import subprocess
 import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from filelock import atomic_write_json, is_locked, read_json  # noqa: E402
+
 SKILL_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 CONFIG_FILENAME = "mineru-env.json"
 DEFAULT_MODELS = {
     "mineru": {"dir": "mineru"},
     "latex_ocr": {"dir": "latex_ocr"},
 }
+
+STATE_DIRNAME = ".paper-forest"
+READY_FILENAME = "ready.json"
+SETUP_LOCK_FILENAME = "setup.lock"
+READY_STATUSES = ("ready", "installing", "failed")
 
 
 class ConfigError(Exception):
@@ -225,6 +236,64 @@ def cache_dir():
     return os.path.join(root, "cache") if root else ""
 
 
+# ---------------- 安装状态标记（跨会话就绪判定） ----------------
+
+def state_dir(root=None):
+    root = mineru_root() if root is None else root
+    return os.path.join(root, STATE_DIRNAME) if root else ""
+
+
+def ready_marker_path(root=None):
+    d = state_dir(root)
+    return os.path.join(d, READY_FILENAME) if d else ""
+
+
+def setup_lock_path(root=None):
+    d = state_dir(root)
+    return os.path.join(d, SETUP_LOCK_FILENAME) if d else ""
+
+
+def _now_iso():
+    return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def read_ready_marker(root=None):
+    """读取安装状态标记；缺失或格式非法返回 None（不抛异常）。"""
+    path = ready_marker_path(root)
+    if not path or not os.path.isfile(path):
+        return None
+    data = read_json(path)
+    return data if isinstance(data, dict) else None
+
+
+def write_ready_marker(status, root=None, error=None, artifacts=None,
+                       model_source=None, started_at=None):
+    """原子写入安装状态标记（ready / installing / failed）。"""
+    if status not in READY_STATUSES:
+        raise ConfigError(f"非法的安装状态: {status}")
+    d = state_dir(root)
+    if not d:
+        raise ConfigError("未配置 MinerU 安装目录，无法写安装状态标记")
+    os.makedirs(d, exist_ok=True)
+    data = {
+        "schema": 1,
+        "status": status,
+        "updated_at": _now_iso(),
+        "artifacts": artifacts if isinstance(artifacts, dict) else {},
+    }
+    if model_source:
+        data["model_source"] = model_source
+    if status == "installing":
+        data["started_at"] = started_at or _now_iso()
+    elif started_at:
+        data["started_at"] = started_at
+    if error:
+        data["error"] = str(error)
+    path = ready_marker_path(root)
+    atomic_write_json(path, data)
+    return path
+
+
 def model_dir(model_key):
     models = CONFIG.get("models") or {}
     entry = models.get(model_key) if isinstance(models, dict) else None
@@ -238,6 +307,18 @@ def venv_exists():
     return bool(python) and os.path.isfile(python)
 
 
+def hidden_console_creationflags():
+    """返回启动控制台子进程时不弹出窗口的 creationflags（仅 Windows 生效）。
+
+    常驻解析 worker 以 DETACHED_PROCESS 启动，本身没有控制台；它再拉起的 Python /
+    MinerU 等控制台子进程若不显式指定 CREATE_NO_WINDOW，Windows 会为每个子进程新建
+    可见的控制台窗口（输出被管道捕获，所以窗口是空白的）。
+    """
+    if os.name == "nt":
+        return getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+    return 0
+
+
 def run_in_venv(args, **kwargs):
     """所有模型调用统一经 venv python 执行，主进程从不直接 import 模型。"""
     env = dict(kwargs.get("env") or os.environ)
@@ -246,6 +327,7 @@ def run_in_venv(args, **kwargs):
         env.setdefault("MINERU_CONFIG", CONFIG_PATH)
     return subprocess.run([venv_python()] + list(args), check=kwargs.get("check", True),
                           capture_output=kwargs.get("capture_output", False),
+                          creationflags=hidden_console_creationflags(),
                           env=env,
                           cwd=kwargs.get("cwd", None))
 
@@ -283,6 +365,35 @@ def _nonempty_dir(path):
         return False
 
 
+def has_models():
+    """浅检查：模型目录/cache 是否非空（不代表权重完整）。"""
+    cdir = cache_dir()
+    return (
+        _nonempty_dir(model_dir("mineru"))
+        or _nonempty_dir(os.path.join(cdir, "modelscope"))
+        or _nonempty_dir(os.path.join(cdir, "hf"))
+    )
+
+
+def structural_problems():
+    """检查配置指向的环境结构（venv / mineru.json / 权重是否存在），不依赖状态标记。"""
+    problems = []
+    if not configured():
+        problem = config_problem()
+        if problem:
+            problems.append(problem)
+        return problems
+    if not venv_exists():
+        problems.append(f"未检测到 venv（{venv_python()}）")
+    cfg_file = mineru_config()
+    if not os.path.isfile(cfg_file):
+        problems.append(f"未检测到 mineru.json（{cfg_file}）")
+    if not has_models():
+        cdir = cache_dir()
+        problems.append(f"未检测到已下载的模型权重（{models_dir()} / {cdir}）")
+    return problems
+
+
 def config_problem():
     """未配置/配置错误时的说明文字，正常时返回空串。"""
     if CONFIG_ERROR:
@@ -295,32 +406,86 @@ def config_problem():
 
 
 def check():
-    """返回配置与本地模型环境检查结果（配置路径、来源、环境、问题列表）。"""
+    """返回配置与本地模型环境检查结果（配置路径、来源、环境、问题列表）。
+
+    跨会话安装状态（state）：
+      ready          安装状态标记为 ready 且结构检查通过
+      legacy_ready   无标记（旧版安装）但结构检查通过
+      installing     另一个会话正在安装（setup 持有锁并已写 installing 标记）
+      failed         上次安装失败，或 ready 标记与环境现状不符
+      missing        未配置 / 结构检查未通过且没有可用的 ready 标记
+    """
     problems = []
+    warnings = []
+    state = "missing"
+    state_message = ""
+    marker = None
     problem = config_problem()
     if problem:
         problems.append(problem)
+        state_message = problem
     elif configured():
-        if not venv_exists():
-            problems.append(f"未检测到 venv（{venv_python()}）")
-        cfg_file = mineru_config()
-        if not os.path.isfile(cfg_file):
-            problems.append(f"未检测到 mineru.json（{cfg_file}）")
-        cdir = cache_dir()
-        has_models = (
-            _nonempty_dir(model_dir("mineru"))
-            or _nonempty_dir(os.path.join(cdir, "modelscope"))
-            or _nonempty_dir(os.path.join(cdir, "hf"))
-        )
-        if not has_models:
-            problems.append(f"未检测到已下载的模型权重（{models_dir()} / {cdir}）")
+        marker = read_ready_marker()
+        marker_path = ready_marker_path()
+        marker_status = marker.get("status") if isinstance(marker, dict) else None
+        if marker is None and os.path.isfile(marker_path):
+            warnings.append(f"安装状态标记无法读取或格式错误（{marker_path}），按旧版环境检查处理")
+        elif marker is not None and marker_status not in READY_STATUSES:
+            warnings.append(f"安装状态标记状态值非法（{marker_status!r}），按旧版环境检查处理")
+            marker = None
+            marker_status = None
+
+        if marker_status == "installing":
+            started = marker.get("started_at") or marker.get("updated_at") or ""
+            lock_path = setup_lock_path()
+            if lock_path and is_locked(lock_path):
+                state = "installing"
+                state_message = (
+                    f"本地模型环境正在安装中（{started} 开始），请等待安装会话完成后再解析；"
+                    f"不要重复发起安装")
+            else:
+                state = "failed"
+                state_message = (
+                    f"上次本地模型安装未完成（{started} 开始，安装锁已释放，进程可能已退出）；"
+                    f"请重新运行 setup.py")
+            problems.append(state_message)
+        elif marker_status == "failed":
+            state = "failed"
+            err = marker.get("error") or "安装未成功完成（未记录具体错误）"
+            state_message = f"本地模型环境未就绪（上次安装未完成）：{err}；请检查后重新运行 setup.py"
+            problems.append(state_message)
+        else:
+            structural = structural_problems()
+            if not structural:
+                if marker_status == "ready":
+                    state = "ready"
+                else:
+                    state = "legacy_ready"
+                    if state_dir():
+                        warnings.append(
+                            f"未找到安装状态标记（{ready_marker_path()}），按旧版已安装环境处理；"
+                            f"可运行 setup.py --register-only --root <安装目录> 登记")
+                state_message = "本地模型环境可用"
+            else:
+                problems.extend(structural)
+                if marker_status == "ready":
+                    state = "failed"
+                    state_message = "安装状态标记显示 ready，但环境检查未通过：" + "；".join(structural)
+                else:
+                    state = "missing"
+                    state_message = "未检测到完整的本地模型环境：" + "；".join(structural)
     return {
         "config_path": CONFIG_PATH or user_config_path(),
         "config_source": CONFIG_SOURCE,
         "configured": configured(),
         "environments": {k: v for k, v in ENV.items()},
         "problems": problems,
-        "ok": not problems,
+        "warnings": warnings,
+        "state": state,
+        "state_message": state_message,
+        "ready_marker": marker,
+        "ready_marker_path": ready_marker_path() if configured() else "",
+        "ok": (not problems) and state in ("ready", "legacy_ready"),
     }
 
 
@@ -349,6 +514,9 @@ def main(argv=None):
                 print(f"  - {item}")
         else:
             print("status   : OK")
+        print(f"state    : {result.get('state')}")
+        for item in result.get("warnings", []):
+            print(f"  ! {item}")
     return 0 if result["ok"] else 1
 
 

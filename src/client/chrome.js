@@ -17,6 +17,7 @@ import {
   ForestMark,
   IconAlert,
   IconBook,
+  IconCards,
   IconCheck,
   IconChevronRight,
   IconClose,
@@ -24,6 +25,7 @@ import {
   IconFolder,
   IconGraph,
   IconInfo,
+  IconPen,
   IconReader,
   IconRefresh,
   IconSearch,
@@ -33,6 +35,7 @@ import {
   IconUpload,
 } from "./icons.js";
 import { api, fileUrl, uploadUrl } from "./http.js";
+import { RAIL_ITEMS } from "./nav.js";
 
 const h = React.createElement;
 const { useEffect, useMemo, useRef, useState } = React;
@@ -142,16 +145,20 @@ export function SetupView({ settings, busy, error, onConnect, onRetry }) {
   );
 }
 
-export function Rail({ view, forestId, overview, onNavigate, onSearch, onSettings, onOpenPapers }) {
-  const papers = overview?.forests ?? [];
+export function Rail({ view, forestId, overview, writingOverview, area = "library", onNavigate, onSearch, onSettings, onOpenPapers }) {
+  const activeOverview = area === "writing" ? writingOverview : overview;
+  const papers = activeOverview?.forests ?? [];
   const paper = papers.find((item) => item.id === forestId);
-  const items = [
-    { id: "overview", label: "概览", hint: "Overview", icon: IconSpark },
-    { id: "papers", label: "论文", hint: "Current", icon: IconBook },
-    { id: "library", label: "森林", hint: `${formatNumber(overview?.counts?.papers)} 篇`, icon: IconTree },
-    { id: "graph", label: "概念网络", hint: `${formatNumber(overview?.counts?.concepts)} 概念`, icon: IconGraph },
-    { id: "reader", label: "精读", hint: "Reader", icon: IconReader },
-  ];
+  const icons = {
+    overview: IconSpark,
+    library: IconBook,
+    writing: IconPen,
+    papers: IconCards,
+    forest: IconTree,
+    reader: IconReader,
+    graph: IconGraph,
+  };
+  const items = RAIL_ITEMS.map((item) => ({ ...item, hint: item.hint(overview, writingOverview, area), icon: icons[item.id] }));
   return h(
     "aside",
     { className: "pf-rail" },
@@ -191,7 +198,7 @@ export function Rail({ view, forestId, overview, onNavigate, onSearch, onSetting
     paper
       ? h(
           "button",
-          { type: "button", className: "pf-rail-current", onClick: onOpenPapers, title: "查看论文记录" },
+          { type: "button", className: "pf-rail-current", onClick: () => (area === "writing" ? onNavigate("forest") : onOpenPapers?.()), title: area === "writing" ? "打开当前森林" : "查看论文面板" },
           h(
             "span",
             { className: "pf-rail-current-head" },
@@ -200,11 +207,11 @@ export function Rail({ view, forestId, overview, onNavigate, onSearch, onSetting
           ),
           h("strong", { title: paper.title }, paper.title),
           h("span", { className: "pf-rail-current-meta" }, `${paper.treeCount} 棵树 · ${paper.conceptCount} 概念`),
-          h("span", { className: "pf-rail-current-link" }, "论文记录"),
+          h("span", { className: "pf-rail-current-link" }, area === "writing" ? "打开森林" : "论文面板"),
         )
       : h(
           "button",
-          { type: "button", className: "pf-rail-current is-empty", onClick: onOpenPapers, title: "查看论文记录" },
+          { type: "button", className: "pf-rail-current is-empty", onClick: () => (area === "writing" ? onNavigate("writing") : onOpenPapers?.()), title: area === "writing" ? "前往论文写作" : "查看论文面板" },
           h(IconTree, { size: 18 }),
           h("span", null, papers.length ? "选择一篇论文开始" : "还没有论文"),
         ),
@@ -213,9 +220,9 @@ export function Rail({ view, forestId, overview, onNavigate, onSearch, onSetting
       { className: "pf-rail-foot" },
       h(
         "div",
-        { className: "pf-rail-root", title: overview?.root },
-        h("span", { className: cx("pf-status-dot", overview?.warnings?.length ? "is-warn" : "is-ok") }),
-        h("span", null, basename(overview?.root) || "未连接"),
+        { className: "pf-rail-root", title: activeOverview?.root || overview?.root },
+        h("span", { className: cx("pf-status-dot", activeOverview?.warnings?.length ? "is-warn" : "is-ok") }),
+        h("span", null, basename(activeOverview?.root) || "未连接"),
       ),
       h(IconButton, { label: "设置", icon: h(IconSettings, { size: 17 }), onClick: onSettings }),
     ),
@@ -223,7 +230,7 @@ export function Rail({ view, forestId, overview, onNavigate, onSearch, onSetting
 }
 
 export function Topbar({ view, paper, onHome, onPaper, onSearch, onRefresh, onSettings, busy }) {
-  const labels = { overview: "概览", papers: "论文记录", library: "论文库", forest: "论文详情", graph: "概念网络", reader: "精读" };
+  const labels = { overview: "概览", papers: "论文面板", library: "论文库", writing: "论文写作", forest: "森林", graph: "概念网络", reader: "精读" };
   const showPaper = Boolean(paper) && (view === "forest" || view === "reader");
   return h(
     "header",
@@ -256,13 +263,13 @@ function Highlight({ text, query }) {
   return [value.slice(0, index), h("mark", { key: "m" }, value.slice(index, index + q.length)), value.slice(index + q.length)];
 }
 
-export function SearchOverlay({ open, onClose, papers, onNavigate }) {
+export function SearchOverlay({ open, onClose, papers, onNavigate, area = "library" }) {
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const resource = useResource(
-    () => (query ? api(`/search?q=${encodeURIComponent(query)}&limit=30`) : Promise.resolve({ ok: true, results: [] })),
-    [query],
+    () => (query ? api(`/search?q=${encodeURIComponent(query)}&limit=30`, { area }) : Promise.resolve({ ok: true, results: [] })),
+    [query, area],
   );
 
   useEffect(() => {
@@ -555,6 +562,7 @@ export function SettingsDrawer({ open, onClose, focus, settings, validation, bus
             ),
             h("p", null, `${formatNumber(status.counts?.papers)} 篇论文 · ${formatNumber(status.counts?.trees)} 棵树 · ${formatNumber(status.counts?.nodes)} 个节点`),
             h("p", { className: "pf-muted" }, `索引：${timeAgo(status.indexedAt)}`),
+            settings?.writingRoot ? h("p", { className: "pf-muted" }, `论文写作区：${settings.writingRoot}`) : null,
             status.warnings?.length
               ? h("ul", { className: "pf-warning-list" }, status.warnings.slice(0, 5).map((warning, index) => h("li", { key: index }, warning)))
               : null,
@@ -641,10 +649,10 @@ export function SettingsDrawer({ open, onClose, focus, settings, validation, bus
   );
 }
 
-export function ConceptDrawer({ conceptId, onClose, onOpenForest, onOpenNode, onConcept }) {
+export function ConceptDrawer({ conceptId, area = "library", onClose, onOpenForest, onOpenNode, onConcept }) {
   const resource = useResource(
-    () => (conceptId ? api(`/concept/${encodeURIComponent(conceptId)}`) : Promise.resolve(null)),
-    [conceptId],
+    () => (conceptId ? api(`/concept/${encodeURIComponent(conceptId)}`, { area }) : Promise.resolve(null)),
+    [conceptId, area],
   );
   const data = resource.data;
   const concept = data?.ok ? data.concept : null;
@@ -678,13 +686,13 @@ export function ConceptDrawer({ conceptId, onClose, onOpenForest, onOpenNode, on
             concept.file
               ? h(
                   "a",
-                  { className: "pf-btn pf-btn-ghost pf-btn-sm pf-concept-file", href: fileUrl(concept.file, true), target: "_blank", rel: "noreferrer" },
+                  { className: "pf-btn pf-btn-ghost pf-btn-sm pf-concept-file", href: fileUrl(concept.file, true, area), target: "_blank", rel: "noreferrer" },
                   h(IconDownload, { size: 14 }),
                   h("span", { className: "pf-btn-label" }, "下载概念文件"),
                 )
               : null,
             concept.body
-              ? h(Markdown, { content: concept.body, baseDir: concept.file ? concept.file.replace(/[^/]+$/, "") : "" })
+              ? h(Markdown, { content: concept.body, baseDir: concept.file ? concept.file.replace(/[^/]+$/, "") : "", area })
               : null,
             concept.links?.length
               ? h(

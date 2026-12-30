@@ -1,12 +1,12 @@
 {
   "name": "@kittensleepwalk/dsh-paper-forest",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "把论文长成一片可漫游的森林：四层结构树、概念网络、原文/中文对照、论文库索引与校验，作为 DeepSeek Harness 插件提供侧栏入口。",
-  "icon": "icon.svg",
+  "icon": "icon.png",
   "type": "module",
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.3.0-rc.1 <0.4.0"
+    "dsh": ">=0.4.0-rc.1"
   },
   "exports": {
     ".": "./src/host.js",
@@ -17,11 +17,12 @@
   "files": [
     "src",
     "dist",
+    "assets",
     "skill",
     "locale",
     "docs",
     "scripts",
-    "icon.svg",
+    "icon.png",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
@@ -31,17 +32,20 @@
       "patch": "./cordis.patch.yml"
     },
     "engines": {
-      "dsh": ">=0.3.0-rc.1 <0.4.0"
+      "dsh": ">=0.4.0-rc.1"
     },
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-runtime"
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-react",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar"
       ]
     },
     "compatibility": {
       "dshReleases": {
-        "0.3.0-rc.1+": "compatible"
+        "0.4.0-rc.1+": "compatible"
       }
     }
   },
